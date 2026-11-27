@@ -1,0 +1,781 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0D5A5C560E9964007E62FA6C /* FitForgeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 347612409916B628AFBC82FF /* FitForgeApp.swift */; };
+		20B2D385C4574F1143979903 /* MainTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D5E8D13F327EBFEA7BE1FFE /* MainTabView.swift */; };
+		7B1354764049BAA6CDB1E025 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7810FCB0A6D68F8104810E55 /* RootView.swift */; };
+		66E26E317CB5EEE29E915945 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 88DA474AD9207F24E9EFF0D8 /* Assets.xcassets */; };
+		DBBE4100DBEE90B0BFB7C6AF /* EmptyStateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E82291E46A17A34BE771D08 /* EmptyStateView.swift */; };
+		E1D87E2D3075C1609569CC46 /* FitForgeEmblemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D4D2C90BE8B178CD73C1ED2 /* FitForgeEmblemView.swift */; };
+		526BE49535D1382B2090CF16 /* GoalProgressView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA087E50657E172610F10223 /* GoalProgressView.swift */; };
+		F39A4149C7F551C5357C480F /* NumericKeypadView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F092E4744980A15A4EA85E2 /* NumericKeypadView.swift */; };
+		44C09F1C70FB40087569C9F0 /* PatternLockGridView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7316B929C9EDB774EE46FB69 /* PatternLockGridView.swift */; };
+		C5A38F7CEC11DCEAFE751BE4 /* PinDotsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01A69AC21AB1679A63C8D4A1 /* PinDotsView.swift */; };
+		7E5AC0B296048E77C17F6E62 /* PrimaryButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2EDD9B4BC82943E52DF1633D /* PrimaryButton.swift */; };
+		148AABE83227C834D6DCE370 /* PrivacyOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04791ADA62E280D1665E0D90 /* PrivacyOverlayView.swift */; };
+		5056E3736F23BD6F9BB06388 /* StatCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E4FA122D0E763A2C1448E6C /* StatCardView.swift */; };
+		05543A6A0944177347AC1D0A /* StatusBadgeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84DA00D49DCC073BD0D0D901 /* StatusBadgeView.swift */; };
+		09C8FA2CE07E034B2F30092E /* WorkoutRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA8070345103F5F063DCBBCB /* WorkoutRowView.swift */; };
+		95BE6E07CE02F0D1D67F0947 /* AuthFlowState.swift in Sources */ = {isa = PBXBuildFile; fileRef = EFB8FD96CE27013779E2D6D9 /* AuthFlowState.swift */; };
+		6C93FAF1AA3B839909A0ABAD /* AuthMethod.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13FB29F8D2492C0425D9F642 /* AuthMethod.swift */; };
+		4875E5C7A98727B5C37CA481 /* DashboardStatistics.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEB6D6ACAF22F831BF8BC4D5 /* DashboardStatistics.swift */; };
+		239C0D3D8AEE5EE97FDB33B2 /* MuscleGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49F08471F5DA415C16AAE00A /* MuscleGroup.swift */; };
+		E606F0ECD886800808AD5F31 /* SecurityConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 222E5C66B6429417D03E32FB /* SecurityConfig.swift */; };
+		EDC3DD6C771A36709EE90D03 /* Workout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 584A8A5CFCF6DEAD3CD15355 /* Workout.swift */; };
+		502B5DA7BDFB69D5F07C94EA /* WorkoutStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E828F9F688450511A1FFAD4 /* WorkoutStatus.swift */; };
+		9677306EA95020D0672F5143 /* BiometricService.swift in Sources */ = {isa = PBXBuildFile; fileRef = EFAC5C9CADE9722935A05A77 /* BiometricService.swift */; };
+		AA5509355F77C989A8681868 /* CryptoService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3036F7995C0401C82E069B9F /* CryptoService.swift */; };
+		AA7A61C74FB43A336BCCD97E /* HapticService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F1B438F7CD74995883126A1 /* HapticService.swift */; };
+		BAE2D66D2AE8DFE6906BF256 /* KeychainService.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0830B65869FA8269E7B0118 /* KeychainService.swift */; };
+		ADA78172EF75AFE6047D8401 /* WorkoutRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26C1AA12FFE36DABB13B8E60 /* WorkoutRepository.swift */; };
+		BB61D83C8EFC4260E3A963C7 /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = C45881CB4AD39E34DC745A0F /* Constants.swift */; };
+		61C16FFCBF4F1F40BA25C746 /* DateUtilities.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CA7CED7B3771EFA6B0A3E11 /* DateUtilities.swift */; };
+		292FFE68C49CD143D51D92B6 /* NumberFormatting.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7BC4AC1B2E7F7A2780D3C202 /* NumberFormatting.swift */; };
+		7190D2CFCA584EEB033C6754 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = F76C68D9C980711E7357D106 /* Theme.swift */; };
+		639A52EEF8193B60A578E967 /* ValidationUtilities.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1BE73619CBEE3737AE5A1FCB /* ValidationUtilities.swift */; };
+		3C11B855BD4ED65F705CF1D5 /* AuthViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC26B2EE325B5589501DE314 /* AuthViewModel.swift */; };
+		A02EA960167DE332F81E9C00 /* DashboardViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0021BB18AA3B5D813ED74336 /* DashboardViewModel.swift */; };
+		F4B27C268C54CA4E86B8E0B8 /* ProgressViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60D81C54AA56FC2011931D21 /* ProgressViewModel.swift */; };
+		949D3BB0F1ED99F7D63D1186 /* SecuritySettingsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FEFB2A656DDA434C5F432CA /* SecuritySettingsViewModel.swift */; };
+		A992BC181847B4353415638D /* SecuritySetupViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A6794384AC8FB916EB55D10 /* SecuritySetupViewModel.swift */; };
+		E7B510F4271CD9D8835D67A7 /* SettingsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBF7928A7250603ED7EE0761 /* SettingsViewModel.swift */; };
+		731F5B7AF9D14803E68F006D /* WorkoutDetailViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDDE2D7268B4563CC52A73CF /* WorkoutDetailViewModel.swift */; };
+		0C61E8E677E51010CEA32601 /* WorkoutFormViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B12A5ACD6AE3B3F725ED0917 /* WorkoutFormViewModel.swift */; };
+		FC50C57D8BD1F0387C33848D /* WorkoutListViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9CE5BD3FD059EF23184429D4 /* WorkoutListViewModel.swift */; };
+		7FC179886395A8EBB45C7BCF /* AppLockView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDA54DDD4136F6B0E797FDD1 /* AppLockView.swift */; };
+		5D8E8CDBEE92B69503B8B308 /* PatternLockView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F385606CE64D264007C61B56 /* PatternLockView.swift */; };
+		3395EDD9C2E06E04B1AE4EC0 /* PinLockView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6DAEC44183981719C862E61D /* PinLockView.swift */; };
+		67BA35471FD6111C34431680 /* SecuritySetupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7594E836876E5BAAAF8E70C /* SecuritySetupView.swift */; };
+		6A2C5DE515F85AA59DB34408 /* SplashView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 080FD874BF43E572E87F4DDB /* SplashView.swift */; };
+		874EEBF5E819F6482CBBFA07 /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB6EFCBD96895CC0CB4E98F2 /* DashboardView.swift */; };
+		09EDD6BA4BE262DE7639CBFE /* ProgressView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A62AF73B19A679507033304D /* ProgressView.swift */; };
+		30C428736348CDF1E94B3A6A /* SecuritySettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10C2086926194518C352CE77 /* SecuritySettingsView.swift */; };
+		40EAF24D23D5582A28F5F868 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBCD4D8087FAD9FADD44FAB5 /* SettingsView.swift */; };
+		FE283D195E99D5F214DB0BE1 /* WorkoutDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3B06AA6FE7C3F03067D8143 /* WorkoutDetailView.swift */; };
+		DC5E15035D15FEBC19A27DED /* WorkoutFormView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52ACA05069BFC1AD90729166 /* WorkoutFormView.swift */; };
+		EF950C02DF8665649C96EF18 /* WorkoutListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A79378DDB47066EE70CAFE2F /* WorkoutListView.swift */; };
+		2E1E5BA3E38F5A2C62618599 /* AuthSecurityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5793A78B4D468B0ED49870A4 /* AuthSecurityTests.swift */; };
+		C1D3C16FEC44BE0019A92967 /* DashboardAnalyticsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3739A063C257A5C3801F3AAC /* DashboardAnalyticsTests.swift */; };
+		B01C3974D7B855710D444105 /* MockServices.swift in Sources */ = {isa = PBXBuildFile; fileRef = 462DF099BA13BC6BE59BE2B7 /* MockServices.swift */; };
+		AC9EBB3A2C6420B22F8AA773 /* WorkoutRepositoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B51426CEDDE7E82533A5A52 /* WorkoutRepositoryTests.swift */; };
+		20F2B65939325F9937132DCB /* FitForgeUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E1BB9A931A8F77FA7128C8A /* FitForgeUITests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		47BD8EEF470CA521194C3011 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 46F86FAA6BBF9AC94A7E4595 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 8D2AD30F6DCBE7AC05CB37E5;
+			remoteInfo = FitForge;
+		};
+		2A4198664724933438E1D343 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 46F86FAA6BBF9AC94A7E4595 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 8D2AD30F6DCBE7AC05CB37E5;
+			remoteInfo = FitForge;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		58C1EE74B8ECCA0255AEC66C /* FitForge.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FitForge.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		51005EAD7F1BF608978B62A3 /* FitForgeTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FitForgeTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		0183FC0EADEB07D97183A6CE /* FitForgeUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FitForgeUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		347612409916B628AFBC82FF /* FitForgeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FitForgeApp.swift; sourceTree = "<group>"; };
+		1D5E8D13F327EBFEA7BE1FFE /* MainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabView.swift; sourceTree = "<group>"; };
+		7810FCB0A6D68F8104810E55 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		88DA474AD9207F24E9EFF0D8 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		9E82291E46A17A34BE771D08 /* EmptyStateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmptyStateView.swift; sourceTree = "<group>"; };
+		6D4D2C90BE8B178CD73C1ED2 /* FitForgeEmblemView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FitForgeEmblemView.swift; sourceTree = "<group>"; };
+		BA087E50657E172610F10223 /* GoalProgressView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalProgressView.swift; sourceTree = "<group>"; };
+		8F092E4744980A15A4EA85E2 /* NumericKeypadView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NumericKeypadView.swift; sourceTree = "<group>"; };
+		7316B929C9EDB774EE46FB69 /* PatternLockGridView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PatternLockGridView.swift; sourceTree = "<group>"; };
+		01A69AC21AB1679A63C8D4A1 /* PinDotsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PinDotsView.swift; sourceTree = "<group>"; };
+		2EDD9B4BC82943E52DF1633D /* PrimaryButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrimaryButton.swift; sourceTree = "<group>"; };
+		04791ADA62E280D1665E0D90 /* PrivacyOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrivacyOverlayView.swift; sourceTree = "<group>"; };
+		7E4FA122D0E763A2C1448E6C /* StatCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatCardView.swift; sourceTree = "<group>"; };
+		84DA00D49DCC073BD0D0D901 /* StatusBadgeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusBadgeView.swift; sourceTree = "<group>"; };
+		CA8070345103F5F063DCBBCB /* WorkoutRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutRowView.swift; sourceTree = "<group>"; };
+		EFB8FD96CE27013779E2D6D9 /* AuthFlowState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthFlowState.swift; sourceTree = "<group>"; };
+		13FB29F8D2492C0425D9F642 /* AuthMethod.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthMethod.swift; sourceTree = "<group>"; };
+		CEB6D6ACAF22F831BF8BC4D5 /* DashboardStatistics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardStatistics.swift; sourceTree = "<group>"; };
+		49F08471F5DA415C16AAE00A /* MuscleGroup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MuscleGroup.swift; sourceTree = "<group>"; };
+		222E5C66B6429417D03E32FB /* SecurityConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SecurityConfig.swift; sourceTree = "<group>"; };
+		584A8A5CFCF6DEAD3CD15355 /* Workout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Workout.swift; sourceTree = "<group>"; };
+		2E828F9F688450511A1FFAD4 /* WorkoutStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutStatus.swift; sourceTree = "<group>"; };
+		EFAC5C9CADE9722935A05A77 /* BiometricService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BiometricService.swift; sourceTree = "<group>"; };
+		3036F7995C0401C82E069B9F /* CryptoService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CryptoService.swift; sourceTree = "<group>"; };
+		6F1B438F7CD74995883126A1 /* HapticService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HapticService.swift; sourceTree = "<group>"; };
+		C0830B65869FA8269E7B0118 /* KeychainService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainService.swift; sourceTree = "<group>"; };
+		26C1AA12FFE36DABB13B8E60 /* WorkoutRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutRepository.swift; sourceTree = "<group>"; };
+		C45881CB4AD39E34DC745A0F /* Constants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Constants.swift; sourceTree = "<group>"; };
+		4CA7CED7B3771EFA6B0A3E11 /* DateUtilities.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DateUtilities.swift; sourceTree = "<group>"; };
+		7BC4AC1B2E7F7A2780D3C202 /* NumberFormatting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NumberFormatting.swift; sourceTree = "<group>"; };
+		F76C68D9C980711E7357D106 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		1BE73619CBEE3737AE5A1FCB /* ValidationUtilities.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ValidationUtilities.swift; sourceTree = "<group>"; };
+		EC26B2EE325B5589501DE314 /* AuthViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthViewModel.swift; sourceTree = "<group>"; };
+		0021BB18AA3B5D813ED74336 /* DashboardViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardViewModel.swift; sourceTree = "<group>"; };
+		60D81C54AA56FC2011931D21 /* ProgressViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressViewModel.swift; sourceTree = "<group>"; };
+		5FEFB2A656DDA434C5F432CA /* SecuritySettingsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SecuritySettingsViewModel.swift; sourceTree = "<group>"; };
+		2A6794384AC8FB916EB55D10 /* SecuritySetupViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SecuritySetupViewModel.swift; sourceTree = "<group>"; };
+		FBF7928A7250603ED7EE0761 /* SettingsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsViewModel.swift; sourceTree = "<group>"; };
+		DDDE2D7268B4563CC52A73CF /* WorkoutDetailViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutDetailViewModel.swift; sourceTree = "<group>"; };
+		B12A5ACD6AE3B3F725ED0917 /* WorkoutFormViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutFormViewModel.swift; sourceTree = "<group>"; };
+		9CE5BD3FD059EF23184429D4 /* WorkoutListViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutListViewModel.swift; sourceTree = "<group>"; };
+		DDA54DDD4136F6B0E797FDD1 /* AppLockView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLockView.swift; sourceTree = "<group>"; };
+		F385606CE64D264007C61B56 /* PatternLockView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PatternLockView.swift; sourceTree = "<group>"; };
+		6DAEC44183981719C862E61D /* PinLockView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PinLockView.swift; sourceTree = "<group>"; };
+		E7594E836876E5BAAAF8E70C /* SecuritySetupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SecuritySetupView.swift; sourceTree = "<group>"; };
+		080FD874BF43E572E87F4DDB /* SplashView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashView.swift; sourceTree = "<group>"; };
+		BB6EFCBD96895CC0CB4E98F2 /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
+		A62AF73B19A679507033304D /* ProgressView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressView.swift; sourceTree = "<group>"; };
+		10C2086926194518C352CE77 /* SecuritySettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SecuritySettingsView.swift; sourceTree = "<group>"; };
+		FBCD4D8087FAD9FADD44FAB5 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		F3B06AA6FE7C3F03067D8143 /* WorkoutDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutDetailView.swift; sourceTree = "<group>"; };
+		52ACA05069BFC1AD90729166 /* WorkoutFormView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutFormView.swift; sourceTree = "<group>"; };
+		A79378DDB47066EE70CAFE2F /* WorkoutListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutListView.swift; sourceTree = "<group>"; };
+		5793A78B4D468B0ED49870A4 /* AuthSecurityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthSecurityTests.swift; sourceTree = "<group>"; };
+		3739A063C257A5C3801F3AAC /* DashboardAnalyticsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardAnalyticsTests.swift; sourceTree = "<group>"; };
+		462DF099BA13BC6BE59BE2B7 /* MockServices.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockServices.swift; sourceTree = "<group>"; };
+		6B51426CEDDE7E82533A5A52 /* WorkoutRepositoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutRepositoryTests.swift; sourceTree = "<group>"; };
+		0E1BB9A931A8F77FA7128C8A /* FitForgeUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FitForgeUITests.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		6EFAB1ECC0D092E20FE51FCD /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		54AB89D79F92BD2966E41BD8 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		77F6F6B69FA02A17CD464E6B /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		518DA81DB9B99529C0C0AEBE = {
+			isa = PBXGroup;
+			children = (
+				F6C4AF417D96E34AFF4C9249 /* FitForge */,
+				D5CAE164663F0B6A6CD90664 /* FitForgeTests */,
+				68EDA0E5FEBCB2C2D1B093B1 /* FitForgeUITests */,
+				547D009064F7C3F13BEF3460 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		547D009064F7C3F13BEF3460 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				58C1EE74B8ECCA0255AEC66C /* FitForge.app */,
+				51005EAD7F1BF608978B62A3 /* FitForgeTests.xctest */,
+				0183FC0EADEB07D97183A6CE /* FitForgeUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		F6C4AF417D96E34AFF4C9249 /* FitForge */ = {
+			isa = PBXGroup;
+			children = (
+				EFAEE648E16EA55A4FED24B5,
+				88DA474AD9207F24E9EFF0D8,
+				C4061D01A43C4BDE23E8A275,
+				5BDB3909EA2272436D15B34B,
+				0BDE624E289D3F2DF65EA257,
+				02A03C805F7508E794CF4626,
+				F0C6E11D5A1104A9879E3EB5,
+				ABE06BBF3EA22B31B9551CB7,
+			);
+			path = FitForge;
+			sourceTree = "<group>";
+		};
+		EFAEE648E16EA55A4FED24B5 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				347612409916B628AFBC82FF,
+				1D5E8D13F327EBFEA7BE1FFE,
+				7810FCB0A6D68F8104810E55,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		C4061D01A43C4BDE23E8A275 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				9E82291E46A17A34BE771D08,
+				6D4D2C90BE8B178CD73C1ED2,
+				BA087E50657E172610F10223,
+				8F092E4744980A15A4EA85E2,
+				7316B929C9EDB774EE46FB69,
+				01A69AC21AB1679A63C8D4A1,
+				2EDD9B4BC82943E52DF1633D,
+				04791ADA62E280D1665E0D90,
+				7E4FA122D0E763A2C1448E6C,
+				84DA00D49DCC073BD0D0D901,
+				CA8070345103F5F063DCBBCB,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		5BDB3909EA2272436D15B34B /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				EFB8FD96CE27013779E2D6D9,
+				13FB29F8D2492C0425D9F642,
+				CEB6D6ACAF22F831BF8BC4D5,
+				49F08471F5DA415C16AAE00A,
+				222E5C66B6429417D03E32FB,
+				584A8A5CFCF6DEAD3CD15355,
+				2E828F9F688450511A1FFAD4,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		0BDE624E289D3F2DF65EA257 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				EFAC5C9CADE9722935A05A77,
+				3036F7995C0401C82E069B9F,
+				6F1B438F7CD74995883126A1,
+				C0830B65869FA8269E7B0118,
+				26C1AA12FFE36DABB13B8E60,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		02A03C805F7508E794CF4626 /* Utilities */ = {
+			isa = PBXGroup;
+			children = (
+				C45881CB4AD39E34DC745A0F,
+				4CA7CED7B3771EFA6B0A3E11,
+				7BC4AC1B2E7F7A2780D3C202,
+				F76C68D9C980711E7357D106,
+				1BE73619CBEE3737AE5A1FCB,
+			);
+			path = Utilities;
+			sourceTree = "<group>";
+		};
+		F0C6E11D5A1104A9879E3EB5 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				EC26B2EE325B5589501DE314,
+				0021BB18AA3B5D813ED74336,
+				60D81C54AA56FC2011931D21,
+				5FEFB2A656DDA434C5F432CA,
+				2A6794384AC8FB916EB55D10,
+				FBF7928A7250603ED7EE0761,
+				DDDE2D7268B4563CC52A73CF,
+				B12A5ACD6AE3B3F725ED0917,
+				9CE5BD3FD059EF23184429D4,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		ABE06BBF3EA22B31B9551CB7 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				69BA1918376234B682D12BBB,
+				355E7A6F46CB36D160260A42,
+				A7826AA9DC61B768D315E39C,
+				CB0221866F016DC03991C93A,
+				03B3D9A2A083E49AC79C9E01,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		69BA1918376234B682D12BBB /* Authentication */ = {
+			isa = PBXGroup;
+			children = (
+				DDA54DDD4136F6B0E797FDD1,
+				F385606CE64D264007C61B56,
+				6DAEC44183981719C862E61D,
+				E7594E836876E5BAAAF8E70C,
+				080FD874BF43E572E87F4DDB,
+			);
+			path = Authentication;
+			sourceTree = "<group>";
+		};
+		355E7A6F46CB36D160260A42 /* Dashboard */ = {
+			isa = PBXGroup;
+			children = (
+				BB6EFCBD96895CC0CB4E98F2,
+			);
+			path = Dashboard;
+			sourceTree = "<group>";
+		};
+		A7826AA9DC61B768D315E39C /* Progress */ = {
+			isa = PBXGroup;
+			children = (
+				A62AF73B19A679507033304D,
+			);
+			path = Progress;
+			sourceTree = "<group>";
+		};
+		CB0221866F016DC03991C93A /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				10C2086926194518C352CE77,
+				FBCD4D8087FAD9FADD44FAB5,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		03B3D9A2A083E49AC79C9E01 /* Workouts */ = {
+			isa = PBXGroup;
+			children = (
+				F3B06AA6FE7C3F03067D8143,
+				52ACA05069BFC1AD90729166,
+				A79378DDB47066EE70CAFE2F,
+			);
+			path = Workouts;
+			sourceTree = "<group>";
+		};
+		D5CAE164663F0B6A6CD90664 /* FitForgeTests */ = {
+			isa = PBXGroup;
+			children = (
+				5793A78B4D468B0ED49870A4,
+				3739A063C257A5C3801F3AAC,
+				462DF099BA13BC6BE59BE2B7,
+				6B51426CEDDE7E82533A5A52,
+			);
+			path = FitForgeTests;
+			sourceTree = "<group>";
+		};
+		68EDA0E5FEBCB2C2D1B093B1 /* FitForgeUITests */ = {
+			isa = PBXGroup;
+			children = (
+				0E1BB9A931A8F77FA7128C8A,
+			);
+			path = FitForgeUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		8D2AD30F6DCBE7AC05CB37E5 /* FitForge */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5505F9AF814A7F0992DE2402 /* Build configuration list for PBXNativeTarget "FitForge" */;
+			buildPhases = (
+				4821909E9BF9E73E471FEA84 /* Sources */,
+				6EFAB1ECC0D092E20FE51FCD /* Frameworks */,
+				F667297ED3AB90EAC07798D4 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = FitForge;
+			productName = FitForge;
+			productReference = 58C1EE74B8ECCA0255AEC66C /* FitForge.app */;
+			productType = "com.apple.product-type.application";
+		};
+		69FA33E2252A8FA66673983A /* FitForgeTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E5A230C5C352779E4F6499D2 /* Build configuration list for PBXNativeTarget "FitForgeTests" */;
+			buildPhases = (
+				BDA9E329ACCE0E746140CA84 /* Sources */,
+				54AB89D79F92BD2966E41BD8 /* Frameworks */,
+				25B7C02526925672442B0E39 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				BE5EB07F8419F29F5E649C20 /* PBXTargetDependency */,
+			);
+			name = FitForgeTests;
+			productName = FitForgeTests;
+			productReference = 51005EAD7F1BF608978B62A3 /* FitForgeTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		68192ABCEFDBB4F88064F20E /* FitForgeUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 010BE037079F77F48AB53CAC /* Build configuration list for PBXNativeTarget "FitForgeUITests" */;
+			buildPhases = (
+				BC4A44D7EADDA72B53BE44B6 /* Sources */,
+				77F6F6B69FA02A17CD464E6B /* Frameworks */,
+				29EB0851F4C1271B5A9B069B /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				0EC46F62B61EB7C0B5B6AA6A /* PBXTargetDependency */,
+			);
+			name = FitForgeUITests;
+			productName = FitForgeUITests;
+			productReference = 0183FC0EADEB07D97183A6CE /* FitForgeUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		46F86FAA6BBF9AC94A7E4595 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					8D2AD30F6DCBE7AC05CB37E5 = { CreatedOnToolsVersion = 15.0; };
+					69FA33E2252A8FA66673983A = { CreatedOnToolsVersion = 15.0; TestTargetID = 8D2AD30F6DCBE7AC05CB37E5; };
+					68192ABCEFDBB4F88064F20E = { CreatedOnToolsVersion = 15.0; TestTargetID = 8D2AD30F6DCBE7AC05CB37E5; };
+				};
+			};
+			buildConfigurationList = 7EF2517A8FE63F4681EC5EEA /* Build configuration list for PBXProject "FitForge" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (en, Base);
+			mainGroup = 518DA81DB9B99529C0C0AEBE;
+			productRefGroup = 547D009064F7C3F13BEF3460 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				8D2AD30F6DCBE7AC05CB37E5 /* FitForge */,
+				69FA33E2252A8FA66673983A /* FitForgeTests */,
+				68192ABCEFDBB4F88064F20E /* FitForgeUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		F667297ED3AB90EAC07798D4 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				66E26E317CB5EEE29E915945 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		25B7C02526925672442B0E39 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		29EB0851F4C1271B5A9B069B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		4821909E9BF9E73E471FEA84 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0D5A5C560E9964007E62FA6C /* FitForgeApp.swift in Sources */,
+				20B2D385C4574F1143979903 /* MainTabView.swift in Sources */,
+				7B1354764049BAA6CDB1E025 /* RootView.swift in Sources */,
+				DBBE4100DBEE90B0BFB7C6AF /* EmptyStateView.swift in Sources */,
+				E1D87E2D3075C1609569CC46 /* FitForgeEmblemView.swift in Sources */,
+				526BE49535D1382B2090CF16 /* GoalProgressView.swift in Sources */,
+				F39A4149C7F551C5357C480F /* NumericKeypadView.swift in Sources */,
+				44C09F1C70FB40087569C9F0 /* PatternLockGridView.swift in Sources */,
+				C5A38F7CEC11DCEAFE751BE4 /* PinDotsView.swift in Sources */,
+				7E5AC0B296048E77C17F6E62 /* PrimaryButton.swift in Sources */,
+				148AABE83227C834D6DCE370 /* PrivacyOverlayView.swift in Sources */,
+				5056E3736F23BD6F9BB06388 /* StatCardView.swift in Sources */,
+				05543A6A0944177347AC1D0A /* StatusBadgeView.swift in Sources */,
+				09C8FA2CE07E034B2F30092E /* WorkoutRowView.swift in Sources */,
+				95BE6E07CE02F0D1D67F0947 /* AuthFlowState.swift in Sources */,
+				6C93FAF1AA3B839909A0ABAD /* AuthMethod.swift in Sources */,
+				4875E5C7A98727B5C37CA481 /* DashboardStatistics.swift in Sources */,
+				239C0D3D8AEE5EE97FDB33B2 /* MuscleGroup.swift in Sources */,
+				E606F0ECD886800808AD5F31 /* SecurityConfig.swift in Sources */,
+				EDC3DD6C771A36709EE90D03 /* Workout.swift in Sources */,
+				502B5DA7BDFB69D5F07C94EA /* WorkoutStatus.swift in Sources */,
+				9677306EA95020D0672F5143 /* BiometricService.swift in Sources */,
+				AA5509355F77C989A8681868 /* CryptoService.swift in Sources */,
+				AA7A61C74FB43A336BCCD97E /* HapticService.swift in Sources */,
+				BAE2D66D2AE8DFE6906BF256 /* KeychainService.swift in Sources */,
+				ADA78172EF75AFE6047D8401 /* WorkoutRepository.swift in Sources */,
+				BB61D83C8EFC4260E3A963C7 /* Constants.swift in Sources */,
+				61C16FFCBF4F1F40BA25C746 /* DateUtilities.swift in Sources */,
+				292FFE68C49CD143D51D92B6 /* NumberFormatting.swift in Sources */,
+				7190D2CFCA584EEB033C6754 /* Theme.swift in Sources */,
+				639A52EEF8193B60A578E967 /* ValidationUtilities.swift in Sources */,
+				3C11B855BD4ED65F705CF1D5 /* AuthViewModel.swift in Sources */,
+				A02EA960167DE332F81E9C00 /* DashboardViewModel.swift in Sources */,
+				F4B27C268C54CA4E86B8E0B8 /* ProgressViewModel.swift in Sources */,
+				949D3BB0F1ED99F7D63D1186 /* SecuritySettingsViewModel.swift in Sources */,
+				A992BC181847B4353415638D /* SecuritySetupViewModel.swift in Sources */,
+				E7B510F4271CD9D8835D67A7 /* SettingsViewModel.swift in Sources */,
+				731F5B7AF9D14803E68F006D /* WorkoutDetailViewModel.swift in Sources */,
+				0C61E8E677E51010CEA32601 /* WorkoutFormViewModel.swift in Sources */,
+				FC50C57D8BD1F0387C33848D /* WorkoutListViewModel.swift in Sources */,
+				7FC179886395A8EBB45C7BCF /* AppLockView.swift in Sources */,
+				5D8E8CDBEE92B69503B8B308 /* PatternLockView.swift in Sources */,
+				3395EDD9C2E06E04B1AE4EC0 /* PinLockView.swift in Sources */,
+				67BA35471FD6111C34431680 /* SecuritySetupView.swift in Sources */,
+				6A2C5DE515F85AA59DB34408 /* SplashView.swift in Sources */,
+				874EEBF5E819F6482CBBFA07 /* DashboardView.swift in Sources */,
+				09EDD6BA4BE262DE7639CBFE /* ProgressView.swift in Sources */,
+				30C428736348CDF1E94B3A6A /* SecuritySettingsView.swift in Sources */,
+				40EAF24D23D5582A28F5F868 /* SettingsView.swift in Sources */,
+				FE283D195E99D5F214DB0BE1 /* WorkoutDetailView.swift in Sources */,
+				DC5E15035D15FEBC19A27DED /* WorkoutFormView.swift in Sources */,
+				EF950C02DF8665649C96EF18 /* WorkoutListView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BDA9E329ACCE0E746140CA84 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2E1E5BA3E38F5A2C62618599 /* AuthSecurityTests.swift in Sources */,
+				C1D3C16FEC44BE0019A92967 /* DashboardAnalyticsTests.swift in Sources */,
+				B01C3974D7B855710D444105 /* MockServices.swift in Sources */,
+				AC9EBB3A2C6420B22F8AA773 /* WorkoutRepositoryTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BC4A44D7EADDA72B53BE44B6 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				20F2B65939325F9937132DCB /* FitForgeUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		BE5EB07F8419F29F5E649C20 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 8D2AD30F6DCBE7AC05CB37E5 /* FitForge */;
+			targetProxy = 47BD8EEF470CA521194C3011 /* PBXContainerItemProxy */;
+		};
+		0EC46F62B61EB7C0B5B6AA6A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 8D2AD30F6DCBE7AC05CB37E5 /* FitForge */;
+			targetProxy = 2A4198664724933438E1D343 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		969595A508627F35A110362C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1";
+			};
+			name = Debug;
+		};
+		4C95F91A6D5CD87BB5DB8FDD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_NS_ASSERTIONS = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1";
+			};
+			name = Release;
+		};
+		C0DD1C3E4BFC124D878FE440 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = FitForge;
+				INFOPLIST_KEY_NSFaceIDUsageDescription = "FitForge uses Face ID to securely unlock your workout routines and gym logbook.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_ColorName = LaunchBackground;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.fitforge.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1";
+			};
+			name = Debug;
+		};
+		699FCDBED06EC64C8A6B513F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = FitForge;
+				INFOPLIST_KEY_NSFaceIDUsageDescription = "FitForge uses Face ID to securely unlock your workout routines and gym logbook.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_ColorName = LaunchBackground;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.fitforge.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1";
+			};
+			name = Release;
+		};
+		B1F05F06510EE3683971BC0B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.fitforge.app.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FitForge.app/FitForge";
+			};
+			name = Debug;
+		};
+		D7748B0D11C986601399B73D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.fitforge.app.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FitForge.app/FitForge";
+			};
+			name = Release;
+		};
+		62F77B208CB49DC2272E538D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.fitforge.app.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1";
+				TEST_TARGET_NAME = FitForge;
+			};
+			name = Debug;
+		};
+		94DEA534ADB232C36F412E4C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.fitforge.app.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1";
+				TEST_TARGET_NAME = FitForge;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		7EF2517A8FE63F4681EC5EEA /* Build configuration list for PBXProject "FitForge" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				969595A508627F35A110362C /* Debug */,
+				4C95F91A6D5CD87BB5DB8FDD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5505F9AF814A7F0992DE2402 /* Build configuration list for PBXNativeTarget "FitForge" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C0DD1C3E4BFC124D878FE440 /* Debug */,
+				699FCDBED06EC64C8A6B513F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		E5A230C5C352779E4F6499D2 /* Build configuration list for PBXNativeTarget "FitForgeTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B1F05F06510EE3683971BC0B /* Debug */,
+				D7748B0D11C986601399B73D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		010BE037079F77F48AB53CAC /* Build configuration list for PBXNativeTarget "FitForgeUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				62F77B208CB49DC2272E538D /* Debug */,
+				94DEA534ADB232C36F412E4C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 46F86FAA6BBF9AC94A7E4595 /* Project object */;
+}

@@ -1,0 +1,228 @@
+import SwiftData
+import SwiftUI
+
+/// Searchable, filterable, and sortable gym logbook history screen.
+struct WorkoutListView: View {
+    @Environment(\.modelContext) private var modelContext
+    @Query(sort: \Workout.workoutDate, order: .reverse) private var workouts: [Workout]
+
+    @StateObject private var viewModel = WorkoutListViewModel()
+    @ObservedObject var settingsViewModel: SettingsViewModel
+    let onAddWorkout: () -> Void
+
+    @State private var showDateFilterSheet = false
+
+    private var filteredWorkouts: [Workout] {
+        viewModel.filteredWorkouts(from: workouts)
+    }
+
+    var body: some View {
+        NavigationStack {
+            VStack(spacing: 0) {
+                filterBar
+
+                if workouts.isEmpty {
+                    ScrollView {
+                        EmptyStateView(
+                            systemImage: "dumbbell.fill",
+                            title: "Your Logbook Is Empty",
+                            message: "Record your first strength workout, cardio session, or rest day to begin tracking progress.",
+                            actionTitle: "Add Workout",
+                            action: onAddWorkout
+                        )
+                        .padding(Theme.screenPadding)
+                    }
+                } else if filteredWorkouts.isEmpty {
+                    ScrollView {
+                        EmptyStateView(
+                            systemImage: "magnifyingglass",
+                            title: "No Matching Workouts",
+                            message: "Try adjusting your search query, status, muscle group, or date range.",
+                            actionTitle: "Clear Filters",
+                            action: {
+                                viewModel.clearFilters()
+                            }
+                        )
+                        .padding(Theme.screenPadding)
+                    }
+                } else {
+                    ScrollView {
+                        LazyVStack(spacing: 12) {
+                            ForEach(filteredWorkouts) { workout in
+                                NavigationLink {
+                                    WorkoutDetailView(
+                                        workout: workout,
+                                        repository: WorkoutRepository(modelContext: modelContext),
+                                        weightUnit: settingsViewModel.weightUnit
+                                    )
+                                } label: {
+                                    WorkoutRowView(
+                                        workout: workout,
+                                        weightUnit: settingsViewModel.weightUnit
+                                    )
+                                }
+                                .buttonStyle(.plain)
+                            }
+                        }
+                        .padding(Theme.screenPadding)
+                    }
+                }
+            }
+            .royalScreenBackground()
+            .navigationTitle("Workouts")
+            .searchable(text: $viewModel.searchText, prompt: "Search exercise or muscle group")
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button(action: onAddWorkout) {
+                        Image(systemName: "plus.circle.fill")
+                            .font(.title3)
+                            .foregroundStyle(Theme.metallicGold)
+                    }
+                    .accessibilityLabel("Add Workout")
+                }
+
+                ToolbarItem(placement: .topBarLeading) {
+                    Menu {
+                        Picker("Sort Order", selection: $viewModel.sortOrder) {
+                            ForEach(WorkoutSortOrder.allCases) { order in
+                                Label(order.rawValue, systemImage: "arrow.up.arrow.down")
+                                    .tag(order)
+                            }
+                        }
+
+                        Divider()
+
+                        Button {
+                            showDateFilterSheet = true
+                        } label: {
+                            Label(
+                                viewModel.isDateRangeEnabled ? "Edit Date Range" : "Filter by Date Range",
+                                systemImage: "calendar"
+                            )
+                        }
+
+                        if viewModel.hasActiveFilters {
+                            Button(role: .destructive) {
+                                viewModel.clearFilters()
+                            } label: {
+                                Label("Clear All Filters", systemImage: "xmark.circle")
+                            }
+                        }
+                    } label: {
+                        Label("Filter", systemImage: viewModel.hasActiveFilters ? "line.3.horizontal.decrease.circle.fill" : "line.3.horizontal.decrease.circle")
+                            .foregroundStyle(Theme.metallicGold)
+                    }
+                    .accessibilityLabel("Sort and Filter Options")
+                }
+            }
+            .sheet(isPresented: $showDateFilterSheet) {
+                dateRangeFilterSheet
+            }
+        }
+    }
+
+    private var filterBar: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+                Menu {
+                    Button("All Muscles") {
+                        viewModel.selectedMuscleGroup = nil
+                    }
+                    ForEach(MuscleGroup.allCases) { group in
+                        Button {
+                            viewModel.selectedMuscleGroup = group
+                        } label: {
+                            Label(group.displayName, systemImage: group.symbolName)
+                        }
+                    }
+                } label: {
+                    filterChip(
+                        title: viewModel.selectedMuscleGroup?.displayName ?? "Muscle Group",
+                        isActive: viewModel.selectedMuscleGroup != nil
+                    )
+                }
+
+                ForEach(WorkoutStatus.allCases) { status in
+                    Button {
+                        viewModel.selectedStatus = (viewModel.selectedStatus == status) ? nil : status
+                    } label: {
+                        filterChip(
+                            title: status.displayName,
+                            isActive: viewModel.selectedStatus == status
+                        )
+                    }
+                    .buttonStyle(.plain)
+                }
+
+                if viewModel.isDateRangeEnabled {
+                    Button {
+                        viewModel.isDateRangeEnabled = false
+                    } label: {
+                        filterChip(title: "Date Range ×", isActive: true)
+                    }
+                    .buttonStyle(.plain)
+                }
+
+                if viewModel.hasActiveFilters {
+                    Button("Clear") {
+                        viewModel.clearFilters()
+                    }
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(Theme.metallicGold)
+                    .padding(.horizontal, 8)
+                }
+            }
+            .padding(.horizontal, Theme.screenPadding)
+            .padding(.vertical, 10)
+        }
+        .background(Theme.elevatedBackground)
+    }
+
+    private func filterChip(title: String, isActive: Bool) -> some View {
+        Text(title)
+            .font(.caption.weight(.semibold))
+            .foregroundStyle(isActive ? Theme.primaryBackground : Theme.titaniumSilver)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 7)
+            .background(
+                Capsule(style: .continuous)
+                    .fill(isActive ? Theme.metallicGold : Theme.cardBackground)
+            )
+            .overlay(
+                Capsule(style: .continuous)
+                    .strokeBorder(isActive ? Theme.metallicGold : Theme.titaniumBorderColor, lineWidth: 0.8)
+            )
+    }
+
+    private var dateRangeFilterSheet: some View {
+        NavigationStack {
+            Form {
+                Toggle("Enable Date Range Filter", isOn: $viewModel.isDateRangeEnabled)
+                    .tint(Theme.metallicGold)
+                    .listRowBackground(Theme.cardBackground)
+
+                DatePicker("From", selection: $viewModel.startDate, displayedComponents: .date)
+                    .tint(Theme.metallicGold)
+                    .listRowBackground(Theme.cardBackground)
+
+                DatePicker("To", selection: $viewModel.endDate, displayedComponents: .date)
+                    .tint(Theme.metallicGold)
+                    .listRowBackground(Theme.cardBackground)
+            }
+            .scrollContentBackground(.hidden)
+            .royalScreenBackground()
+            .navigationTitle("Date Range")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Done") {
+                        showDateFilterSheet = false
+                    }
+                    .foregroundStyle(Theme.metallicGold)
+                }
+            }
+        }
+        .preferredColorScheme(.dark)
+        .presentationDetents([.medium])
+    }
+}
