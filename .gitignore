@@ -1,5 +1,47 @@
+# === macOS ===
 .DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# === Xcode User Data ===
 xcuserdata/
 *.xcuserstate
+*.xcscmblueprint
+*.xccheckout
+
+# === Xcode Build Artifacts ===
 DerivedData/
+build/
 .build/
+*.moved-aside
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# === Swift Package Manager ===
+.swiftpm/
+Packages/
+Package.resolved
+
+# === Code Coverage ===
+*.gcda
+*.gcno
+*.profdata
+*.profraw
+
+# === Generated Review Artifacts ===
+FitForge_V1.*_Review/
+FitForge_V1.*_Review.zip
+*_Review/
+*_Review.zip
+
+# === Temporary Files ===
+*.tmp
+*.swp
+*~
+\#*\#
+
+# === Playground ===
+timeline.xctimeline
+playground.xcworkspace
