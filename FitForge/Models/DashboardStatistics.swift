@@ -32,13 +32,14 @@ struct DashboardStatistics: Equatable {
     )
 }
 
-/// Daily activity count used for Dashboard and Progress charts.
+/// Daily or bucketed activity point used for Dashboard and Progress charts.
 struct DailyActivityPoint: Identifiable, Equatable {
     let date: Date
     let label: String
     let completedCount: Int
     let totalVolumeKg: Double
     let totalDurationMinutes: Int
+    var isFuture: Bool = false
 
     var id: Date { date }
     var isActive: Bool { completedCount > 0 }
@@ -51,6 +52,11 @@ struct MuscleGroupSummary: Identifiable, Equatable {
     let totalVolumeKg: Double
 
     var id: MuscleGroup { muscleGroup }
+
+    func percentage(of totalCompleted: Int) -> Double {
+        guard totalCompleted > 0 else { return 0 }
+        return (Double(completedCount) / Double(totalCompleted)) * 100.0
+    }
 }
 
 /// Time range filter for Progress & Analytics.
@@ -65,6 +71,7 @@ enum AnalyticsTimeRange: String, CaseIterable, Identifiable {
 /// Comprehensive analytics dataset for the Progress screen.
 struct ProgressAnalytics: Equatable {
     let range: AnalyticsTimeRange
+    let dateRangeLabel: String
     let completedCount: Int
     let totalVolumeKg: Double
     let totalDurationSeconds: Int
@@ -74,15 +81,22 @@ struct ProgressAnalytics: Equatable {
     let weeklyGoalTarget: Int
     let frequencyPoints: [DailyActivityPoint]
     let muscleDistribution: [MuscleGroupSummary]
+    let exerciseSummaries: [ExercisePerformanceSummary]
 
     var weeklyGoalProgress: Double {
         guard weeklyGoalTarget > 0 else { return 0 }
         return min(1.0, Double(weeklyActiveDays) / Double(weeklyGoalTarget))
     }
 
+    /// Elapsed observations excluding future dates so charts never show future days as zero-workout data.
+    var chartPoints: [DailyActivityPoint] {
+        frequencyPoints.filter { !$0.isFuture }
+    }
+
     static func empty(range: AnalyticsTimeRange, weeklyGoalTarget: Int) -> ProgressAnalytics {
         ProgressAnalytics(
             range: range,
+            dateRangeLabel: "",
             completedCount: 0,
             totalVolumeKg: 0,
             totalDurationSeconds: 0,
@@ -91,7 +105,8 @@ struct ProgressAnalytics: Equatable {
             weeklyActiveDays: 0,
             weeklyGoalTarget: weeklyGoalTarget,
             frequencyPoints: [],
-            muscleDistribution: []
+            muscleDistribution: [],
+            exerciseSummaries: []
         )
     }
 }

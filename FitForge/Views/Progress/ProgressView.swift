@@ -1,8 +1,7 @@
-import Charts
 import SwiftData
 import SwiftUI
 
-/// Dedicated detailed fitness analytics screen powered by native Swift Charts and real SwiftData records.
+/// Dedicated Progress & Exercise Analytics screen backed by real SwiftData records.
 struct FitForgeProgressView: View {
     @Query(sort: \Workout.workoutDate, order: .reverse) private var workouts: [Workout]
     @StateObject private var viewModel = ProgressViewModel()
@@ -25,33 +24,35 @@ struct FitForgeProgressView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: Theme.Spacing.md) {
-                    Picker("Time Range", selection: $viewModel.selectedRange) {
-                        ForEach(AnalyticsTimeRange.allCases) { range in
-                            Text(range.rawValue).tag(range)
-                        }
-                    }
-                    .pickerStyle(.segmented)
+                    timeRangeSelector
+
+                    overallSummaryCard
 
                     if analytics.completedCount == 0 {
-                        compactStreaksBanner
-
                         EmptyStateView(
                             systemImage: "chart.xyaxis.line",
                             title: "No Completed Workouts in \(viewModel.selectedRange.rawValue)",
                             message: hasPlannedWorkouts
-                                ? "Mark a planned session complete or log a new workout to generate analytics."
-                                : "Complete a workout session to view activity, volume, duration, and muscle analytics.",
+                                ? "Mark a planned session complete or log a new workout to unlock insights."
+                                : "Complete a workout session to view training insights and exercise performance.",
                             actionTitle: onAddWorkout != nil ? "Log Workout" : nil,
                             action: onAddWorkout,
                             secondaryActionTitle: hasPlannedWorkouts ? "View Planned Workouts" : nil,
                             secondaryAction: hasPlannedWorkouts ? onViewPlannedWorkouts : nil
                         )
                     } else {
-                        compactSummaryMetricsCard
-                        workoutFrequencyChartCard
-                        trainingVolumeChartCard
-                        durationTrendChartCard
-                        muscleDistributionCard
+                        TrainingInsightsChartView(
+                            analytics: analytics,
+                            selectedMetric: $viewModel.selectedInsightMetric,
+                            weightUnit: settingsViewModel.weightUnit
+                        )
+
+                        MuscleDistributionCard(
+                            summaries: analytics.muscleDistribution,
+                            totalCompleted: analytics.completedCount
+                        )
+
+                        exerciseBreakdownPreviewSection
                     }
                 }
                 .padding(.horizontal, Theme.screenPadding)
@@ -65,22 +66,40 @@ struct FitForgeProgressView: View {
         }
     }
 
-    private var compactStreaksBanner: some View {
-        HStack {
-            Label("Current Streak: \(analytics.currentStreak)d", systemImage: "flame.fill")
-                .font(.caption.weight(.semibold))
-                .foregroundStyle(Theme.metallicGold)
-            Spacer()
-            Label("Longest: \(analytics.longestStreak)d", systemImage: "trophy.fill")
-                .font(.caption.weight(.semibold))
-                .foregroundStyle(Theme.titaniumSilver)
+    private var timeRangeSelector: some View {
+        HStack(spacing: Theme.Spacing.xs) {
+            ForEach(AnalyticsTimeRange.allCases) { range in
+                let isSelected = viewModel.selectedRange == range
+                Button {
+                    viewModel.selectedRange = range
+                } label: {
+                    Text(range.rawValue)
+                        .font(.caption.weight(isSelected ? .bold : .semibold))
+                        .foregroundStyle(isSelected ? Theme.primaryBackground : Theme.titaniumSilver)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 8)
+                        .background(
+                            RoundedRectangle(cornerRadius: Theme.cornerRadiusSmall, style: .continuous)
+                                .fill(isSelected ? AnyShapeStyle(Theme.goldGradient) : AnyShapeStyle(Color.clear))
+                        )
+                }
+                .buttonStyle(.plain)
+                .accessibilityAddTraits(isSelected ? .isSelected : [])
+            }
         }
-        .padding(Theme.Spacing.md)
-        .royalCard(cornerRadius: Theme.cornerRadiusMedium)
+        .padding(4)
+        .background(
+            RoundedRectangle(cornerRadius: Theme.cornerRadiusMedium, style: .continuous)
+                .fill(Theme.cardBackground)
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: Theme.cornerRadiusMedium, style: .continuous)
+                .strokeBorder(Theme.titaniumBorderColor, lineWidth: 0.8)
+        )
     }
 
-    private var compactSummaryMetricsCard: some View {
-        VStack(spacing: Theme.Spacing.md) {
+    private var overallSummaryCard: some View {
+        VStack(spacing: Theme.Spacing.sm) {
             HStack(spacing: 0) {
                 summaryMetricColumn(
                     title: "Completed",
@@ -89,7 +108,7 @@ struct FitForgeProgressView: View {
                 )
 
                 Divider()
-                    .frame(height: 30)
+                    .frame(height: 28)
                     .overlay(Theme.titaniumBorderColor)
 
                 summaryMetricColumn(
@@ -99,7 +118,7 @@ struct FitForgeProgressView: View {
                 )
 
                 Divider()
-                    .frame(height: 30)
+                    .frame(height: 28)
                     .overlay(Theme.titaniumBorderColor)
 
                 summaryMetricColumn(
@@ -113,19 +132,19 @@ struct FitForgeProgressView: View {
                 .overlay(Theme.titaniumBorderColor)
 
             HStack {
-                Label("Current Streak: \(analytics.currentStreak)d", systemImage: "flame.fill")
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(Theme.metallicGold)
+                Label("All-Time Streaks:", systemImage: "flame.fill")
+                    .font(.caption.weight(.medium))
+                    .foregroundStyle(Theme.secondaryText)
 
                 Spacer()
 
-                Label("Longest Streak: \(analytics.longestStreak)d", systemImage: "trophy.fill")
+                Text("Current \(analytics.currentStreak)d • Longest \(analytics.longestStreak)d")
                     .font(.caption.weight(.semibold))
-                    .foregroundStyle(Theme.titaniumSilver)
+                    .foregroundStyle(Theme.metallicGold)
             }
         }
         .padding(Theme.Spacing.md)
-        .royalCard(cornerRadius: Theme.cornerRadiusMedium, highlighted: true)
+        .royalCard(cornerRadius: Theme.cornerRadiusMedium, highlighted: analytics.completedCount > 0)
     }
 
     private func summaryMetricColumn(title: String, value: String, color: Color) -> some View {
@@ -145,173 +164,46 @@ struct FitForgeProgressView: View {
         .accessibilityLabel("\(title): \(value)")
     }
 
-    private var workoutFrequencyChartCard: some View {
+    private var exerciseBreakdownPreviewSection: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
-            Text(frequencyChartTitle)
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(Theme.primaryText)
+            HStack {
+                Text("Exercise Breakdown")
+                    .font(.subheadline.weight(.bold))
+                    .foregroundStyle(Theme.primaryText)
 
-            Chart(analytics.frequencyPoints) { point in
-                BarMark(
-                    x: .value("Period", point.label),
-                    y: .value("Workouts", point.completedCount)
-                )
-                .foregroundStyle(Theme.goldGradient)
-                .cornerRadius(5)
-            }
-            .chartYAxis {
-                AxisMarks(position: .leading) { _ in
-                    AxisGridLine(stroke: StrokeStyle(lineWidth: 0.5))
-                        .foregroundStyle(Theme.titaniumBorderColor)
-                    AxisValueLabel()
-                        .foregroundStyle(Theme.secondaryText)
-                }
-            }
-            .chartXAxis {
-                AxisMarks { _ in
-                    AxisValueLabel()
-                        .foregroundStyle(Theme.secondaryText)
-                }
-            }
-            .frame(height: 155)
-        }
-        .padding(Theme.Spacing.md)
-        .royalCard(cornerRadius: Theme.cornerRadiusMedium)
-    }
+                Spacer()
 
-    private var trainingVolumeChartCard: some View {
-        VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
-            Text("Training Volume (\(settingsViewModel.weightUnit.shortLabel))")
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(Theme.primaryText)
-
-            Chart(analytics.frequencyPoints) { point in
-                let convertedVolume = settingsViewModel.weightUnit.converted(fromKilograms: point.totalVolumeKg)
-                AreaMark(
-                    x: .value("Period", point.label),
-                    y: .value("Volume", convertedVolume)
-                )
-                .foregroundStyle(
-                    LinearGradient(
-                        colors: [Theme.metallicGold.opacity(0.30), Theme.metallicGold.opacity(0.02)],
-                        startPoint: .top,
-                        endPoint: .bottom
-                    )
-                )
-
-                LineMark(
-                    x: .value("Period", point.label),
-                    y: .value("Volume", convertedVolume)
-                )
-                .foregroundStyle(Theme.metallicGold)
-                .lineStyle(StrokeStyle(lineWidth: 2.2, lineCap: .round))
-
-                PointMark(
-                    x: .value("Period", point.label),
-                    y: .value("Volume", convertedVolume)
-                )
-                .foregroundStyle(Theme.metallicGold)
-            }
-            .chartYAxis {
-                AxisMarks(position: .leading) { _ in
-                    AxisGridLine(stroke: StrokeStyle(lineWidth: 0.5))
-                        .foregroundStyle(Theme.titaniumBorderColor)
-                    AxisValueLabel()
-                        .foregroundStyle(Theme.secondaryText)
-                }
-            }
-            .chartXAxis {
-                AxisMarks { _ in
-                    AxisValueLabel()
-                        .foregroundStyle(Theme.secondaryText)
-                }
-            }
-            .frame(height: 155)
-        }
-        .padding(Theme.Spacing.md)
-        .royalCard(cornerRadius: Theme.cornerRadiusMedium)
-    }
-
-    private var durationTrendChartCard: some View {
-        VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
-            Text("Workout Duration (min)")
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(Theme.primaryText)
-
-            Chart(analytics.frequencyPoints) { point in
-                BarMark(
-                    x: .value("Period", point.label),
-                    y: .value("Minutes", point.totalDurationMinutes)
-                )
-                .foregroundStyle(Theme.titaniumSilver.opacity(0.85))
-                .cornerRadius(5)
-            }
-            .chartYAxis {
-                AxisMarks(position: .leading) { _ in
-                    AxisGridLine(stroke: StrokeStyle(lineWidth: 0.5))
-                        .foregroundStyle(Theme.titaniumBorderColor)
-                    AxisValueLabel()
-                        .foregroundStyle(Theme.secondaryText)
-                }
-            }
-            .chartXAxis {
-                AxisMarks { _ in
-                    AxisValueLabel()
-                        .foregroundStyle(Theme.secondaryText)
-                }
-            }
-            .frame(height: 150)
-        }
-        .padding(Theme.Spacing.md)
-        .royalCard(cornerRadius: Theme.cornerRadiusMedium)
-    }
-
-    private var muscleDistributionCard: some View {
-        VStack(alignment: .leading, spacing: Theme.Spacing.md) {
-            Text("Muscle Group Distribution")
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(Theme.primaryText)
-
-            Chart(analytics.muscleDistribution) { summary in
-                SectorMark(
-                    angle: .value("Workouts", summary.completedCount),
-                    innerRadius: .ratio(0.56),
-                    angularInset: 2
-                )
-                .foregroundStyle(summary.muscleGroup.accentColor)
-                .cornerRadius(4)
-            }
-            .frame(height: 165)
-
-            VStack(spacing: Theme.Spacing.xs) {
-                ForEach(analytics.muscleDistribution) { summary in
-                    HStack(spacing: Theme.Spacing.sm) {
-                        Circle()
-                            .fill(summary.muscleGroup.accentColor)
-                            .frame(width: 9, height: 9)
-                        Text(summary.muscleGroup.displayName)
-                            .font(.caption.weight(.medium))
-                            .foregroundStyle(Theme.primaryText)
-                        Spacer()
-                        Text("\(summary.completedCount) completed")
+                if !analytics.exerciseSummaries.isEmpty {
+                    NavigationLink {
+                        ExerciseBreakdownView(
+                            range: viewModel.selectedRange,
+                            settingsViewModel: settingsViewModel
+                        )
+                    } label: {
+                        Text("View All")
                             .font(.caption.weight(.semibold))
                             .foregroundStyle(Theme.metallicGold)
                     }
                 }
             }
-        }
-        .padding(Theme.Spacing.md)
-        .royalCard(cornerRadius: Theme.cornerRadiusMedium)
-    }
 
-    private var frequencyChartTitle: String {
-        switch viewModel.selectedRange {
-        case .week:
-            return "Weekly Workout Activity"
-        case .month:
-            return "Monthly Workout Activity"
-        case .allTime:
-            return "All-Time Monthly Activity"
+            VStack(spacing: Theme.Spacing.sm) {
+                ForEach(analytics.exerciseSummaries.prefix(3)) { summary in
+                    NavigationLink {
+                        ExerciseProgressDetailView(
+                            exerciseKey: summary.key,
+                            range: viewModel.selectedRange,
+                            settingsViewModel: settingsViewModel
+                        )
+                    } label: {
+                        ExerciseAnalyticsRow(
+                            summary: summary,
+                            weightUnit: settingsViewModel.weightUnit
+                        )
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
         }
     }
 }
