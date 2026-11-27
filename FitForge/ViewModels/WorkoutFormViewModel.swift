@@ -1,6 +1,6 @@
 import Foundation
 
-/// ViewModel handling validation and SwiftData persistence for adding or editing a Workout.
+/// ViewModel handling validation, dirty-state tracking, and SwiftData persistence for adding or editing a Workout.
 @MainActor
 final class WorkoutFormViewModel: ObservableObject {
     @Published var exerciseName: String
@@ -20,9 +20,31 @@ final class WorkoutFormViewModel: ObservableObject {
     private let repository: WorkoutRepositoryProtocol
     private let hapticService: HapticServicing
 
+    private let initialExerciseName: String
+    private let initialMuscleGroup: MuscleGroup
+    private let initialSetsText: String
+    private let initialRepetitionsText: String
+    private let initialWeightKgText: String
+    private let initialDurationMinutesText: String
+    private let initialWorkoutDate: Date
+    private let initialStatus: WorkoutStatus
+    private let initialNotes: String
+
     var isEditing: Bool { existingWorkout != nil }
     var isRestDay: Bool { status == .restDay }
     var isCardio: Bool { muscleGroup == .cardio }
+
+    var hasUnsavedChanges: Bool {
+        exerciseName != initialExerciseName ||
+        muscleGroup != initialMuscleGroup ||
+        setsText != initialSetsText ||
+        repetitionsText != initialRepetitionsText ||
+        weightKgText != initialWeightKgText ||
+        durationMinutesText != initialDurationMinutesText ||
+        abs(workoutDate.timeIntervalSince(initialWorkoutDate)) > 1.0 ||
+        status != initialStatus ||
+        notes != initialNotes
+    }
 
     init(
         existingWorkout: Workout? = nil,
@@ -33,28 +55,58 @@ final class WorkoutFormViewModel: ObservableObject {
         self.repository = repository
         self.hapticService = hapticService ?? HapticService.shared
 
+        let startName: String
+        let startGroup: MuscleGroup
+        let startSets: String
+        let startReps: String
+        let startWeight: String
+        let startDuration: String
+        let startDate: Date
+        let startStatus: WorkoutStatus
+        let startNotes: String
+
         if let workout = existingWorkout {
-            self.exerciseName = workout.exerciseName
-            self.muscleGroup = workout.muscleGroup
-            self.setsText = workout.sets > 0 ? String(workout.sets) : ""
-            self.repetitionsText = workout.repetitions > 0 ? String(workout.repetitions) : ""
-            self.weightKgText = workout.weightKg > 0 ? Self.formatEditableWeight(workout.weightKg) : ""
+            startName = workout.exerciseName
+            startGroup = workout.muscleGroup
+            startSets = workout.sets > 0 ? String(workout.sets) : ""
+            startReps = workout.repetitions > 0 ? String(workout.repetitions) : ""
+            startWeight = workout.weightKg > 0 ? Self.formatEditableWeight(workout.weightKg) : ""
             let mins = workout.durationSeconds / 60
-            self.durationMinutesText = mins > 0 ? String(mins) : ""
-            self.workoutDate = workout.workoutDate
-            self.status = workout.status
-            self.notes = workout.notes
+            startDuration = mins > 0 ? String(mins) : ""
+            startDate = workout.workoutDate
+            startStatus = workout.status
+            startNotes = workout.notes
         } else {
-            self.exerciseName = ""
-            self.muscleGroup = .chest
-            self.setsText = "3"
-            self.repetitionsText = "10"
-            self.weightKgText = ""
-            self.durationMinutesText = "30"
-            self.workoutDate = Date()
-            self.status = .completed
-            self.notes = ""
+            startName = ""
+            startGroup = .chest
+            startSets = "3"
+            startReps = "10"
+            startWeight = ""
+            startDuration = "30"
+            startDate = Date()
+            startStatus = .completed
+            startNotes = ""
         }
+
+        self.exerciseName = startName
+        self.muscleGroup = startGroup
+        self.setsText = startSets
+        self.repetitionsText = startReps
+        self.weightKgText = startWeight
+        self.durationMinutesText = startDuration
+        self.workoutDate = startDate
+        self.status = startStatus
+        self.notes = startNotes
+
+        self.initialExerciseName = startName
+        self.initialMuscleGroup = startGroup
+        self.initialSetsText = startSets
+        self.initialRepetitionsText = startReps
+        self.initialWeightKgText = startWeight
+        self.initialDurationMinutesText = startDuration
+        self.initialWorkoutDate = startDate
+        self.initialStatus = startStatus
+        self.initialNotes = startNotes
     }
 
     /// Validates user input and saves a new or edited workout record.

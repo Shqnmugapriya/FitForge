@@ -5,6 +5,7 @@ import SwiftUI
 struct SecuritySettingsView: View {
     @ObservedObject var authViewModel: AuthViewModel
     @StateObject private var viewModel = SecuritySettingsViewModel()
+    @State private var showSecurityInfoSheet = false
 
     private var currentMethod: AuthMethod {
         authViewModel.securityConfig?.authMethod ?? .pin
@@ -55,7 +56,7 @@ struct SecuritySettingsView: View {
                 Text("Credential Lock")
                     .foregroundStyle(Theme.metallicGold)
             } footer: {
-                Text("Current authentication is required before changing your PIN, Pattern, or lock method.")
+                Text("Current credential verification is required before changing your PIN, Pattern, or lock method.")
                     .foregroundStyle(Theme.secondaryText)
             }
 
@@ -76,7 +77,7 @@ struct SecuritySettingsView: View {
                     .tint(Theme.metallicGold)
                     .listRowBackground(Theme.cardBackground)
                 } else {
-                    VStack(alignment: .leading, spacing: 8) {
+                    VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
                         HStack {
                             Label("Biometric Unlock", systemImage: "lock.slash")
                                 .foregroundStyle(Theme.secondaryText)
@@ -116,25 +117,39 @@ struct SecuritySettingsView: View {
                     authViewModel.lockApp()
                 } label: {
                     Label("Lock FitForge Now", systemImage: "lock.fill")
-                        .foregroundStyle(Theme.errorStatus)
+                        .foregroundStyle(Theme.metallicGold)
                         .fontWeight(.semibold)
                 }
                 .listRowBackground(Theme.cardBackground)
             }
 
             Section {
-                VStack(alignment: .leading, spacing: 6) {
-                    Text("Security Architecture Notice")
+                HStack(alignment: .top, spacing: Theme.Spacing.md) {
+                    Image(systemName: "checkmark.shield.fill")
+                        .foregroundStyle(Theme.metallicGold)
+                        .padding(.top, 2)
+
+                    VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+                        Text("Protected Locally on This iPhone")
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(Theme.primaryText)
+
+                        Text("Your PIN or Pattern is protected in the iOS Keychain using salted PBKDF2 verification.")
+                            .font(.caption)
+                            .foregroundStyle(Theme.secondaryText)
+
+                        Button("Learn More") {
+                            showSecurityInfoSheet = true
+                        }
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(Theme.metallicGold)
-                    Text("FitForge stores salted PBKDF2-HMAC-SHA256 credential verifiers in the iOS Keychain and never stores raw PINs or patterns. Custom app-level authentication protects this app UI, but does not replace the iPhone system passcode or full-disk Data Protection.")
-                        .font(.caption)
-                        .foregroundStyle(Theme.secondaryText)
+                        .padding(.top, 2)
+                    }
                 }
                 .padding(.vertical, 4)
                 .listRowBackground(Theme.cardBackground)
             } header: {
-                Text("Security Documentation")
+                Text("Security Information")
                     .foregroundStyle(Theme.metallicGold)
             }
         }
@@ -142,8 +157,12 @@ struct SecuritySettingsView: View {
         .royalScreenBackground()
         .navigationTitle("Security Settings")
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar(.hidden, for: .tabBar)
         .onAppear {
             authViewModel.refreshBiometricAvailability()
+        }
+        .sheet(isPresented: $showSecurityInfoSheet) {
+            securityInfoSheet
         }
         .sheet(item: $viewModel.activeSheet) { sheet in
             switch sheet {
@@ -153,10 +172,46 @@ struct SecuritySettingsView: View {
         }
     }
 
+    private var securityInfoSheet: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: Theme.Spacing.md) {
+                    Label("How FitForge Protects Your Logbook", systemImage: "lock.shield.fill")
+                        .font(.headline)
+                        .foregroundStyle(Theme.metallicGold)
+
+                    Text("FitForge never stores raw PINs or pattern sequences. When you create or update a lock credential, FitForge generates a unique cryptographic salt and computes a PBKDF2-HMAC-SHA256 verifier (600,000 iterations), storing only the verifier and lockout metadata in the iOS Keychain.")
+                        .font(.body)
+                        .foregroundStyle(Theme.primaryText)
+
+                    Text("App-Level Lock Limitations")
+                        .font(.headline)
+                        .foregroundStyle(Theme.metallicGold)
+                        .padding(.top, Theme.Spacing.xs)
+
+                    Text("Custom app-level PIN and Pattern locks protect access to FitForge inside the application UI, but do not provide the same system-level hardware protection as your iPhone device passcode or iOS Data Protection. Always keep a strong iPhone passcode enabled.")
+                        .font(.body)
+                        .foregroundStyle(Theme.primaryText)
+                }
+                .padding(Theme.Spacing.xl)
+            }
+            .royalScreenBackground()
+            .navigationTitle("Security Architecture")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Done") { showSecurityInfoSheet = false }
+                        .foregroundStyle(Theme.metallicGold)
+                }
+            }
+        }
+        .preferredColorScheme(.dark)
+    }
+
     private func credentialChangeSheet(targetMethod: AuthMethod) -> some View {
         NavigationStack {
             ScrollView {
-                VStack(spacing: 22) {
+                VStack(spacing: Theme.Spacing.xl) {
                     Text(sheetHeadline(targetMethod: targetMethod))
                         .font(.title3.weight(.bold))
                         .foregroundStyle(Theme.primaryText)
@@ -237,7 +292,7 @@ struct SecuritySettingsView: View {
                         }
                     }
                 }
-                .padding(20)
+                .padding(Theme.Spacing.xl)
             }
             .royalScreenBackground()
             .navigationTitle("Update Lock")

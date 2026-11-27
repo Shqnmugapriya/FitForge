@@ -39,11 +39,15 @@ struct MainTabView: View {
             }
             .tag(Tab.workouts)
 
-            FitForgeProgressView(settingsViewModel: settingsViewModel)
-                .tabItem {
-                    Label("Progress", systemImage: "chart.line.uptrend.xyaxis")
-                }
-                .tag(Tab.progress)
+            FitForgeProgressView(
+                settingsViewModel: settingsViewModel,
+                onAddWorkout: { showingAddWorkout = true },
+                onViewWorkouts: { selectedTab = .workouts }
+            )
+            .tabItem {
+                Label("Progress", systemImage: "chart.line.uptrend.xyaxis")
+            }
+            .tag(Tab.progress)
 
             SettingsView(
                 settingsViewModel: settingsViewModel,

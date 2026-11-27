@@ -4,8 +4,8 @@ import SwiftUI
 struct GoalProgressView: View {
     let completedDays: Int
     let goalDays: Int
-    var size: CGFloat = 92
-    var lineWidth: CGFloat = 9
+    var size: CGFloat = 84
+    var lineWidth: CGFloat = 8
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -30,7 +30,7 @@ struct GoalProgressView: View {
 
             VStack(spacing: 1) {
                 Text("\(completedDays)/\(goalDays)")
-                    .font(.headline.weight(.bold))
+                    .font(.subheadline.weight(.bold))
                     .foregroundStyle(Theme.primaryText)
                 Text("Days")
                     .font(.caption2.weight(.medium))

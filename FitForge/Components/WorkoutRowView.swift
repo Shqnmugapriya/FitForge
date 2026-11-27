@@ -23,20 +23,20 @@ struct WorkoutRowView: View {
     }
 
     var body: some View {
-        HStack(spacing: 14) {
+        HStack(alignment: .center, spacing: Theme.Spacing.md) {
             ZStack {
-                RoundedRectangle(cornerRadius: 12, style: .continuous)
+                RoundedRectangle(cornerRadius: 11, style: .continuous)
                     .fill(workout.muscleGroup.accentColor.opacity(0.16))
-                    .frame(width: 46, height: 46)
+                    .frame(width: 42, height: 42)
                 Image(systemName: workout.muscleGroup.symbolName)
-                    .font(.title3.weight(.semibold))
+                    .font(.body.weight(.semibold))
                     .foregroundStyle(workout.muscleGroup.accentColor)
             }
 
-            VStack(alignment: .leading, spacing: 5) {
-                HStack(alignment: .center, spacing: 8) {
+            VStack(alignment: .leading, spacing: 4) {
+                HStack(alignment: .center, spacing: Theme.Spacing.sm) {
                     Text(workout.exerciseName)
-                        .font(.headline.weight(.semibold))
+                        .font(.subheadline.weight(.semibold))
                         .foregroundStyle(Theme.primaryText)
                         .lineLimit(1)
                     Spacer(minLength: 4)
@@ -69,7 +69,7 @@ struct WorkoutRowView: View {
                 }
             }
         }
-        .padding(14)
+        .padding(Theme.Spacing.md)
         .royalCard(cornerRadius: Theme.cornerRadiusMedium)
         .accessibilityElement(children: .combine)
         .accessibilityLabel(

@@ -71,18 +71,20 @@ struct FitForgeApp: App {
     }
 
     private static func configureRoyalTitaniumAppearance() {
-        let navAppearance = UINavigationBarAppearance()
-        navAppearance.configureWithOpaqueBackground()
-        navAppearance.backgroundColor = UIColor(Theme.primaryBackground)
-        navAppearance.titleTextAttributes = [.foregroundColor: UIColor(Theme.primaryText)]
-        navAppearance.largeTitleTextAttributes = [.foregroundColor: UIColor(Theme.primaryText)]
-        UINavigationBar.appearance().standardAppearance = navAppearance
-        UINavigationBar.appearance().scrollEdgeAppearance = navAppearance
+        let standardNav = UINavigationBarAppearance()
+        standardNav.configureWithDefaultBackground()
+        standardNav.backgroundColor = UIColor(Theme.primaryBackground.opacity(0.94))
+        standardNav.titleTextAttributes = [.foregroundColor: UIColor(Theme.primaryText)]
+        standardNav.largeTitleTextAttributes = [.foregroundColor: UIColor(Theme.primaryText)]
 
-        let tabAppearance = UITabBarAppearance()
-        tabAppearance.configureWithOpaqueBackground()
-        tabAppearance.backgroundColor = UIColor(Theme.elevatedBackground)
-        UITabBar.appearance().standardAppearance = tabAppearance
-        UITabBar.appearance().scrollEdgeAppearance = tabAppearance
+        let scrollEdgeNav = UINavigationBarAppearance()
+        scrollEdgeNav.configureWithTransparentBackground()
+        scrollEdgeNav.titleTextAttributes = [.foregroundColor: UIColor(Theme.primaryText)]
+        scrollEdgeNav.largeTitleTextAttributes = [.foregroundColor: UIColor(Theme.primaryText)]
+
+        UINavigationBar.appearance().standardAppearance = standardNav
+        UINavigationBar.appearance().compactAppearance = standardNav
+        UINavigationBar.appearance().scrollEdgeAppearance = scrollEdgeNav
+        UINavigationBar.appearance().tintColor = UIColor(Theme.metallicGold)
     }
 }

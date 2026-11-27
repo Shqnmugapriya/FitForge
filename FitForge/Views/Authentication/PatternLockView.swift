@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Dedicated 3×3 Pattern unlock screen with interactive drag grid, lockout feedback, and biometric shortcut.
+/// Dedicated 3×3 Pattern unlock view with interactive drag grid, lockout feedback, and biometric shortcut.
 struct PatternLockView: View {
     @ObservedObject var authViewModel: AuthViewModel
 
@@ -15,16 +15,16 @@ struct PatternLockView: View {
     }
 
     var body: some View {
-        VStack(spacing: 18) {
+        VStack(spacing: Theme.Spacing.lg) {
             if isLockedOut {
-                HStack(spacing: 8) {
+                HStack(spacing: Theme.Spacing.sm) {
                     Image(systemName: "lock.trianglebadge.exclamationmark.fill")
                         .foregroundStyle(Theme.errorStatus)
                     Text("Locked out for \(NumberFormatting.formatCountdown(seconds: authViewModel.lockoutStatus.remainingSeconds))")
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(Theme.errorStatus)
                 }
-                .padding(12)
+                .padding(Theme.Spacing.md)
                 .frame(maxWidth: .infinity)
                 .background(
                     RoundedRectangle(cornerRadius: Theme.cornerRadiusSmall, style: .continuous)
@@ -36,7 +36,7 @@ struct PatternLockView: View {
                     .foregroundStyle(Theme.errorStatus)
                     .multilineTextAlignment(.center)
             } else if authViewModel.isVerifyingCredential {
-                HStack(spacing: 8) {
+                HStack(spacing: Theme.Spacing.sm) {
                     ProgressView()
                         .tint(Theme.metallicGold)
                     Text("Verifying pattern...")

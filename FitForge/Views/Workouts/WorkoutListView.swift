@@ -32,6 +32,7 @@ struct WorkoutListView: View {
                         )
                         .padding(Theme.screenPadding)
                     }
+                    .contentMargins(.bottom, Theme.Spacing.lg, for: .scrollContent)
                 } else if filteredWorkouts.isEmpty {
                     ScrollView {
                         EmptyStateView(
@@ -45,9 +46,10 @@ struct WorkoutListView: View {
                         )
                         .padding(Theme.screenPadding)
                     }
+                    .contentMargins(.bottom, Theme.Spacing.lg, for: .scrollContent)
                 } else {
                     ScrollView {
-                        LazyVStack(spacing: 12) {
+                        LazyVStack(spacing: Theme.Spacing.sm) {
                             ForEach(filteredWorkouts) { workout in
                                 NavigationLink {
                                     WorkoutDetailView(
@@ -64,12 +66,16 @@ struct WorkoutListView: View {
                                 .buttonStyle(.plain)
                             }
                         }
-                        .padding(Theme.screenPadding)
+                        .padding(.horizontal, Theme.screenPadding)
+                        .padding(.top, Theme.Spacing.md)
+                        .padding(.bottom, Theme.Spacing.md)
                     }
+                    .contentMargins(.bottom, Theme.Spacing.lg, for: .scrollContent)
                 }
             }
             .royalScreenBackground()
             .navigationTitle("Workouts")
+            .navigationBarTitleDisplayMode(.inline)
             .searchable(text: $viewModel.searchText, prompt: "Search exercise or muscle group")
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
@@ -123,7 +129,7 @@ struct WorkoutListView: View {
 
     private var filterBar: some View {
         ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 8) {
+            HStack(spacing: Theme.Spacing.sm) {
                 Menu {
                     Button("All Muscles") {
                         viewModel.selectedMuscleGroup = nil
@@ -169,7 +175,7 @@ struct WorkoutListView: View {
                     }
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(Theme.metallicGold)
-                    .padding(.horizontal, 8)
+                    .padding(.horizontal, Theme.Spacing.sm)
                 }
             }
             .padding(.horizontal, Theme.screenPadding)

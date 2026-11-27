@@ -9,37 +9,47 @@ struct AppLockView: View {
     }
 
     var body: some View {
-        ScrollView {
-            VStack(spacing: 24) {
-                VStack(spacing: 10) {
-                    FitForgeEmblemView(size: 74)
+        GeometryReader { proxy in
+            ScrollView {
+                VStack(spacing: Theme.Spacing.xl) {
+                    Spacer(minLength: Theme.Spacing.md)
 
-                    HStack(spacing: 0) {
-                        Text("FIT")
-                            .font(.title2.weight(.heavy))
+                    VStack(spacing: Theme.Spacing.sm) {
+                        FitForgeEmblemView(size: 72)
+
+                        HStack(spacing: 0) {
+                            Text("FIT")
+                                .font(.title2.weight(.heavy))
+                                .foregroundStyle(Theme.primaryText)
+                            Text("FORGE")
+                                .font(.title2.weight(.heavy))
+                                .foregroundStyle(Theme.metallicGold)
+                        }
+                        .tracking(2)
+
+                        Text("Unlock FitForge")
+                            .font(.headline.weight(.semibold))
                             .foregroundStyle(Theme.primaryText)
-                        Text("FORGE")
-                            .font(.title2.weight(.heavy))
-                            .foregroundStyle(Theme.metallicGold)
+                            .padding(.top, 2)
                     }
-                    .tracking(2)
 
-                    Text("Logbook Locked")
-                        .font(.footnote.weight(.medium))
+                    switch activeMethod {
+                    case .pin:
+                        PinLockView(authViewModel: authViewModel)
+                    case .pattern:
+                        PatternLockView(authViewModel: authViewModel)
+                    }
+
+                    Spacer(minLength: Theme.Spacing.sm)
+
+                    Label("Protected locally on this iPhone", systemImage: "lock.shield")
+                        .font(.caption2)
                         .foregroundStyle(Theme.secondaryText)
+                        .padding(.bottom, Theme.Spacing.sm)
                 }
-                .padding(.top, 18)
-
-                switch activeMethod {
-                case .pin:
-                    PinLockView(authViewModel: authViewModel)
-                case .pattern:
-                    PatternLockView(authViewModel: authViewModel)
-                }
+                .padding(.horizontal, Theme.Spacing.xl)
+                .frame(maxWidth: .infinity, minHeight: proxy.size.height)
             }
-            .padding(.horizontal, 20)
-            .padding(.bottom, 28)
-            .frame(maxWidth: .infinity)
         }
         .royalScreenBackground()
         .task {

@@ -23,27 +23,30 @@ struct DashboardView: View {
     }
 
     private var recentWorkouts: [Workout] {
-        viewModel.recentWorkouts(from: workouts, limit: 4)
+        viewModel.recentWorkouts(from: workouts, limit: 3)
     }
 
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(spacing: Theme.sectionSpacing) {
-                    headerCard
+                VStack(spacing: Theme.Spacing.lg) {
+                    greetingAndPrimaryActionSection
                     weeklyGoalAndActivityCard
                     statisticsGrid
                     muscleSummaryCard
                     recentWorkoutsSection
                 }
-                .padding(Theme.screenPadding)
+                .padding(.horizontal, Theme.screenPadding)
+                .padding(.top, Theme.Spacing.sm)
+                .padding(.bottom, Theme.Spacing.md)
             }
+            .contentMargins(.bottom, Theme.Spacing.lg, for: .scrollContent)
             .royalScreenBackground()
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
-                    HStack(spacing: 8) {
-                        FitForgeEmblemView(size: 28)
+                ToolbarItem(placement: .principal) {
+                    HStack(spacing: Theme.Spacing.sm) {
+                        FitForgeEmblemView(size: 24)
                         HStack(spacing: 0) {
                             Text("FIT")
                                 .font(.headline.weight(.heavy))
@@ -52,27 +55,18 @@ struct DashboardView: View {
                                 .font(.headline.weight(.heavy))
                                 .foregroundStyle(Theme.metallicGold)
                         }
-                        .tracking(1.5)
+                        .tracking(1.4)
                     }
                 }
 
                 ToolbarItem(placement: .topBarTrailing) {
-                    HStack(spacing: 12) {
-                        Button {
-                            showSecuritySheet = true
-                        } label: {
-                            Image(systemName: "lock.shield.fill")
-                                .foregroundStyle(Theme.titaniumSilver)
-                        }
-                        .accessibilityLabel("Security Settings")
-
-                        Button(action: onAddWorkout) {
-                            Image(systemName: "plus.circle.fill")
-                                .font(.title3)
-                                .foregroundStyle(Theme.metallicGold)
-                        }
-                        .accessibilityLabel("Quick Add Workout")
+                    Button {
+                        showSecuritySheet = true
+                    } label: {
+                        Image(systemName: "checkmark.shield.fill")
+                            .foregroundStyle(Theme.completedStatus)
                     }
+                    .accessibilityLabel("App Lock Enabled. Open Security Settings")
                 }
             }
             .sheet(isPresented: $showSecuritySheet) {
@@ -92,65 +86,66 @@ struct DashboardView: View {
         }
     }
 
-    private var headerCard: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            HStack(alignment: .top) {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(DateUtilities.greeting())
-                        .font(.title2.weight(.bold))
-                        .foregroundStyle(Theme.primaryText)
-
-                    Text(DateUtilities.formattedDate(Date()))
-                        .font(.subheadline.weight(.medium))
-                        .foregroundStyle(Theme.metallicGold)
-                }
-
-                Spacer()
-
-                Button {
-                    showSecuritySheet = true
-                } label: {
-                    Label("Locked", systemImage: "checkmark.shield.fill")
+    private var greetingAndPrimaryActionSection: some View {
+        VStack(alignment: .leading, spacing: Theme.Spacing.md) {
+            VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+                HStack(alignment: .center) {
+                    Text(DateUtilities.formattedDate(Date()).uppercased())
                         .font(.caption.weight(.semibold))
-                        .foregroundStyle(Theme.completedStatus)
-                        .padding(.horizontal, 10)
-                        .padding(.vertical, 6)
-                        .background(Capsule().fill(Theme.completedStatus.opacity(0.14)))
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel("Open Security Settings")
-            }
+                        .foregroundStyle(Theme.metallicGold)
+                        .tracking(0.8)
 
-            Text(DateUtilities.motivationMessage())
-                .font(.footnote)
-                .foregroundStyle(Theme.secondaryText)
+                    Spacer()
+
+                    Button {
+                        showSecuritySheet = true
+                    } label: {
+                        Label("Secured", systemImage: "checkmark.shield.fill")
+                            .font(.caption2.weight(.semibold))
+                            .foregroundStyle(Theme.completedStatus)
+                            .padding(.horizontal, 9)
+                            .padding(.vertical, 4)
+                            .background(
+                                Capsule(style: .continuous)
+                                    .fill(Theme.completedStatus.opacity(0.14))
+                            )
+                    }
+                    .buttonStyle(.plain)
+                }
+
+                Text(DateUtilities.greeting())
+                    .font(.title2.weight(.bold))
+                    .foregroundStyle(Theme.primaryText)
+
+                Text(DateUtilities.motivationMessage())
+                    .font(.subheadline)
+                    .foregroundStyle(Theme.secondaryText)
+            }
 
             PrimaryButton(title: "Log New Workout", systemImage: "plus.circle.fill", action: onAddWorkout)
         }
-        .padding(Theme.cardPadding)
-        .royalCard(highlighted: true)
     }
 
     private var weeklyGoalAndActivityCard: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            HStack(spacing: 16) {
+        VStack(alignment: .leading, spacing: Theme.Spacing.md) {
+            HStack(spacing: Theme.Spacing.lg) {
                 GoalProgressView(
                     completedDays: stats.weeklyActiveDays,
                     goalDays: stats.weeklyGoalTarget,
-                    size: 86,
-                    lineWidth: 8
+                    size: 76,
+                    lineWidth: 7
                 )
 
-                VStack(alignment: .leading, spacing: 6) {
+                VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
                     Text("Weekly Activity")
                         .font(.headline.weight(.semibold))
                         .foregroundStyle(Theme.primaryText)
 
-                    Text("\(stats.weeklyActiveDays) of \(stats.weeklyGoalTarget) active days this week")
-                        .font(.subheadline)
+                    Text("\(stats.weeklyActiveDays) of \(stats.weeklyGoalTarget) active days")
+                        .font(.subheadline.weight(.medium))
                         .foregroundStyle(Theme.metallicGold)
 
-                    Text(stats.weeklyGoalProgress >= 1.0 ? "Weekly target achieved!" : "Completed workouts count toward your active days.")
+                    Text(stats.weeklyGoalProgress >= 1.0 ? "Weekly goal achieved!" : "Completed sessions count toward active days.")
                         .font(.caption)
                         .foregroundStyle(Theme.secondaryText)
                 }
@@ -160,117 +155,151 @@ struct DashboardView: View {
             Divider()
                 .overlay(Theme.titaniumBorderColor)
 
-            HStack(spacing: 8) {
+            HStack(spacing: Theme.Spacing.xs) {
                 ForEach(stats.weeklyActivityPoints) { point in
+                    let isToday = Calendar.current.isDateInToday(point.date)
                     VStack(spacing: 6) {
-                        RoundedRectangle(cornerRadius: 6, style: .continuous)
-                            .fill(point.isActive ? AnyShapeStyle(Theme.goldGradient) : AnyShapeStyle(Theme.elevatedBackground))
-                            .frame(height: point.isActive ? 34 : 18)
-                            .overlay(
-                                RoundedRectangle(cornerRadius: 6, style: .continuous)
-                                    .strokeBorder(
-                                        point.isActive ? Theme.metallicGold : Theme.titaniumBorderColor,
-                                        lineWidth: 0.8
-                                    )
-                            )
-                            .frame(height: 36, alignment: .bottom)
+                        ZStack {
+                            Circle()
+                                .fill(point.isActive ? AnyShapeStyle(Theme.goldGradient) : AnyShapeStyle(Theme.elevatedBackground))
+                                .frame(width: 32, height: 32)
+                                .overlay(
+                                    Circle()
+                                        .strokeBorder(
+                                            isToday
+                                                ? Theme.metallicGold
+                                                : (point.isActive ? Theme.metallicGold : Theme.titaniumBorderColor),
+                                            lineWidth: isToday ? 1.8 : 0.9
+                                        )
+                                )
+
+                            if point.isActive {
+                                Image(systemName: "checkmark")
+                                    .font(.caption2.weight(.bold))
+                                    .foregroundStyle(Theme.primaryBackground)
+                            } else if isToday {
+                                Circle()
+                                    .fill(Theme.metallicGold)
+                                    .frame(width: 6, height: 6)
+                            }
+                        }
 
                         Text(point.label)
-                            .font(.caption2.weight(point.isActive ? .bold : .regular))
-                            .foregroundStyle(point.isActive ? Theme.metallicGold : Theme.secondaryText)
+                            .font(.caption2.weight(isToday || point.isActive ? .bold : .regular))
+                            .foregroundStyle(isToday || point.isActive ? Theme.metallicGold : Theme.secondaryText)
                     }
                     .frame(maxWidth: .infinity)
                     .accessibilityElement(children: .ignore)
-                    .accessibilityLabel("\(point.label): \(point.completedCount) completed workouts")
+                    .accessibilityLabel("\(point.label)\(isToday ? ", Today" : ""): \(point.completedCount) completed workouts")
                 }
             }
         }
         .padding(Theme.cardPadding)
-        .royalCard()
+        .royalCard(highlighted: stats.weeklyGoalProgress >= 1.0)
     }
 
     private var statisticsGrid: some View {
         LazyVGrid(
-            columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)],
-            spacing: 12
+            columns: [GridItem(.flexible(), spacing: Theme.Spacing.md), GridItem(.flexible(), spacing: Theme.Spacing.md)],
+            spacing: Theme.Spacing.md
         ) {
             StatCardView(
-                title: "Completed Workouts",
+                title: "Completed",
                 value: "\(stats.totalCompletedWorkouts)",
-                subtitle: "All-time finished",
                 systemImage: "checkmark.seal.fill",
-                accentColor: Theme.completedStatus
+                accentColor: Theme.completedStatus,
+                isCompact: true
             )
 
             StatCardView(
                 title: "Favorite Muscle",
                 value: stats.favoriteMuscleGroup?.displayName ?? "—",
-                subtitle: stats.favoriteMuscleGroup != nil ? "Most trained" : "Log a workout",
                 systemImage: stats.favoriteMuscleGroup?.symbolName ?? "figure.strengthtraining.traditional",
-                accentColor: Theme.metallicGold
+                accentColor: Theme.metallicGold,
+                isCompact: true
             )
 
             StatCardView(
                 title: "Current Streak",
                 value: "\(stats.currentStreak) \(stats.currentStreak == 1 ? "day" : "days")",
-                subtitle: "Consecutive active days",
                 systemImage: "flame.fill",
-                accentColor: Theme.metallicGold
+                accentColor: Theme.metallicGold,
+                isCompact: true
             )
 
             StatCardView(
                 title: "Training Volume",
                 value: NumberFormatting.formatVolume(stats.totalTrainingVolumeKg, unit: settingsViewModel.weightUnit),
-                subtitle: "\(stats.totalSetsCompleted) total sets",
                 systemImage: "scalemass.fill",
-                accentColor: Theme.titaniumSilver
+                accentColor: Theme.titaniumSilver,
+                isCompact: true
             )
 
             StatCardView(
                 title: "Total Duration",
                 value: NumberFormatting.formatDuration(seconds: stats.totalDurationSeconds),
-                subtitle: "Active time logged",
                 systemImage: "clock.fill",
-                accentColor: Theme.titaniumSilver
+                accentColor: Theme.titaniumSilver,
+                isCompact: true
             )
 
             StatCardView(
-                title: "Weekly Active Days",
-                value: "\(stats.weeklyActiveDays)",
-                subtitle: "Goal: \(stats.weeklyGoalTarget) days",
+                title: "Weekly Active",
+                value: "\(stats.weeklyActiveDays)/\(stats.weeklyGoalTarget)d",
                 systemImage: "calendar.badge.checkmark",
-                accentColor: Theme.completedStatus
+                accentColor: Theme.completedStatus,
+                isCompact: true
             )
         }
     }
 
     private var muscleSummaryCard: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: Theme.Spacing.md) {
             Text("Muscle Group Summary")
                 .font(.headline.weight(.semibold))
                 .foregroundStyle(Theme.primaryText)
 
             if stats.muscleGroupSummaries.isEmpty {
-                Text("Complete workouts to see your muscle group breakdown.")
-                    .font(.subheadline)
-                    .foregroundStyle(Theme.secondaryText)
+                HStack(spacing: Theme.Spacing.sm) {
+                    Image(systemName: "chart.bar.xaxis")
+                        .foregroundStyle(Theme.metallicGold)
+                    Text("Complete workouts to see your muscle group breakdown.")
+                        .font(.caption)
+                        .foregroundStyle(Theme.secondaryText)
+                }
             } else {
-                VStack(spacing: 10) {
+                let topCount = max(1, stats.muscleGroupSummaries.first?.completedCount ?? 1)
+                VStack(spacing: Theme.Spacing.sm) {
                     ForEach(stats.muscleGroupSummaries.prefix(4)) { summary in
-                        HStack(spacing: 12) {
-                            Image(systemName: summary.muscleGroup.symbolName)
-                                .foregroundStyle(summary.muscleGroup.accentColor)
-                                .frame(width: 24)
+                        VStack(spacing: 4) {
+                            HStack(spacing: Theme.Spacing.sm) {
+                                Image(systemName: summary.muscleGroup.symbolName)
+                                    .font(.caption.weight(.semibold))
+                                    .foregroundStyle(summary.muscleGroup.accentColor)
+                                    .frame(width: 20)
 
-                            Text(summary.muscleGroup.displayName)
-                                .font(.subheadline.weight(.medium))
-                                .foregroundStyle(Theme.primaryText)
+                                Text(summary.muscleGroup.displayName)
+                                    .font(.subheadline.weight(.medium))
+                                    .foregroundStyle(Theme.primaryText)
 
-                            Spacer()
+                                Spacer()
 
-                            Text("\(summary.completedCount) \(summary.completedCount == 1 ? "session" : "sessions")")
-                                .font(.caption.weight(.semibold))
-                                .foregroundStyle(Theme.metallicGold)
+                                Text("\(summary.completedCount) \(summary.completedCount == 1 ? "session" : "sessions")")
+                                    .font(.caption.weight(.semibold))
+                                    .foregroundStyle(Theme.metallicGold)
+                            }
+
+                            GeometryReader { proxy in
+                                let ratio = CGFloat(summary.completedCount) / CGFloat(topCount)
+                                ZStack(alignment: .leading) {
+                                    Capsule()
+                                        .fill(Theme.elevatedBackground)
+                                    Capsule()
+                                        .fill(summary.muscleGroup.accentColor.opacity(0.85))
+                                        .frame(width: max(8, proxy.size.width * ratio))
+                                }
+                            }
+                            .frame(height: 5)
                         }
                     }
                 }
@@ -282,7 +311,7 @@ struct DashboardView: View {
     }
 
     private var recentWorkoutsSection: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: Theme.Spacing.md) {
             HStack {
                 Text("Recent Workouts")
                     .font(.headline.weight(.semibold))
@@ -298,13 +327,11 @@ struct DashboardView: View {
             if recentWorkouts.isEmpty {
                 EmptyStateView(
                     systemImage: "figure.strengthtraining.traditional",
-                    title: "No Workouts Yet",
-                    message: "Tap \"Log New Workout\" above to record your first session.",
-                    actionTitle: "Add Workout",
-                    action: onAddWorkout
+                    title: "No Workouts Logged Yet",
+                    message: "Tap \"Log New Workout\" above to record your first session."
                 )
             } else {
-                VStack(spacing: 10) {
+                VStack(spacing: Theme.Spacing.sm) {
                     ForEach(recentWorkouts) { workout in
                         NavigationLink {
                             WorkoutDetailView(

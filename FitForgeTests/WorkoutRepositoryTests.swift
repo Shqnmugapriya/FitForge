@@ -167,4 +167,30 @@ final class WorkoutRepositoryTests: XCTestCase {
         let restEntry = saved.first { $0.status == .restDay }
         XCTAssertEqual(restEntry?.trainingVolume, 0)
     }
+
+    func testFormDirtyStateAndLocaleDecimalWeightParsing() throws {
+        let container = try WorkoutRepository.makeModelContainer(inMemory: true)
+        let repo = WorkoutRepository(modelContext: ModelContext(container))
+
+        let newFormVM = WorkoutFormViewModel(repository: repo, hapticService: MockHapticService())
+        XCTAssertFalse(newFormVM.hasUnsavedChanges)
+
+        newFormVM.exerciseName = "Romanian Deadlift"
+        newFormVM.weightKgText = "72,5"
+        XCTAssertTrue(newFormVM.hasUnsavedChanges)
+        XCTAssertTrue(newFormVM.save())
+
+        let saved = try XCTUnwrap(try repo.fetchAllWorkouts().first)
+        XCTAssertEqual(saved.weightKg, 72.5, accuracy: 0.001)
+
+        let editFormVM = WorkoutFormViewModel(
+            existingWorkout: saved,
+            repository: repo,
+            hapticService: MockHapticService()
+        )
+        XCTAssertFalse(editFormVM.hasUnsavedChanges)
+        editFormVM.notes = "Added pause at bottom"
+        XCTAssertTrue(editFormVM.hasUnsavedChanges)
+        XCTAssertTrue(editFormVM.save())
+    }
 }

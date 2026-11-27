@@ -15,9 +15,12 @@ struct SettingsView: View {
                     NavigationLink {
                         SecuritySettingsView(authViewModel: authViewModel)
                     } label: {
-                        HStack(spacing: 12) {
+                        HStack(spacing: Theme.Spacing.md) {
                             Image(systemName: "lock.shield.fill")
+                                .font(.title3)
                                 .foregroundStyle(Theme.metallicGold)
+                                .frame(width: 28)
+
                             VStack(alignment: .leading, spacing: 2) {
                                 Text("Security & App Lock")
                                     .foregroundStyle(Theme.primaryText)
@@ -32,8 +35,14 @@ struct SettingsView: View {
                     Button {
                         authViewModel.lockApp()
                     } label: {
-                        Label("Lock App Now", systemImage: "lock.fill")
-                            .foregroundStyle(Theme.metallicGold)
+                        HStack(spacing: Theme.Spacing.md) {
+                            Image(systemName: "lock.fill")
+                                .foregroundStyle(Theme.metallicGold)
+                                .frame(width: 28)
+                            Text("Lock App Now")
+                                .fontWeight(.medium)
+                                .foregroundStyle(Theme.metallicGold)
+                        }
                     }
                     .listRowBackground(Theme.cardBackground)
                 } header: {
@@ -42,25 +51,41 @@ struct SettingsView: View {
                 }
 
                 Section {
-                    Stepper(
-                        value: $settingsViewModel.weeklyWorkoutGoal,
-                        in: AppConstants.minWeeklyWorkoutGoal...AppConstants.maxWeeklyWorkoutGoal
-                    ) {
-                        HStack {
-                            Label("Weekly Workout Goal", systemImage: "target")
+                    HStack(spacing: Theme.Spacing.md) {
+                        Image(systemName: "target")
+                            .foregroundStyle(Theme.metallicGold)
+                            .frame(width: 28)
+
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("Weekly Workout Goal")
                                 .foregroundStyle(Theme.primaryText)
-                            Spacer()
-                            Text("\(settingsViewModel.weeklyWorkoutGoal) days")
+                            Text("\(settingsViewModel.weeklyWorkoutGoal) \(settingsViewModel.weeklyWorkoutGoal == 1 ? "day" : "days") per week")
+                                .font(.caption.weight(.semibold))
                                 .foregroundStyle(Theme.metallicGold)
-                                .fontWeight(.semibold)
                         }
+
+                        Spacer()
+
+                        Stepper(
+                            "Weekly Workout Goal",
+                            value: $settingsViewModel.weeklyWorkoutGoal,
+                            in: AppConstants.minWeeklyWorkoutGoal...AppConstants.maxWeeklyWorkoutGoal
+                        )
+                        .labelsHidden()
                     }
-                    .tint(Theme.metallicGold)
                     .listRowBackground(Theme.cardBackground)
 
-                    Picker("Weight Display", selection: $settingsViewModel.weightUnit) {
+                    Picker(selection: $settingsViewModel.weightUnit) {
                         ForEach(WeightDisplayUnit.allCases) { unit in
                             Text(unit.title).tag(unit)
+                        }
+                    } label: {
+                        HStack(spacing: Theme.Spacing.md) {
+                            Image(systemName: "scalemass.fill")
+                                .foregroundStyle(Theme.titaniumSilver)
+                                .frame(width: 28)
+                            Text("Weight Display")
+                                .foregroundStyle(Theme.primaryText)
                         }
                     }
                     .tint(Theme.metallicGold)
@@ -69,43 +94,46 @@ struct SettingsView: View {
                     Text("Fitness Preferences")
                         .foregroundStyle(Theme.metallicGold)
                 } footer: {
-                    Text("Workouts are stored in kilograms and formatted according to your display preference.")
+                    Text("Workout weights are stored in kilograms and displayed in your chosen unit across all screens.")
                         .foregroundStyle(Theme.secondaryText)
                 }
 
                 Section {
-                    HStack {
-                        Text("Application")
-                            .foregroundStyle(Theme.primaryText)
-                        Spacer()
+                    HStack(spacing: Theme.Spacing.md) {
+                        FitForgeEmblemView(size: 28)
                         Text(AppConstants.appName)
-                            .foregroundStyle(Theme.metallicGold)
                             .fontWeight(.semibold)
-                    }
-                    .listRowBackground(Theme.cardBackground)
-
-                    HStack {
-                        Text("Version")
                             .foregroundStyle(Theme.primaryText)
                         Spacer()
-                        Text(AppConstants.appVersion)
-                            .foregroundStyle(Theme.secondaryText)
+                        Text("v\(AppConstants.appVersion)")
+                            .font(.subheadline.weight(.medium))
+                            .foregroundStyle(Theme.metallicGold)
                     }
                     .listRowBackground(Theme.cardBackground)
 
                     Button {
                         showAboutSheet = true
                     } label: {
-                        Label("About FitForge & Project Info", systemImage: "info.circle.fill")
-                            .foregroundStyle(Theme.primaryText)
+                        HStack(spacing: Theme.Spacing.md) {
+                            Image(systemName: "info.circle.fill")
+                                .foregroundStyle(Theme.titaniumSilver)
+                                .frame(width: 28)
+                            Text("About FitForge & Project Info")
+                                .foregroundStyle(Theme.primaryText)
+                        }
                     }
                     .listRowBackground(Theme.cardBackground)
 
                     Button {
                         showPrivacySheet = true
                     } label: {
-                        Label("Privacy & Offline Storage", systemImage: "hand.raised.fill")
-                            .foregroundStyle(Theme.primaryText)
+                        HStack(spacing: Theme.Spacing.md) {
+                            Image(systemName: "hand.raised.fill")
+                                .foregroundStyle(Theme.titaniumSilver)
+                                .frame(width: 28)
+                            Text("Privacy & Offline Storage")
+                                .foregroundStyle(Theme.primaryText)
+                        }
                     }
                     .listRowBackground(Theme.cardBackground)
                 } header: {
@@ -114,8 +142,10 @@ struct SettingsView: View {
                 }
             }
             .scrollContentBackground(.hidden)
+            .safeAreaPadding(.bottom, Theme.Spacing.sm)
             .royalScreenBackground()
             .navigationTitle("Settings")
+            .navigationBarTitleDisplayMode(.inline)
             .sheet(isPresented: $showAboutSheet) {
                 aboutSheet
             }
@@ -128,10 +158,10 @@ struct SettingsView: View {
     private var aboutSheet: some View {
         NavigationStack {
             ScrollView {
-                VStack(spacing: 18) {
-                    FitForgeEmblemView(size: 80)
+                VStack(spacing: Theme.Spacing.lg) {
+                    FitForgeEmblemView(size: 78)
 
-                    VStack(spacing: 4) {
+                    VStack(spacing: Theme.Spacing.xs) {
                         Text(AppConstants.appName)
                             .font(.title2.weight(.bold))
                             .foregroundStyle(Theme.primaryText)
@@ -143,7 +173,7 @@ struct SettingsView: View {
                             .foregroundStyle(Theme.secondaryText)
                     }
 
-                    VStack(alignment: .leading, spacing: 10) {
+                    VStack(alignment: .leading, spacing: Theme.Spacing.md) {
                         infoRow("College Project", "#\(AppConstants.collegeProjectNumber)")
                         infoRow("Project Title", AppConstants.projectTitle)
                         infoRow("Architecture", "MVVM + SwiftData")
@@ -153,7 +183,7 @@ struct SettingsView: View {
                     .padding(Theme.cardPadding)
                     .royalCard()
                 }
-                .padding(20)
+                .padding(Theme.Spacing.xl)
             }
             .royalScreenBackground()
             .navigationTitle("About FitForge")
@@ -171,7 +201,7 @@ struct SettingsView: View {
     private var privacySheet: some View {
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: 14) {
+                VStack(alignment: .leading, spacing: Theme.Spacing.md) {
                     Label("100% Offline & Private", systemImage: "externaldrive.fill.badge.checkmark")
                         .font(.headline)
                         .foregroundStyle(Theme.metallicGold)
@@ -183,13 +213,13 @@ struct SettingsView: View {
                     Text("Authentication Credentials")
                         .font(.headline)
                         .foregroundStyle(Theme.metallicGold)
-                        .padding(.top, 6)
+                        .padding(.top, Theme.Spacing.xs)
 
                     Text("Your PIN or Pattern is never stored in plain text. FitForge derives a cryptographic verifier using PBKDF2-HMAC-SHA256 with a unique random salt and stores only the verifier and lockout metadata in the iOS Keychain.")
                         .font(.body)
                         .foregroundStyle(Theme.primaryText)
                 }
-                .padding(20)
+                .padding(Theme.Spacing.xl)
             }
             .royalScreenBackground()
             .navigationTitle("Privacy Information")

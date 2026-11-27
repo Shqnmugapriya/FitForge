@@ -45,7 +45,7 @@ enum Theme {
     static var titaniumSurfaceGradient: LinearGradient {
         LinearGradient(
             colors: [
-                Color(hex: "2C2C2E"),
+                Color(hex: "2A2A2D"),
                 cardBackground
             ],
             startPoint: .topLeading,
@@ -54,30 +54,39 @@ enum Theme {
     }
 
     static var titaniumBorderColor: Color {
-        titaniumSilver.opacity(0.16)
+        titaniumSilver.opacity(0.14)
     }
 
     static var goldBorderColor: Color {
-        metallicGold.opacity(0.45)
+        metallicGold.opacity(0.42)
     }
 
-    // MARK: - Layout Metrics
+    // MARK: - Spacing & Layout Metrics (4pt Grid)
 
-    static let cornerRadiusLarge: CGFloat = 20
+    enum Spacing {
+        static let xs: CGFloat = 4
+        static let sm: CGFloat = 8
+        static let md: CGFloat = 12
+        static let lg: CGFloat = 16
+        static let xl: CGFloat = 20
+        static let xxl: CGFloat = 24
+    }
+
+    static let cornerRadiusLarge: CGFloat = 18
     static let cornerRadiusMedium: CGFloat = 14
     static let cornerRadiusSmall: CGFloat = 10
-    static let screenPadding: CGFloat = 16
-    static let cardPadding: CGFloat = 16
-    static let sectionSpacing: CGFloat = 20
+    static let screenPadding: CGFloat = Spacing.lg
+    static let cardPadding: CGFloat = Spacing.lg
+    static let sectionSpacing: CGFloat = Spacing.lg
 
     // MARK: - Motion
 
     static func standardAnimation(reduceMotion: Bool) -> Animation? {
-        reduceMotion ? nil : .spring(response: 0.36, dampingFraction: 0.82)
+        reduceMotion ? nil : .spring(response: 0.34, dampingFraction: 0.84)
     }
 
     static func gentleAnimation(reduceMotion: Bool) -> Animation? {
-        reduceMotion ? nil : .easeInOut(duration: 0.25)
+        reduceMotion ? nil : .easeInOut(duration: 0.22)
     }
 }
 
@@ -126,10 +135,20 @@ struct RoyalCardModifier: ViewModifier {
                 RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
                     .strokeBorder(
                         highlighted ? Theme.goldBorderColor : Theme.titaniumBorderColor,
-                        lineWidth: highlighted ? 1.2 : 0.8
+                        lineWidth: highlighted ? 1.1 : 0.8
                     )
             )
-            .shadow(color: .black.opacity(0.32), radius: 10, x: 0, y: 6)
+            .shadow(color: .black.opacity(0.24), radius: 8, x: 0, y: 4)
+    }
+}
+
+struct RoyalScreenBackgroundModifier: ViewModifier {
+    func body(content: Content) -> some View {
+        ZStack {
+            Theme.primaryBackground
+                .ignoresSafeArea()
+            content
+        }
     }
 }
 
@@ -139,8 +158,8 @@ extension View {
         modifier(RoyalCardModifier(cornerRadius: cornerRadius, highlighted: highlighted))
     }
 
-    /// Applies the primary dark Royal Titanium canvas background.
+    /// Places the primary dark Royal Titanium canvas cleanly behind the content without altering scroll safe areas.
     func royalScreenBackground() -> some View {
-        background(Theme.primaryBackground.ignoresSafeArea())
+        modifier(RoyalScreenBackgroundModifier())
     }
 }

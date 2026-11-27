@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Dedicated 6-digit PIN unlock screen with animated dots, numeric keypad, and biometric shortcut.
+/// Dedicated 6-digit PIN unlock view with animated dots, numeric keypad, and biometric shortcut.
 struct PinLockView: View {
     @ObservedObject var authViewModel: AuthViewModel
 
@@ -16,14 +16,7 @@ struct PinLockView: View {
     }
 
     var body: some View {
-        VStack(spacing: 22) {
-            PinDotsView(
-                enteredCount: enteredPIN.count,
-                totalCount: AppConstants.pinLength,
-                isError: authViewModel.authErrorMessage != nil,
-                shakeTrigger: shakeTrigger
-            )
-
+        VStack(spacing: Theme.Spacing.xl) {
             if isLockedOut {
                 lockoutBanner
             } else if let error = authViewModel.authErrorMessage {
@@ -33,7 +26,7 @@ struct PinLockView: View {
                     .multilineTextAlignment(.center)
                     .padding(.horizontal)
             } else if authViewModel.isVerifyingCredential {
-                HStack(spacing: 8) {
+                HStack(spacing: Theme.Spacing.sm) {
                     ProgressView()
                         .tint(Theme.metallicGold)
                     Text("Verifying PIN...")
@@ -41,10 +34,17 @@ struct PinLockView: View {
                         .foregroundStyle(Theme.secondaryText)
                 }
             } else {
-                Text("Enter your 6-digit FitForge PIN")
+                Text("Enter your 6-digit PIN")
                     .font(.subheadline)
                     .foregroundStyle(Theme.secondaryText)
             }
+
+            PinDotsView(
+                enteredCount: enteredPIN.count,
+                totalCount: AppConstants.pinLength,
+                isError: authViewModel.authErrorMessage != nil,
+                shakeTrigger: shakeTrigger
+            )
 
             NumericKeypadView(
                 onDigitTap: handleDigit,
@@ -57,18 +57,24 @@ struct PinLockView: View {
                 } : nil,
                 isDisabled: isLockedOut || authViewModel.isVerifyingCredential
             )
+
+            if canShowBiometricButton && !isLockedOut {
+                Text("Tap \(authViewModel.biometricAvailability.displayName) or enter your PIN")
+                    .font(.caption)
+                    .foregroundStyle(Theme.secondaryText)
+            }
         }
     }
 
     private var lockoutBanner: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: Theme.Spacing.sm) {
             Image(systemName: "lock.trianglebadge.exclamationmark.fill")
                 .foregroundStyle(Theme.errorStatus)
-            Text("Too many failed attempts. Unlock available in \(NumberFormatting.formatCountdown(seconds: authViewModel.lockoutStatus.remainingSeconds)).")
+            Text("Too many failed attempts. Try again in \(NumberFormatting.formatCountdown(seconds: authViewModel.lockoutStatus.remainingSeconds)).")
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(Theme.errorStatus)
         }
-        .padding(12)
+        .padding(Theme.Spacing.md)
         .frame(maxWidth: .infinity)
         .background(
             RoundedRectangle(cornerRadius: Theme.cornerRadiusSmall, style: .continuous)

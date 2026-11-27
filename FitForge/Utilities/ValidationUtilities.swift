@@ -206,9 +206,14 @@ enum ValidationUtilities {
 
     private static func parseNonNegativeDouble(_ text: String, max: Double) -> Double? {
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
-            .replacingOccurrences(of: ",", with: ".")
         if trimmed.isEmpty { return 0.0 }
-        guard let value = Double(trimmed),
+
+        let localeDecimal = Locale.current.decimalSeparator ?? "."
+        let normalized = trimmed
+            .replacingOccurrences(of: localeDecimal, with: ".")
+            .replacingOccurrences(of: ",", with: ".")
+
+        guard let value = Double(normalized),
               value.isFinite,
               !value.isNaN,
               value >= 0.0,
