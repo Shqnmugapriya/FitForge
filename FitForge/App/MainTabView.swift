@@ -13,6 +13,7 @@ struct MainTabView: View {
     @Environment(\.modelContext) private var modelContext
     @ObservedObject var authViewModel: AuthViewModel
     @StateObject private var settingsViewModel = SettingsViewModel()
+    @StateObject private var workoutListViewModel = WorkoutListViewModel()
 
     @State private var selectedTab: Tab = .dashboard
     @State private var showingAddWorkout = false
@@ -21,9 +22,15 @@ struct MainTabView: View {
         TabView(selection: $selectedTab) {
             DashboardView(
                 settingsViewModel: settingsViewModel,
-                authViewModel: authViewModel,
-                onAddWorkout: { showingAddWorkout = true },
-                onViewAllWorkouts: { selectedTab = .workouts }
+                onViewAllWorkouts: {
+                    workoutListViewModel.clearFilters()
+                    selectedTab = .workouts
+                },
+                onViewPlannedWorkouts: {
+                    workoutListViewModel.clearFilters()
+                    workoutListViewModel.selectedStatus = .planned
+                    selectedTab = .workouts
+                }
             )
             .tabItem {
                 Label("Dashboard", systemImage: "rectangle.grid.2x2.fill")
@@ -31,6 +38,7 @@ struct MainTabView: View {
             .tag(Tab.dashboard)
 
             WorkoutListView(
+                viewModel: workoutListViewModel,
                 settingsViewModel: settingsViewModel,
                 onAddWorkout: { showingAddWorkout = true }
             )
@@ -42,7 +50,11 @@ struct MainTabView: View {
             FitForgeProgressView(
                 settingsViewModel: settingsViewModel,
                 onAddWorkout: { showingAddWorkout = true },
-                onViewWorkouts: { selectedTab = .workouts }
+                onViewPlannedWorkouts: {
+                    workoutListViewModel.clearFilters()
+                    workoutListViewModel.selectedStatus = .planned
+                    selectedTab = .workouts
+                }
             )
             .tabItem {
                 Label("Progress", systemImage: "chart.line.uptrend.xyaxis")

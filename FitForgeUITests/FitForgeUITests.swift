@@ -13,20 +13,9 @@ final class FitForgeUITests: XCTestCase {
         app.launchEnvironment["FITFORGE_UI_TEST_ID"] = UUID().uuidString
         app.launch()
 
-        // 1. Splash Screen (captured immediately while 2s splash is visible)
-        let splashElement = app.descendants(matching: .any).matching(
-            NSPredicate(format: "label CONTAINS 'Forge Your Strength'")
-        ).firstMatch
-        if splashElement.waitForExistence(timeout: 1.5) {
-            attachScreenshot(named: "01_SplashScreen")
-        } else {
-            attachScreenshot(named: "01_SplashScreen")
-        }
-
-        // 2. Security Setup
+        // 1. Security Setup
         let pinSetupButton = app.buttons["Set up 6-Digit PIN"]
         XCTAssertTrue(pinSetupButton.waitForExistence(timeout: 6.0))
-        attachScreenshot(named: "02_SecuritySetup")
         pinSetupButton.tap()
 
         // Create & confirm 6-digit PIN: 258049
@@ -45,23 +34,24 @@ final class FitForgeUITests: XCTestCase {
             }
         }
 
-        // 3. Dashboard — Empty State
-        let logButton = app.buttons["Log New Workout"]
-        XCTAssertTrue(logButton.waitForExistence(timeout: 5.0))
-        attachScreenshot(named: "05_DashboardEmpty")
+        // 2. Dashboard — Empty State (single-screen compact overview)
+        XCTAssertTrue(app.staticTexts["Weekly Goal"].waitForExistence(timeout: 5.0))
+        XCTAssertTrue(app.staticTexts["Today's Workout"].exists)
+        XCTAssertTrue(app.staticTexts["Recent Activity"].exists)
+        attachScreenshot(named: "01_DashboardEmpty")
 
-        // Check Progress — Empty State first
+        // Check Progress — Empty State
         app.tabBars.buttons["Progress"].tap()
         XCTAssertTrue(app.navigationBars["Progress"].waitForExistence(timeout: 3.0))
-        XCTAssertTrue(app.staticTexts["Your Progress"].exists)
-        attachScreenshot(named: "11_ProgressEmpty")
 
-        // Return to Dashboard and Add Workout
-        app.tabBars.buttons["Dashboard"].tap()
-        XCTAssertTrue(logButton.waitForExistence(timeout: 3.0))
-        logButton.tap()
+        // Navigate to Workouts tab and tap Add Workout in toolbar
+        app.tabBars.buttons["Workouts"].tap()
+        XCTAssertTrue(app.navigationBars["Workouts"].waitForExistence(timeout: 3.0))
+        let addWorkoutToolbarButton = app.navigationBars["Workouts"].buttons["Add Workout"]
+        XCTAssertTrue(addWorkoutToolbarButton.waitForExistence(timeout: 3.0))
+        addWorkoutToolbarButton.tap()
 
-        // 4. Add Workout Screen
+        // 3. Add Workout Screen
         let nameField = app.textFields["e.g. Bench Press"]
         XCTAssertTrue(nameField.waitForExistence(timeout: 3.0))
         nameField.tap()
@@ -72,69 +62,62 @@ final class FitForgeUITests: XCTestCase {
             weightField.tap()
             weightField.typeText("100")
         }
-        // Dismiss keyboard cleanly via Done toolbar button
         if app.buttons["Done"].exists {
             app.buttons["Done"].tap()
         }
-        attachScreenshot(named: "08_AddWorkout")
+        attachScreenshot(named: "05_AddWorkout")
 
-        let saveWorkoutButton = app.navigationBars["Add Workout"].buttons["Save"]
-        XCTAssertTrue(saveWorkoutButton.exists)
-        saveWorkoutButton.tap()
+        app.navigationBars["Add Workout"].buttons["Save"].tap()
 
-        // 5. Dashboard — Populated State (top & bottom scroll)
+        // 4. Workouts List (grouped by date)
         XCTAssertTrue(app.staticTexts["Barbell Bench Press"].waitForExistence(timeout: 3.0))
-        attachScreenshot(named: "06a_DashboardPopulatedTop")
-        app.swipeUp()
-        attachScreenshot(named: "06b_DashboardPopulatedBottom")
+        attachScreenshot(named: "03_Workouts")
 
-        // 6. Workout List
-        app.tabBars.buttons["Workouts"].tap()
-        XCTAssertTrue(app.staticTexts["Barbell Bench Press"].waitForExistence(timeout: 3.0))
-        attachScreenshot(named: "07_WorkoutList")
-
-        // 7. Workout Details (verifying tab bar hidden + single Edit button)
+        // 5. Workout Details (tab bar hidden, single Edit button)
         app.staticTexts["Barbell Bench Press"].tap()
         XCTAssertTrue(app.navigationBars["Workout Details"].waitForExistence(timeout: 3.0))
         XCTAssertFalse(app.tabBars.buttons["Progress"].exists)
-        attachScreenshot(named: "10a_WorkoutDetailsTop")
-        app.swipeUp()
-        attachScreenshot(named: "10b_WorkoutDetailsBottom")
+        attachScreenshot(named: "04_WorkoutDetails")
 
-        // 8. Edit Workout
+        // 6. Edit Workout
         app.navigationBars["Workout Details"].buttons["Edit"].tap()
         XCTAssertTrue(app.navigationBars["Edit Workout"].waitForExistence(timeout: 3.0))
-        attachScreenshot(named: "09_EditWorkout")
+        attachScreenshot(named: "06_EditWorkout")
         app.navigationBars["Edit Workout"].buttons["Cancel"].tap()
 
-        // Navigate back from Workout Details and verify tab bar is restored
+        // Navigate back from Workout Details and verify tab bar restored
         app.navigationBars["Workout Details"].buttons.element(boundBy: 0).tap()
-        XCTAssertTrue(app.tabBars.buttons["Progress"].waitForExistence(timeout: 3.0))
+        XCTAssertTrue(app.tabBars.buttons["Dashboard"].waitForExistence(timeout: 3.0))
 
-        // 9. Progress — Populated Charts (top & bottom scroll)
+        // 7. Dashboard — Populated State
+        app.tabBars.buttons["Dashboard"].tap()
+        XCTAssertTrue(app.staticTexts["Barbell Bench Press"].waitForExistence(timeout: 3.0))
+        attachScreenshot(named: "02_DashboardPopulated")
+
+        // 8. Progress — Populated Charts (top & bottom)
         app.tabBars.buttons["Progress"].tap()
-        XCTAssertTrue(app.staticTexts["Weekly Workout Frequency"].waitForExistence(timeout: 3.0))
-        attachScreenshot(named: "12a_ProgressChartsTop")
+        XCTAssertTrue(app.staticTexts["Weekly Workout Activity"].waitForExistence(timeout: 3.0))
+        attachScreenshot(named: "07a_ProgressTop")
         app.swipeUp()
         app.swipeUp()
-        attachScreenshot(named: "12b_ProgressChartsBottom")
+        attachScreenshot(named: "07b_ProgressBottom")
 
-        // 10. Settings & Security Settings
+        // 9. Settings & Security Settings
         app.tabBars.buttons["Settings"].tap()
         XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 3.0))
-        attachScreenshot(named: "13_Settings")
+        attachScreenshot(named: "08_Settings")
 
         app.staticTexts["Security & App Lock"].tap()
         XCTAssertTrue(app.navigationBars["Security Settings"].waitForExistence(timeout: 3.0))
         XCTAssertFalse(app.tabBars.buttons["Dashboard"].exists)
-        attachScreenshot(named: "14_SecuritySettings")
+        attachScreenshot(named: "09_SecuritySettings")
 
-        // 11. Lock App Now -> PIN Lock screen
+        // 10. PIN Lock
         app.buttons["Lock FitForge Now"].tap()
         XCTAssertTrue(app.staticTexts["Unlock FitForge"].waitForExistence(timeout: 3.0))
-        attachScreenshot(named: "03_PinLock")
+        attachScreenshot(named: "10_PinLock")
 
-        // Unlock with PIN again and switch to Pattern Lock to capture Pattern Lock screen
+        // Unlock with PIN and switch to Pattern Lock
         enterPIN("258049", in: app)
         XCTAssertTrue(app.tabBars.buttons["Settings"].waitForExistence(timeout: 4.0))
         app.tabBars.buttons["Settings"].tap()
@@ -142,9 +125,7 @@ final class FitForgeUITests: XCTestCase {
         XCTAssertTrue(app.buttons["Switch to 3×3 Pattern Lock"].waitForExistence(timeout: 3.0))
         app.buttons["Switch to 3×3 Pattern Lock"].tap()
 
-        // Verify current PIN 258049
         enterPIN("258049", in: app)
-        // Enter & confirm new pattern via accessible Tap Mode
         let tapModeButton = app.buttons["Switch to accessible tap pattern mode"]
         XCTAssertTrue(tapModeButton.waitForExistence(timeout: 3.0))
         tapModeButton.tap()
@@ -165,7 +146,7 @@ final class FitForgeUITests: XCTestCase {
         XCTAssertTrue(app.buttons["Lock FitForge Now"].waitForExistence(timeout: 3.0))
         app.buttons["Lock FitForge Now"].tap()
         XCTAssertTrue(app.staticTexts["Unlock FitForge"].waitForExistence(timeout: 3.0))
-        attachScreenshot(named: "04_PatternLock")
+        attachScreenshot(named: "11_PatternLock")
     }
 
     private func enterPIN(_ pin: String, in app: XCUIApplication) {

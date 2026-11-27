@@ -79,6 +79,20 @@ final class DashboardViewModel: ObservableObject {
         return Array(sorted.prefix(limit))
     }
 
+    func todaysPlannedWorkouts(
+        from workouts: [Workout],
+        referenceDate: Date = Date()
+    ) -> [Workout] {
+        workouts
+            .filter { $0.status == .planned && calendar.isDate($0.workoutDate, inSameDayAs: referenceDate) }
+            .sorted { lhs, rhs in
+                if lhs.workoutDate == rhs.workoutDate {
+                    return lhs.createdAt < rhs.createdAt
+                }
+                return lhs.workoutDate < rhs.workoutDate
+            }
+    }
+
     static func buildMuscleGroupSummaries(from completedWorkouts: [Workout]) -> [MuscleGroupSummary] {
         var counts: [MuscleGroup: Int] = [:]
         var volumes: [MuscleGroup: Double] = [:]

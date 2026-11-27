@@ -1,8 +1,16 @@
 import Foundation
 
-/// ViewModel managing search, muscle group/status/date filters, sorting, and empty states for WorkoutListView.
+/// ViewModel managing search, muscle group/status/date filters, sorting, and date grouping for WorkoutListView.
 @MainActor
 final class WorkoutListViewModel: ObservableObject {
+    struct DateSection: Identifiable {
+        let dayStart: Date
+        let title: String
+        let workouts: [Workout]
+
+        var id: Date { dayStart }
+    }
+
     @Published var searchText: String = ""
     @Published var selectedMuscleGroup: MuscleGroup? = nil
     @Published var selectedStatus: WorkoutStatus? = nil
@@ -28,6 +36,31 @@ final class WorkoutListViewModel: ObservableObject {
 
     func filteredWorkouts(from allWorkouts: [Workout]) -> [Workout] {
         WorkoutRepository.filter(workouts: allWorkouts, criteria: criteria)
+    }
+
+    func groupedWorkouts(
+        from allWorkouts: [Workout],
+        calendar: Calendar = .current
+    ) -> [DateSection] {
+        let filtered = filteredWorkouts(from: allWorkouts)
+        var buckets: [Date: [Workout]] = [:]
+
+        for workout in filtered {
+            let dayStart = calendar.startOfDay(for: workout.workoutDate)
+            buckets[dayStart, default: []].append(workout)
+        }
+
+        let sortedDays = buckets.keys.sorted { lhs, rhs in
+            sortOrder == .newestFirst ? lhs > rhs : lhs < rhs
+        }
+
+        return sortedDays.map { day in
+            DateSection(
+                dayStart: day,
+                title: DateUtilities.shortFormattedDate(day, calendar: calendar),
+                workouts: buckets[day] ?? []
+            )
+        }
     }
 
     func clearFilters() {

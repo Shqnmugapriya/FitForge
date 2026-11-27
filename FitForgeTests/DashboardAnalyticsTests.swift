@@ -120,5 +120,27 @@ final class DashboardAnalyticsTests: XCTestCase {
         progressVM.selectedRange = .allTime
         let allTimeAnalytics = progressVM.computeAnalytics(from: workouts, weeklyGoalTarget: 4, referenceDate: reference)
         XCTAssertEqual(allTimeAnalytics.completedCount, 4)
+
+        // V1.2 Dashboard Today's Planned Workouts & WorkoutListViewModel Date Grouping
+        let plannedToday = Workout(
+            exerciseName: "Evening Mobility",
+            muscleGroup: .core,
+            sets: 3,
+            repetitions: 12,
+            weightKg: 0,
+            durationSeconds: 900,
+            workoutDate: reference,
+            status: .planned
+        )
+        let todaysPlanned = dashboardVM.todaysPlannedWorkouts(
+            from: workouts + [plannedToday],
+            referenceDate: reference
+        )
+        XCTAssertEqual(todaysPlanned.map(\.exerciseName), ["Evening Mobility"])
+
+        let listVM = WorkoutListViewModel()
+        let sections = listVM.groupedWorkouts(from: workouts + [plannedToday], calendar: calendar)
+        XCTAssertFalse(sections.isEmpty)
+        XCTAssertEqual(sections.map(\.workouts.count).reduce(0, +), workouts.count + 1)
     }
 }

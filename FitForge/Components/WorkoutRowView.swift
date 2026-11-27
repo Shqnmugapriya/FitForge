@@ -1,9 +1,11 @@
 import SwiftUI
 
-/// Reusable workout summary card used on Dashboard and Workout List screens.
+/// Reusable compact workout row used on Dashboard and Workout List screens.
 struct WorkoutRowView: View {
     let workout: Workout
     var weightUnit: WeightDisplayUnit = .kilograms
+    var isCompact: Bool = false
+    var showChevron: Bool = false
 
     private var metricsSummary: String {
         if workout.status == .restDay {
@@ -11,7 +13,7 @@ struct WorkoutRowView: View {
         }
         var parts: [String] = []
         if workout.sets > 0 && workout.repetitions > 0 {
-            parts.append("\(workout.sets) × \(workout.repetitions)")
+            parts.append("\(workout.sets)×\(workout.repetitions)")
         }
         if workout.weightKg > 0 {
             parts.append(NumberFormatting.formatWeight(workout.weightKg, unit: weightUnit))
@@ -25,15 +27,15 @@ struct WorkoutRowView: View {
     var body: some View {
         HStack(alignment: .center, spacing: Theme.Spacing.md) {
             ZStack {
-                RoundedRectangle(cornerRadius: 11, style: .continuous)
+                RoundedRectangle(cornerRadius: 10, style: .continuous)
                     .fill(workout.muscleGroup.accentColor.opacity(0.16))
-                    .frame(width: 42, height: 42)
+                    .frame(width: isCompact ? 36 : 40, height: isCompact ? 36 : 40)
                 Image(systemName: workout.muscleGroup.symbolName)
-                    .font(.body.weight(.semibold))
+                    .font((isCompact ? Font.subheadline : Font.body).weight(.semibold))
                     .foregroundStyle(workout.muscleGroup.accentColor)
             }
 
-            VStack(alignment: .leading, spacing: 4) {
+            VStack(alignment: .leading, spacing: 3) {
                 HStack(alignment: .center, spacing: Theme.Spacing.sm) {
                     Text(workout.exerciseName)
                         .font(.subheadline.weight(.semibold))
@@ -43,33 +45,42 @@ struct WorkoutRowView: View {
                     StatusBadgeView(status: workout.status)
                 }
 
-                HStack(spacing: 6) {
-                    Text(workout.muscleGroup.displayName)
-                        .font(.caption.weight(.medium))
-                        .foregroundStyle(Theme.metallicGold)
-                    Text("•")
-                        .font(.caption)
-                        .foregroundStyle(Theme.secondaryText)
-                    Text(metricsSummary)
-                        .font(.caption)
-                        .foregroundStyle(Theme.secondaryText)
-                        .lineLimit(1)
-                }
-
-                HStack {
-                    Label(DateUtilities.shortFormattedDate(workout.workoutDate), systemImage: "calendar")
-                        .font(.caption2)
-                        .foregroundStyle(Theme.secondaryText)
-                    Spacer()
-                    if workout.trainingVolume > 0 {
-                        Text("Vol: \(NumberFormatting.formatVolume(workout.trainingVolume, unit: weightUnit))")
-                            .font(.caption2.weight(.medium))
-                            .foregroundStyle(Theme.titaniumSilver)
+                if isCompact {
+                    HStack(spacing: 6) {
+                        Text(workout.muscleGroup.displayName)
+                            .font(.caption.weight(.medium))
+                            .foregroundStyle(Theme.metallicGold)
+                        Text("•")
+                            .font(.caption)
+                            .foregroundStyle(Theme.secondaryText)
+                        Text(DateUtilities.shortFormattedDate(workout.workoutDate))
+                            .font(.caption)
+                            .foregroundStyle(Theme.secondaryText)
+                    }
+                } else {
+                    HStack(spacing: 6) {
+                        Text(workout.muscleGroup.displayName)
+                            .font(.caption.weight(.medium))
+                            .foregroundStyle(Theme.metallicGold)
+                        Text("•")
+                            .font(.caption)
+                            .foregroundStyle(Theme.secondaryText)
+                        Text(metricsSummary)
+                            .font(.caption)
+                            .foregroundStyle(Theme.secondaryText)
+                            .lineLimit(1)
                     }
                 }
             }
+
+            if showChevron {
+                Image(systemName: "chevron.right")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(Theme.secondaryText.opacity(0.75))
+            }
         }
-        .padding(Theme.Spacing.md)
+        .padding(.horizontal, Theme.Spacing.md)
+        .padding(.vertical, isCompact ? 10 : 11)
         .royalCard(cornerRadius: Theme.cornerRadiusMedium)
         .accessibilityElement(children: .combine)
         .accessibilityLabel(

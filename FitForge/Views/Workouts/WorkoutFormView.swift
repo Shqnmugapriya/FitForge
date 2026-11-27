@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Reusable Add / Edit Workout sheet backed by WorkoutFormViewModel and SwiftData.
+/// Compact 3-section Add / Edit Workout sheet preserving validation, dirty-state checks, and keyboard handling.
 struct WorkoutFormView: View {
     private enum Field: Hashable {
         case exerciseName
@@ -36,22 +36,8 @@ struct WorkoutFormView: View {
                     .listRowBackground(Theme.errorStatus.opacity(0.12))
                 }
 
+                // Section 1: Workout Information
                 Section {
-                    VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
-                        Text("Workout Status")
-                            .font(.caption.weight(.semibold))
-                            .foregroundStyle(Theme.secondaryText)
-
-                        Picker("Status", selection: $viewModel.status) {
-                            ForEach(WorkoutStatus.allCases) { status in
-                                Text(status.displayName).tag(status)
-                            }
-                        }
-                        .pickerStyle(.segmented)
-                    }
-                    .padding(.vertical, 2)
-                    .listRowBackground(Theme.cardBackground)
-
                     VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
                         Text(viewModel.isRestDay ? "Recovery Title (Optional)" : "Exercise Name")
                             .font(.caption.weight(.semibold))
@@ -81,17 +67,38 @@ struct WorkoutFormView: View {
                     }
 
                     DatePicker(
-                        "Workout Date & Time",
+                        "Date & Time",
                         selection: $viewModel.workoutDate,
                         displayedComponents: [.date, .hourAndMinute]
                     )
                     .tint(Theme.metallicGold)
                     .listRowBackground(Theme.cardBackground)
+
+                    VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+                        Text("Status")
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(Theme.secondaryText)
+
+                        Picker("Status", selection: $viewModel.status) {
+                            ForEach(WorkoutStatus.allCases) { status in
+                                Text(status.displayName).tag(status)
+                            }
+                        }
+                        .pickerStyle(.segmented)
+                    }
+                    .padding(.vertical, 2)
+                    .listRowBackground(Theme.cardBackground)
                 } header: {
-                    Text("Session Overview")
+                    Text("Workout Information")
                         .foregroundStyle(Theme.metallicGold)
+                } footer: {
+                    if viewModel.isRestDay {
+                        Text("Rest Day entries log recovery without requiring sets, repetitions, or weight.")
+                            .foregroundStyle(Theme.secondaryText)
+                    }
                 }
 
+                // Section 2: Training Metrics
                 if !viewModel.isRestDay {
                     Section {
                         metricRow(
@@ -135,36 +142,26 @@ struct WorkoutFormView: View {
                     } footer: {
                         Text(
                             viewModel.isCardio
-                                ? "Duration is recommended for cardio workouts; sets & reps are optional for intervals."
-                                : "Enter sets & repetitions for strength exercises, or duration in minutes."
+                                ? "Duration is recommended for cardio; sets & reps are optional for intervals."
+                                : "Enter sets & repetitions for strength training, or duration in minutes."
                         )
                         .foregroundStyle(Theme.secondaryText)
                     }
-                } else {
-                    Section {
-                        HStack(spacing: Theme.Spacing.md) {
-                            Image(systemName: "moon.zzz.fill")
-                                .foregroundStyle(Theme.titaniumSilver)
-                            Text("Rest Day entries log recovery without requiring sets, reps, or weight.")
-                                .font(.footnote)
-                                .foregroundStyle(Theme.secondaryText)
-                        }
-                    }
-                    .listRowBackground(Theme.cardBackground)
                 }
 
+                // Section 3: Notes
                 Section {
                     TextField(
-                        "Personal notes, form cues, or how the session felt...",
+                        "Optional personal notes, cues, or recovery feedback...",
                         text: $viewModel.notes,
                         axis: .vertical
                     )
                     .focused($focusedField, equals: .notes)
-                    .lineLimit(3...6)
+                    .lineLimit(2...5)
                     .foregroundStyle(Theme.primaryText)
                     .listRowBackground(Theme.cardBackground)
                 } header: {
-                    Text("Personal Notes")
+                    Text("Notes")
                         .foregroundStyle(Theme.metallicGold)
                 }
             }

@@ -1,19 +1,19 @@
 import SwiftData
 import SwiftUI
 
-/// Searchable, filterable, and sortable gym logbook history screen.
+/// Dedicated workout management screen with date grouping, compact rows, search, filters, and sorting.
 struct WorkoutListView: View {
     @Environment(\.modelContext) private var modelContext
     @Query(sort: \Workout.workoutDate, order: .reverse) private var workouts: [Workout]
 
-    @StateObject private var viewModel = WorkoutListViewModel()
+    @ObservedObject var viewModel: WorkoutListViewModel
     @ObservedObject var settingsViewModel: SettingsViewModel
     let onAddWorkout: () -> Void
 
     @State private var showDateFilterSheet = false
 
-    private var filteredWorkouts: [Workout] {
-        viewModel.filteredWorkouts(from: workouts)
+    private var groupedSections: [WorkoutListViewModel.DateSection] {
+        viewModel.groupedWorkouts(from: workouts)
     }
 
     var body: some View {
@@ -33,7 +33,7 @@ struct WorkoutListView: View {
                         .padding(Theme.screenPadding)
                     }
                     .contentMargins(.bottom, Theme.Spacing.lg, for: .scrollContent)
-                } else if filteredWorkouts.isEmpty {
+                } else if groupedSections.isEmpty {
                     ScrollView {
                         EmptyStateView(
                             systemImage: "magnifyingglass",
@@ -49,21 +49,33 @@ struct WorkoutListView: View {
                     .contentMargins(.bottom, Theme.Spacing.lg, for: .scrollContent)
                 } else {
                     ScrollView {
-                        LazyVStack(spacing: Theme.Spacing.sm) {
-                            ForEach(filteredWorkouts) { workout in
-                                NavigationLink {
-                                    WorkoutDetailView(
-                                        workout: workout,
-                                        repository: WorkoutRepository(modelContext: modelContext),
-                                        weightUnit: settingsViewModel.weightUnit
-                                    )
-                                } label: {
-                                    WorkoutRowView(
-                                        workout: workout,
-                                        weightUnit: settingsViewModel.weightUnit
-                                    )
+                        LazyVStack(alignment: .leading, spacing: Theme.Spacing.md) {
+                            ForEach(groupedSections) { section in
+                                VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
+                                    Text(section.title)
+                                        .font(.caption.weight(.bold))
+                                        .foregroundStyle(Theme.metallicGold)
+                                        .textCase(.uppercase)
+                                        .tracking(0.6)
+                                        .padding(.horizontal, 2)
+
+                                    ForEach(section.workouts) { workout in
+                                        NavigationLink {
+                                            WorkoutDetailView(
+                                                workout: workout,
+                                                repository: WorkoutRepository(modelContext: modelContext),
+                                                weightUnit: settingsViewModel.weightUnit
+                                            )
+                                        } label: {
+                                            WorkoutRowView(
+                                                workout: workout,
+                                                weightUnit: settingsViewModel.weightUnit,
+                                                showChevron: true
+                                            )
+                                        }
+                                        .buttonStyle(.plain)
+                                    }
                                 }
-                                .buttonStyle(.plain)
                             }
                         }
                         .padding(.horizontal, Theme.screenPadding)
@@ -175,11 +187,11 @@ struct WorkoutListView: View {
                     }
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(Theme.metallicGold)
-                    .padding(.horizontal, Theme.Spacing.sm)
+                    .padding(.horizontal, Theme.Spacing.xs)
                 }
             }
             .padding(.horizontal, Theme.screenPadding)
-            .padding(.vertical, 10)
+            .padding(.vertical, Theme.Spacing.sm)
         }
         .background(Theme.elevatedBackground)
     }
@@ -188,8 +200,8 @@ struct WorkoutListView: View {
         Text(title)
             .font(.caption.weight(.semibold))
             .foregroundStyle(isActive ? Theme.primaryBackground : Theme.titaniumSilver)
-            .padding(.horizontal, 12)
-            .padding(.vertical, 7)
+            .padding(.horizontal, 11)
+            .padding(.vertical, 6)
             .background(
                 Capsule(style: .continuous)
                     .fill(isActive ? Theme.metallicGold : Theme.cardBackground)

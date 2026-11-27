@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Royal Titanium Settings screen for security, fitness goals, measurement preferences, and project info.
+/// Compact native-style Royal Titanium Settings screen.
 struct SettingsView: View {
     @ObservedObject var settingsViewModel: SettingsViewModel
     @ObservedObject var authViewModel: AuthViewModel
@@ -17,17 +17,14 @@ struct SettingsView: View {
                     } label: {
                         HStack(spacing: Theme.Spacing.md) {
                             Image(systemName: "lock.shield.fill")
-                                .font(.title3)
                                 .foregroundStyle(Theme.metallicGold)
-                                .frame(width: 28)
-
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text("Security & App Lock")
-                                    .foregroundStyle(Theme.primaryText)
-                                Text(authViewModel.securityConfig?.authMethod.title ?? "Configured")
-                                    .font(.caption)
-                                    .foregroundStyle(Theme.secondaryText)
-                            }
+                                .frame(width: 24)
+                            Text("Security & App Lock")
+                                .foregroundStyle(Theme.primaryText)
+                            Spacer()
+                            Text(authViewModel.securityConfig?.authMethod.title ?? "Configured")
+                                .font(.caption)
+                                .foregroundStyle(Theme.secondaryText)
                         }
                     }
                     .listRowBackground(Theme.cardBackground)
@@ -38,7 +35,7 @@ struct SettingsView: View {
                         HStack(spacing: Theme.Spacing.md) {
                             Image(systemName: "lock.fill")
                                 .foregroundStyle(Theme.metallicGold)
-                                .frame(width: 28)
+                                .frame(width: 24)
                             Text("Lock App Now")
                                 .fontWeight(.medium)
                                 .foregroundStyle(Theme.metallicGold)
@@ -54,17 +51,16 @@ struct SettingsView: View {
                     HStack(spacing: Theme.Spacing.md) {
                         Image(systemName: "target")
                             .foregroundStyle(Theme.metallicGold)
-                            .frame(width: 28)
+                            .frame(width: 24)
 
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text("Weekly Workout Goal")
-                                .foregroundStyle(Theme.primaryText)
-                            Text("\(settingsViewModel.weeklyWorkoutGoal) \(settingsViewModel.weeklyWorkoutGoal == 1 ? "day" : "days") per week")
-                                .font(.caption.weight(.semibold))
-                                .foregroundStyle(Theme.metallicGold)
-                        }
+                        Text("Weekly Workout Goal")
+                            .foregroundStyle(Theme.primaryText)
 
                         Spacer()
+
+                        Text("\(settingsViewModel.weeklyWorkoutGoal)d")
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(Theme.metallicGold)
 
                         Stepper(
                             "Weekly Workout Goal",
@@ -83,8 +79,8 @@ struct SettingsView: View {
                         HStack(spacing: Theme.Spacing.md) {
                             Image(systemName: "scalemass.fill")
                                 .foregroundStyle(Theme.titaniumSilver)
-                                .frame(width: 28)
-                            Text("Weight Display")
+                                .frame(width: 24)
+                            Text("Weight Unit")
                                 .foregroundStyle(Theme.primaryText)
                         }
                     }
@@ -93,21 +89,23 @@ struct SettingsView: View {
                 } header: {
                     Text("Fitness Preferences")
                         .foregroundStyle(Theme.metallicGold)
-                } footer: {
-                    Text("Workout weights are stored in kilograms and displayed in your chosen unit across all screens.")
-                        .foregroundStyle(Theme.secondaryText)
                 }
 
                 Section {
-                    HStack(spacing: Theme.Spacing.md) {
-                        FitForgeEmblemView(size: 28)
-                        Text(AppConstants.appName)
-                            .fontWeight(.semibold)
-                            .foregroundStyle(Theme.primaryText)
-                        Spacer()
-                        Text("v\(AppConstants.appVersion)")
-                            .font(.subheadline.weight(.medium))
-                            .foregroundStyle(Theme.metallicGold)
+                    Button {
+                        showPrivacySheet = true
+                    } label: {
+                        HStack(spacing: Theme.Spacing.md) {
+                            Image(systemName: "hand.raised.fill")
+                                .foregroundStyle(Theme.titaniumSilver)
+                                .frame(width: 24)
+                            Text("Privacy & Offline Storage")
+                                .foregroundStyle(Theme.primaryText)
+                            Spacer()
+                            Image(systemName: "chevron.right")
+                                .font(.caption.weight(.semibold))
+                                .foregroundStyle(Theme.secondaryText)
+                        }
                     }
                     .listRowBackground(Theme.cardBackground)
 
@@ -117,23 +115,25 @@ struct SettingsView: View {
                         HStack(spacing: Theme.Spacing.md) {
                             Image(systemName: "info.circle.fill")
                                 .foregroundStyle(Theme.titaniumSilver)
-                                .frame(width: 28)
-                            Text("About FitForge & Project Info")
+                                .frame(width: 24)
+                            Text("About FitForge")
                                 .foregroundStyle(Theme.primaryText)
+                            Spacer()
+                            Image(systemName: "chevron.right")
+                                .font(.caption.weight(.semibold))
+                                .foregroundStyle(Theme.secondaryText)
                         }
                     }
                     .listRowBackground(Theme.cardBackground)
 
-                    Button {
-                        showPrivacySheet = true
-                    } label: {
-                        HStack(spacing: Theme.Spacing.md) {
-                            Image(systemName: "hand.raised.fill")
-                                .foregroundStyle(Theme.titaniumSilver)
-                                .frame(width: 28)
-                            Text("Privacy & Offline Storage")
-                                .foregroundStyle(Theme.primaryText)
-                        }
+                    HStack(spacing: Theme.Spacing.md) {
+                        FitForgeEmblemView(size: 24)
+                        Text("Application Version")
+                            .foregroundStyle(Theme.primaryText)
+                        Spacer()
+                        Text(AppConstants.appVersion)
+                            .font(.subheadline.weight(.medium))
+                            .foregroundStyle(Theme.metallicGold)
                     }
                     .listRowBackground(Theme.cardBackground)
                 } header: {
@@ -142,7 +142,7 @@ struct SettingsView: View {
                 }
             }
             .scrollContentBackground(.hidden)
-            .safeAreaPadding(.bottom, Theme.Spacing.sm)
+            .contentMargins(.bottom, Theme.Spacing.lg, for: .scrollContent)
             .royalScreenBackground()
             .navigationTitle("Settings")
             .navigationBarTitleDisplayMode(.inline)
@@ -159,7 +159,7 @@ struct SettingsView: View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: Theme.Spacing.lg) {
-                    FitForgeEmblemView(size: 78)
+                    FitForgeEmblemView(size: 74)
 
                     VStack(spacing: Theme.Spacing.xs) {
                         Text(AppConstants.appName)

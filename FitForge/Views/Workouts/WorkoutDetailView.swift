@@ -1,7 +1,7 @@
 import SwiftData
 import SwiftUI
 
-/// Full workout inspection screen supporting editing, status transitions, and confirmed deletion.
+/// Compact workout detail screen with balanced metrics, non-redundant actions, and hidden tab bar.
 struct WorkoutDetailView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
@@ -24,7 +24,7 @@ struct WorkoutDetailView: View {
 
     var body: some View {
         ScrollView {
-            VStack(spacing: Theme.Spacing.lg) {
+            VStack(spacing: Theme.Spacing.md) {
                 headerCard
 
                 if let error = viewModel.errorMessage {
@@ -51,7 +51,7 @@ struct WorkoutDetailView: View {
             }
             .padding(.horizontal, Theme.screenPadding)
             .padding(.top, Theme.Spacing.sm)
-            .padding(.bottom, Theme.Spacing.xxl)
+            .padding(.bottom, Theme.Spacing.xl)
         }
         .royalScreenBackground()
         .navigationTitle("Workout Details")
@@ -91,26 +91,26 @@ struct WorkoutDetailView: View {
     }
 
     private var headerCard: some View {
-        VStack(alignment: .leading, spacing: Theme.Spacing.md) {
+        VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
             HStack(alignment: .top, spacing: Theme.Spacing.md) {
                 ZStack {
-                    RoundedRectangle(cornerRadius: 12, style: .continuous)
+                    RoundedRectangle(cornerRadius: 11, style: .continuous)
                         .fill(workout.muscleGroup.accentColor.opacity(0.18))
-                        .frame(width: 48, height: 48)
+                        .frame(width: 44, height: 44)
                     Image(systemName: workout.muscleGroup.symbolName)
-                        .font(.title3.weight(.semibold))
+                        .font(.body.weight(.semibold))
                         .foregroundStyle(workout.muscleGroup.accentColor)
                 }
 
-                VStack(alignment: .leading, spacing: 6) {
+                VStack(alignment: .leading, spacing: 4) {
                     Text(workout.exerciseName)
-                        .font(.title3.weight(.bold))
+                        .font(.headline.weight(.bold))
                         .foregroundStyle(Theme.primaryText)
                         .fixedSize(horizontal: false, vertical: true)
 
                     HStack(spacing: Theme.Spacing.sm) {
                         Text(workout.muscleGroup.displayName)
-                            .font(.subheadline.weight(.semibold))
+                            .font(.caption.weight(.semibold))
                             .foregroundStyle(Theme.metallicGold)
 
                         StatusBadgeView(status: workout.status)
@@ -124,19 +124,19 @@ struct WorkoutDetailView: View {
 
             HStack {
                 Label(DateUtilities.formattedDate(workout.workoutDate), systemImage: "calendar")
-                    .font(.footnote)
+                    .font(.caption)
                     .foregroundStyle(Theme.secondaryText)
                 Spacer()
                 Label(
                     workout.workoutDate.formatted(date: .omitted, time: .shortened),
                     systemImage: "clock"
                 )
-                .font(.footnote)
+                .font(.caption)
                 .foregroundStyle(Theme.secondaryText)
             }
         }
-        .padding(Theme.cardPadding)
-        .royalCard(highlighted: true)
+        .padding(Theme.Spacing.md)
+        .royalCard(cornerRadius: Theme.cornerRadiusMedium, highlighted: true)
     }
 
     private var restDaySummaryCard: some View {
@@ -154,15 +154,15 @@ struct WorkoutDetailView: View {
             }
             Spacer(minLength: 0)
         }
-        .padding(Theme.cardPadding)
+        .padding(Theme.Spacing.md)
         .royalCard(cornerRadius: Theme.cornerRadiusMedium)
     }
 
     private var metricsSection: some View {
-        VStack(spacing: Theme.Spacing.md) {
+        VStack(spacing: Theme.Spacing.sm) {
             LazyVGrid(
-                columns: [GridItem(.flexible(), spacing: Theme.Spacing.md), GridItem(.flexible(), spacing: Theme.Spacing.md)],
-                spacing: Theme.Spacing.md
+                columns: [GridItem(.flexible(), spacing: Theme.Spacing.sm), GridItem(.flexible(), spacing: Theme.Spacing.sm)],
+                spacing: Theme.Spacing.sm
             ) {
                 StatCardView(
                     title: "Sets",
@@ -208,19 +208,19 @@ struct WorkoutDetailView: View {
     private var fullWidthVolumeCard: some View {
         let isPlanned = workout.status == .planned
         let volumeAccent = isPlanned ? Theme.plannedStatus : Theme.completedStatus
-        let titleLabel = isPlanned ? "Planned Training Volume" : "Completed Training Volume"
+        let titleLabel = isPlanned ? "Planned Training Volume" : "Training Volume"
 
         return HStack(spacing: Theme.Spacing.md) {
             ZStack {
-                RoundedRectangle(cornerRadius: 10, style: .continuous)
+                RoundedRectangle(cornerRadius: 9, style: .continuous)
                     .fill(volumeAccent.opacity(0.16))
-                    .frame(width: 40, height: 40)
+                    .frame(width: 34, height: 34)
                 Image(systemName: "chart.bar.fill")
-                    .font(.subheadline.weight(.semibold))
+                    .font(.caption.weight(.semibold))
                     .foregroundStyle(volumeAccent)
             }
 
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: 1) {
                 Text(titleLabel)
                     .font(.caption.weight(.medium))
                     .foregroundStyle(Theme.secondaryText)
@@ -229,28 +229,27 @@ struct WorkoutDetailView: View {
                         ? NumberFormatting.formatVolume(workout.trainingVolume, unit: weightUnit)
                         : "—"
                 )
-                .font(.title3.weight(.bold))
+                .font(.headline.weight(.bold))
                 .foregroundStyle(Theme.primaryText)
             }
 
             Spacer()
 
             if workout.trainingVolume > 0 {
-                Text("\(workout.sets) × \(workout.repetitions) × \(NumberFormatting.formatWeight(workout.weightKg, unit: weightUnit))")
+                Text("\(workout.sets)×\(workout.repetitions) × \(NumberFormatting.formatWeight(workout.weightKg, unit: weightUnit))")
                     .font(.caption2.weight(.medium))
                     .foregroundStyle(Theme.secondaryText)
-                    .multilineTextAlignment(.trailing)
             }
         }
-        .padding(Theme.cardPadding)
+        .padding(Theme.Spacing.md)
         .royalCard(cornerRadius: Theme.cornerRadiusMedium, highlighted: workout.trainingVolume > 0)
         .accessibilityElement(children: .combine)
     }
 
     private var notesCard: some View {
-        VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
+        VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
             Label("Personal Notes", systemImage: "note.text")
-                .font(.subheadline.weight(.semibold))
+                .font(.caption.weight(.semibold))
                 .foregroundStyle(Theme.metallicGold)
 
             Text(workout.notes.isEmpty ? "No notes added for this session." : workout.notes)
@@ -259,7 +258,7 @@ struct WorkoutDetailView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .fixedSize(horizontal: false, vertical: true)
         }
-        .padding(Theme.cardPadding)
+        .padding(Theme.Spacing.md)
         .royalCard(cornerRadius: Theme.cornerRadiusMedium)
     }
 
@@ -271,12 +270,14 @@ struct WorkoutDetailView: View {
                 }
             }
 
-            VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
-                Text("Workout Status")
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(Theme.secondaryText)
+            HStack {
+                Label("Status", systemImage: workout.status.symbolName)
+                    .font(.subheadline.weight(.medium))
+                    .foregroundStyle(Theme.primaryText)
 
-                Picker("Workout Status", selection: Binding(
+                Spacer()
+
+                Picker("Status", selection: Binding(
                     get: { workout.status },
                     set: { newStatus in
                         viewModel.updateStatus(newStatus)
@@ -286,14 +287,16 @@ struct WorkoutDetailView: View {
                         Text(status.displayName).tag(status)
                     }
                 }
-                .pickerStyle(.segmented)
+                .pickerStyle(.menu)
+                .tint(Theme.metallicGold)
             }
-            .padding(Theme.cardPadding)
+            .padding(.horizontal, Theme.Spacing.md)
+            .padding(.vertical, Theme.Spacing.sm)
             .royalCard(cornerRadius: Theme.cornerRadiusMedium)
 
             Divider()
                 .overlay(Theme.titaniumBorderColor)
-                .padding(.vertical, Theme.Spacing.xs)
+                .padding(.top, Theme.Spacing.xs)
 
             SecondaryTitaniumButton(
                 title: "Delete Workout",
