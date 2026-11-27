@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Animated ~2-second Royal Titanium splash screen displayed at launch before authentication routing.
+/// Animated ~2-second Denim Latte splash screen displayed at launch before authentication routing.
 struct SplashView: View {
     let onFinished: () -> Void
 
@@ -23,20 +23,20 @@ struct SplashView: View {
                         .strokeBorder(
                             AngularGradient(
                                 colors: [
-                                    Theme.metallicGold.opacity(0.05),
-                                    Theme.metallicGold.opacity(0.65),
-                                    Theme.deepGold.opacity(0.25),
-                                    Theme.metallicGold.opacity(0.05)
+                                    Theme.denimBlue.opacity(0.08),
+                                    Theme.denimBlue.opacity(0.75),
+                                    Theme.latteBrown.opacity(0.45),
+                                    Theme.denimBlue.opacity(0.08)
                                 ],
                                 center: .center
                             ),
-                            lineWidth: 2
+                            lineWidth: 2.2
                         )
                         .frame(width: 146, height: 146)
                         .rotationEffect(.degrees(ringRotation))
 
                     Circle()
-                        .strokeBorder(Theme.titaniumSilver.opacity(0.18), lineWidth: 1)
+                        .strokeBorder(Theme.latteBrown.opacity(0.32), lineWidth: 1)
                         .frame(width: 122, height: 122)
 
                     FitForgeEmblemView(size: 98)
@@ -50,17 +50,17 @@ struct SplashView: View {
                             .foregroundStyle(Theme.primaryText)
                         Text("FORGE")
                             .font(.system(size: 34, weight: .heavy, design: .rounded))
-                            .foregroundStyle(Theme.goldGradient)
+                            .foregroundStyle(Theme.denimBlue)
                     }
                     .tracking(3)
 
                     Text(AppConstants.primaryTagline)
                         .font(.headline.weight(.semibold))
-                        .foregroundStyle(Theme.metallicGold)
+                        .foregroundStyle(Theme.interactiveText)
 
                     Text(AppConstants.secondaryTagline)
                         .font(.subheadline.weight(.medium))
-                        .foregroundStyle(Theme.titaniumSilver)
+                        .foregroundStyle(Theme.secondaryText)
                         .tracking(1.2)
                 }
                 .opacity(contentOpacity)
@@ -70,7 +70,7 @@ struct SplashView: View {
                 VStack(spacing: 4) {
                     Text(AppConstants.designThemeName.uppercased())
                         .font(.caption2.weight(.semibold))
-                        .foregroundStyle(Theme.deepGold)
+                        .foregroundStyle(Theme.latteBrown)
                         .tracking(2.2)
 
                     Text("Version \(AppConstants.appVersion)")

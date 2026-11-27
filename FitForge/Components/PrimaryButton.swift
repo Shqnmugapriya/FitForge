@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Metallic gold primary call-to-action button and titanium secondary button styles.
+/// Accessible Deep Denim primary call-to-action button and adaptive secondary button styles.
 struct PrimaryButton: View {
     let title: String
     var systemImage: String? = nil
@@ -13,7 +13,7 @@ struct PrimaryButton: View {
             HStack(spacing: 8) {
                 if isLoading {
                     ProgressView()
-                        .tint(Theme.primaryBackground)
+                        .tint(Theme.primaryButtonForeground)
                 } else if let systemImage {
                     Image(systemName: systemImage)
                         .font(.body.weight(.semibold))
@@ -21,18 +21,18 @@ struct PrimaryButton: View {
                 Text(title)
                     .font(.headline.weight(.semibold))
             }
-            .foregroundStyle(Theme.primaryBackground)
+            .foregroundStyle(Theme.primaryButtonForeground)
             .frame(maxWidth: .infinity)
             .padding(.vertical, 14)
             .padding(.horizontal, 18)
             .background(
                 RoundedRectangle(cornerRadius: Theme.cornerRadiusMedium, style: .continuous)
-                    .fill(Theme.goldGradient)
+                    .fill(Theme.denimGradient)
                     .opacity(isDisabled ? 0.45 : 1.0)
             )
             .overlay(
                 RoundedRectangle(cornerRadius: Theme.cornerRadiusMedium, style: .continuous)
-                    .strokeBorder(Theme.metallicGold.opacity(0.6), lineWidth: 1)
+                    .strokeBorder(Theme.denimBlue.opacity(0.6), lineWidth: 1)
             )
         }
         .buttonStyle(.plain)
@@ -58,7 +58,7 @@ struct SecondaryTitaniumButton: View {
                 Text(title)
                     .font(.headline.weight(.medium))
             }
-            .foregroundStyle(isDestructive ? Theme.errorStatus : Theme.titaniumSilver)
+            .foregroundStyle(isDestructive ? Theme.errorStatus : Theme.primaryText)
             .frame(maxWidth: .infinity)
             .padding(.vertical, 13)
             .padding(.horizontal, 18)
@@ -69,7 +69,7 @@ struct SecondaryTitaniumButton: View {
             .overlay(
                 RoundedRectangle(cornerRadius: Theme.cornerRadiusMedium, style: .continuous)
                     .strokeBorder(
-                        isDestructive ? Theme.errorStatus.opacity(0.5) : Theme.titaniumBorderColor,
+                        isDestructive ? Theme.errorStatus.opacity(0.55) : Theme.borderColor,
                         lineWidth: 1
                     )
             )

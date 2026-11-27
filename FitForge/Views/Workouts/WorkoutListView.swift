@@ -54,7 +54,7 @@ struct WorkoutListView: View {
                                 VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
                                     Text(section.title)
                                         .font(.caption.weight(.bold))
-                                        .foregroundStyle(Theme.metallicGold)
+                                        .foregroundStyle(Theme.interactiveText)
                                         .textCase(.uppercase)
                                         .tracking(0.6)
                                         .padding(.horizontal, 2)
@@ -94,7 +94,7 @@ struct WorkoutListView: View {
                     Button(action: onAddWorkout) {
                         Image(systemName: "plus.circle.fill")
                             .font(.title3)
-                            .foregroundStyle(Theme.metallicGold)
+                            .foregroundStyle(Theme.interactiveText)
                     }
                     .accessibilityLabel("Add Workout")
                 }
@@ -128,7 +128,7 @@ struct WorkoutListView: View {
                         }
                     } label: {
                         Label("Filter", systemImage: viewModel.hasActiveFilters ? "line.3.horizontal.decrease.circle.fill" : "line.3.horizontal.decrease.circle")
-                            .foregroundStyle(Theme.metallicGold)
+                            .foregroundStyle(Theme.interactiveText)
                     }
                     .accessibilityLabel("Sort and Filter Options")
                 }
@@ -186,7 +186,7 @@ struct WorkoutListView: View {
                         viewModel.clearFilters()
                     }
                     .font(.caption.weight(.semibold))
-                    .foregroundStyle(Theme.metallicGold)
+                    .foregroundStyle(Theme.interactiveText)
                     .padding(.horizontal, Theme.Spacing.xs)
                 }
             }
@@ -199,16 +199,16 @@ struct WorkoutListView: View {
     private func filterChip(title: String, isActive: Bool) -> some View {
         Text(title)
             .font(.caption.weight(.semibold))
-            .foregroundStyle(isActive ? Theme.primaryBackground : Theme.titaniumSilver)
+            .foregroundStyle(isActive ? .white : Theme.primaryText)
             .padding(.horizontal, 11)
             .padding(.vertical, 6)
             .background(
                 Capsule(style: .continuous)
-                    .fill(isActive ? Theme.metallicGold : Theme.cardBackground)
+                    .fill(isActive ? Theme.deepDenim : Theme.cardBackground)
             )
             .overlay(
                 Capsule(style: .continuous)
-                    .strokeBorder(isActive ? Theme.metallicGold : Theme.titaniumBorderColor, lineWidth: 0.8)
+                    .strokeBorder(isActive ? Theme.deepDenim : Theme.borderColor, lineWidth: 0.8)
             )
     }
 
@@ -216,15 +216,15 @@ struct WorkoutListView: View {
         NavigationStack {
             Form {
                 Toggle("Enable Date Range Filter", isOn: $viewModel.isDateRangeEnabled)
-                    .tint(Theme.metallicGold)
+                    .tint(Theme.denimBlue)
                     .listRowBackground(Theme.cardBackground)
 
                 DatePicker("From", selection: $viewModel.startDate, displayedComponents: .date)
-                    .tint(Theme.metallicGold)
+                    .tint(Theme.denimBlue)
                     .listRowBackground(Theme.cardBackground)
 
                 DatePicker("To", selection: $viewModel.endDate, displayedComponents: .date)
-                    .tint(Theme.metallicGold)
+                    .tint(Theme.denimBlue)
                     .listRowBackground(Theme.cardBackground)
             }
             .scrollContentBackground(.hidden)
@@ -236,11 +236,11 @@ struct WorkoutListView: View {
                     Button("Done") {
                         showDateFilterSheet = false
                     }
-                    .foregroundStyle(Theme.metallicGold)
+                    .foregroundStyle(Theme.interactiveText)
                 }
             }
         }
-        .preferredColorScheme(.dark)
+        .preferredColorScheme(settingsViewModel.appearance.preferredColorScheme)
         .presentationDetents([.medium])
     }
 }

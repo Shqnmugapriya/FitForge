@@ -49,7 +49,7 @@ struct WorkoutRowView: View {
                     HStack(spacing: 6) {
                         Text(workout.muscleGroup.displayName)
                             .font(.caption.weight(.medium))
-                            .foregroundStyle(Theme.metallicGold)
+                            .foregroundStyle(Theme.interactiveText)
                         Text("•")
                             .font(.caption)
                             .foregroundStyle(Theme.secondaryText)
@@ -61,7 +61,7 @@ struct WorkoutRowView: View {
                     HStack(spacing: 6) {
                         Text(workout.muscleGroup.displayName)
                             .font(.caption.weight(.medium))
-                            .foregroundStyle(Theme.metallicGold)
+                            .foregroundStyle(Theme.interactiveText)
                         Text("•")
                             .font(.caption)
                             .foregroundStyle(Theme.secondaryText)

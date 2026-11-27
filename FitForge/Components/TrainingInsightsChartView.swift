@@ -47,11 +47,11 @@ struct TrainingInsightsChartView: View {
                 VStack(alignment: .trailing, spacing: 2) {
                     Text(metricTotalText)
                         .font(.subheadline.weight(.bold))
-                        .foregroundStyle(Theme.metallicGold)
+                        .foregroundStyle(Theme.interactiveText)
                     if let point = selectedPoint {
                         Text("\(point.label): \(formattedPointValue(point))")
                             .font(.caption2.weight(.semibold))
-                            .foregroundStyle(Theme.titaniumSilver)
+                            .foregroundStyle(Theme.secondaryText)
                     }
                 }
             }
@@ -92,8 +92,8 @@ struct TrainingInsightsChartView: View {
                 )
                 .foregroundStyle(
                     point.label == selectedLabel
-                        ? AnyShapeStyle(Theme.metallicGold)
-                        : AnyShapeStyle(Theme.goldGradient)
+                        ? AnyShapeStyle(Theme.latteBrown)
+                        : AnyShapeStyle(Theme.denimSelectorGradient)
                 )
                 .cornerRadius(5)
             }
@@ -102,7 +102,7 @@ struct TrainingInsightsChartView: View {
                 AxisMarks(position: .leading, values: .automatic(desiredCount: 4)) { value in
                     if let intVal = value.as(Int.self) {
                         AxisGridLine(stroke: StrokeStyle(lineWidth: 0.5))
-                            .foregroundStyle(Theme.titaniumBorderColor)
+                            .foregroundStyle(Theme.borderColor)
                         AxisValueLabel("\(intVal)")
                             .foregroundStyle(Theme.secondaryText)
                     }
@@ -124,7 +124,7 @@ struct TrainingInsightsChartView: View {
                 )
                 .foregroundStyle(
                     LinearGradient(
-                        colors: [Theme.metallicGold.opacity(0.28), Theme.metallicGold.opacity(0.02)],
+                        colors: [Theme.latteBrown.opacity(0.32), Theme.latteBrown.opacity(0.03)],
                         startPoint: .top,
                         endPoint: .bottom
                     )
@@ -134,20 +134,20 @@ struct TrainingInsightsChartView: View {
                     x: .value("Period", point.label),
                     y: .value("Volume (\(weightUnit.shortLabel))", converted)
                 )
-                .foregroundStyle(Theme.metallicGold)
-                .lineStyle(StrokeStyle(lineWidth: 2.2, lineCap: .round))
+                .foregroundStyle(Theme.latteBrown)
+                .lineStyle(StrokeStyle(lineWidth: 2.4, lineCap: .round))
 
                 PointMark(
                     x: .value("Period", point.label),
                     y: .value("Volume (\(weightUnit.shortLabel))", converted)
                 )
-                .foregroundStyle(point.label == selectedLabel ? Theme.primaryText : Theme.metallicGold)
+                .foregroundStyle(point.label == selectedLabel ? Theme.interactiveText : Theme.latteBrown)
             }
             .chartXSelection(value: $selectedLabel)
             .chartYAxis {
                 AxisMarks(position: .leading, values: .automatic(desiredCount: 4)) { _ in
                     AxisGridLine(stroke: StrokeStyle(lineWidth: 0.5))
-                        .foregroundStyle(Theme.titaniumBorderColor)
+                        .foregroundStyle(Theme.borderColor)
                     AxisValueLabel()
                         .foregroundStyle(Theme.secondaryText)
                 }
@@ -167,8 +167,8 @@ struct TrainingInsightsChartView: View {
                 )
                 .foregroundStyle(
                     point.label == selectedLabel
-                        ? Theme.metallicGold
-                        : Theme.titaniumSilver.opacity(0.85)
+                        ? Theme.denimBlue
+                        : Theme.latteBrown
                 )
                 .cornerRadius(5)
             }
@@ -176,7 +176,7 @@ struct TrainingInsightsChartView: View {
             .chartYAxis {
                 AxisMarks(position: .leading, values: .automatic(desiredCount: 4)) { value in
                     AxisGridLine(stroke: StrokeStyle(lineWidth: 0.5))
-                        .foregroundStyle(Theme.titaniumBorderColor)
+                        .foregroundStyle(Theme.borderColor)
                     if let mins = value.as(Int.self) {
                         AxisValueLabel("\(mins)m")
                             .foregroundStyle(Theme.secondaryText)

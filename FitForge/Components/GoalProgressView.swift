@@ -1,11 +1,15 @@
 import SwiftUI
 
-/// Circular metallic gold ring displaying weekly workout goal completion.
+/// Circular ring displaying weekly workout goal completion.
 struct GoalProgressView: View {
     let completedDays: Int
     let goalDays: Int
     var size: CGFloat = 84
     var lineWidth: CGFloat = 8
+    var trackColor: Color = Theme.borderColor
+    var ringGradientColors: [Color] = [Theme.deepDenim, Theme.denimBlue]
+    var primaryTextColor: Color = Theme.primaryText
+    var secondaryTextColor: Color = Theme.secondaryText
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -17,12 +21,16 @@ struct GoalProgressView: View {
     var body: some View {
         ZStack {
             Circle()
-                .stroke(Theme.titaniumSilver.opacity(0.14), lineWidth: lineWidth)
+                .stroke(trackColor, lineWidth: lineWidth)
 
             Circle()
                 .trim(from: 0, to: progress)
                 .stroke(
-                    Theme.goldGradient,
+                    LinearGradient(
+                        colors: ringGradientColors,
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    ),
                     style: StrokeStyle(lineWidth: lineWidth, lineCap: .round)
                 )
                 .rotationEffect(.degrees(-90))
@@ -31,10 +39,10 @@ struct GoalProgressView: View {
             VStack(spacing: 1) {
                 Text("\(completedDays)/\(goalDays)")
                     .font(.subheadline.weight(.bold))
-                    .foregroundStyle(Theme.primaryText)
+                    .foregroundStyle(primaryTextColor)
                 Text("Days")
                     .font(.caption2.weight(.medium))
-                    .foregroundStyle(Theme.secondaryText)
+                    .foregroundStyle(secondaryTextColor)
             }
         }
         .frame(width: size, height: size)

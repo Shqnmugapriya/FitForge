@@ -34,7 +34,7 @@ struct SecuritySetupView: View {
                             viewModel.goBack()
                         } label: {
                             Label("Back", systemImage: "chevron.left")
-                                .foregroundStyle(Theme.metallicGold)
+                                .foregroundStyle(Theme.interactiveText)
                         }
                     }
                 }
@@ -97,11 +97,11 @@ struct SecuritySetupView: View {
                     HStack(spacing: 16) {
                         ZStack {
                             RoundedRectangle(cornerRadius: 12, style: .continuous)
-                                .fill(Theme.metallicGold.opacity(0.16))
+                                .fill(Theme.denimBlue.opacity(0.16))
                                 .frame(width: 50, height: 50)
                             Image(systemName: method.symbolName)
                                 .font(.title2)
-                                .foregroundStyle(Theme.metallicGold)
+                                .foregroundStyle(Theme.interactiveText)
                         }
 
                         VStack(alignment: .leading, spacing: 4) {
@@ -118,7 +118,7 @@ struct SecuritySetupView: View {
 
                         Image(systemName: "chevron.right")
                             .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(Theme.metallicGold)
+                            .foregroundStyle(Theme.interactiveText)
                     }
                     .padding(16)
                     .royalCard(highlighted: true)
@@ -186,7 +186,7 @@ struct SecuritySetupView: View {
                 if let strength = viewModel.patternStrengthDescription {
                     Text(strength)
                         .font(.caption.weight(.medium))
-                        .foregroundStyle(Theme.metallicGold)
+                        .foregroundStyle(Theme.interactiveText)
                 }
 
                 if isConfirmation && !viewModel.confirmPattern.isEmpty && viewModel.confirmPattern == viewModel.firstPattern {
@@ -212,7 +212,7 @@ struct SecuritySetupView: View {
             VStack(spacing: 12) {
                 Image(systemName: authViewModel.biometricAvailability.symbolName)
                     .font(.system(size: 46))
-                    .foregroundStyle(Theme.metallicGold)
+                    .foregroundStyle(Theme.interactiveText)
 
                 Text("Fast & Private Unlock")
                     .font(.headline)
@@ -254,7 +254,7 @@ struct SecuritySetupView: View {
     private var disclaimerCard: some View {
         HStack(alignment: .top, spacing: 10) {
             Image(systemName: "info.circle.fill")
-                .foregroundStyle(Theme.metallicGold)
+                .foregroundStyle(Theme.interactiveText)
             Text("App-level lock protects FitForge inside the app using PBKDF2-HMAC-SHA256 & Keychain verifiers. Keep your iPhone device passcode enabled for full OS-level encryption.")
                 .font(.caption)
                 .foregroundStyle(Theme.secondaryText)

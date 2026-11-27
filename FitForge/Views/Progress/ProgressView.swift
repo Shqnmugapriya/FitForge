@@ -75,12 +75,12 @@ struct FitForgeProgressView: View {
                 } label: {
                     Text(range.rawValue)
                         .font(.caption.weight(isSelected ? .bold : .semibold))
-                        .foregroundStyle(isSelected ? Theme.primaryBackground : Theme.titaniumSilver)
+                        .foregroundStyle(isSelected ? .white : Theme.primaryText)
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 8)
                         .background(
                             RoundedRectangle(cornerRadius: Theme.cornerRadiusSmall, style: .continuous)
-                                .fill(isSelected ? AnyShapeStyle(Theme.goldGradient) : AnyShapeStyle(Color.clear))
+                                .fill(isSelected ? AnyShapeStyle(Theme.denimSelectorGradient) : AnyShapeStyle(Color.clear))
                         )
                 }
                 .buttonStyle(.plain)
@@ -94,7 +94,7 @@ struct FitForgeProgressView: View {
         )
         .overlay(
             RoundedRectangle(cornerRadius: Theme.cornerRadiusMedium, style: .continuous)
-                .strokeBorder(Theme.titaniumBorderColor, lineWidth: 0.8)
+                .strokeBorder(Theme.borderColor, lineWidth: 0.8)
         )
     }
 
@@ -109,27 +109,27 @@ struct FitForgeProgressView: View {
 
                 Divider()
                     .frame(height: 28)
-                    .overlay(Theme.titaniumBorderColor)
+                    .overlay(Theme.borderColor)
 
                 summaryMetricColumn(
                     title: "Volume",
                     value: NumberFormatting.formatVolume(analytics.totalVolumeKg, unit: settingsViewModel.weightUnit),
-                    color: Theme.metallicGold
+                    color: Theme.interactiveText
                 )
 
                 Divider()
                     .frame(height: 28)
-                    .overlay(Theme.titaniumBorderColor)
+                    .overlay(Theme.borderColor)
 
                 summaryMetricColumn(
                     title: "Duration",
                     value: NumberFormatting.formatDuration(seconds: analytics.totalDurationSeconds),
-                    color: Theme.titaniumSilver
+                    color: Theme.restDayStatus
                 )
             }
 
             Divider()
-                .overlay(Theme.titaniumBorderColor)
+                .overlay(Theme.borderColor)
 
             HStack {
                 Label("All-Time Streaks:", systemImage: "flame.fill")
@@ -140,7 +140,7 @@ struct FitForgeProgressView: View {
 
                 Text("Current \(analytics.currentStreak)d • Longest \(analytics.longestStreak)d")
                     .font(.caption.weight(.semibold))
-                    .foregroundStyle(Theme.metallicGold)
+                    .foregroundStyle(Theme.interactiveText)
             }
         }
         .padding(Theme.Spacing.md)
@@ -182,7 +182,7 @@ struct FitForgeProgressView: View {
                     } label: {
                         Text("View All")
                             .font(.caption.weight(.semibold))
-                            .foregroundStyle(Theme.metallicGold)
+                            .foregroundStyle(Theme.interactiveText)
                     }
                 }
             }

@@ -14,14 +14,14 @@ struct EmptyStateView: View {
         VStack(spacing: Theme.Spacing.md) {
             ZStack {
                 Circle()
-                    .fill(Theme.metallicGold.opacity(0.12))
+                    .fill(Theme.denimBlue.opacity(0.14))
                     .frame(width: 58, height: 58)
                 Circle()
-                    .strokeBorder(Theme.goldBorderColor, lineWidth: 1)
+                    .strokeBorder(Theme.denimBorderColor, lineWidth: 1)
                     .frame(width: 58, height: 58)
                 Image(systemName: systemImage)
                     .font(.title3.weight(.semibold))
-                    .foregroundStyle(Theme.metallicGold)
+                    .foregroundStyle(Theme.interactiveText)
             }
 
             VStack(spacing: 6) {
@@ -46,7 +46,7 @@ struct EmptyStateView: View {
             if let secondaryActionTitle, let secondaryAction {
                 Button(secondaryActionTitle, action: secondaryAction)
                     .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(Theme.metallicGold)
+                    .foregroundStyle(Theme.interactiveText)
                     .padding(.top, 2)
             }
         }

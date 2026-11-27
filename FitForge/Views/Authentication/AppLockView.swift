@@ -23,7 +23,7 @@ struct AppLockView: View {
                                 .foregroundStyle(Theme.primaryText)
                             Text("FORGE")
                                 .font(.title2.weight(.heavy))
-                                .foregroundStyle(Theme.metallicGold)
+                                .foregroundStyle(Theme.denimBlue)
                         }
                         .tracking(2)
 

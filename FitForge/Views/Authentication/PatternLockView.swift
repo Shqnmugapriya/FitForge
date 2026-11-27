@@ -38,7 +38,7 @@ struct PatternLockView: View {
             } else if authViewModel.isVerifyingCredential {
                 HStack(spacing: Theme.Spacing.sm) {
                     ProgressView()
-                        .tint(Theme.metallicGold)
+                        .tint(Theme.interactiveText)
                     Text("Verifying pattern...")
                         .font(.caption)
                         .foregroundStyle(Theme.secondaryText)

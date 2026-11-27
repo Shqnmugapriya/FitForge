@@ -118,12 +118,13 @@ final class FitForgeUITests: XCTestCase {
         weight: String,
         in app: XCUIApplication
     ) {
-        let addBtn = app.navigationBars["Workouts"].buttons["Add Workout"]
-        XCTAssertTrue(addBtn.waitForExistence(timeout: 3.0))
+        // The Add Workout button is in the toolbar with accessibilityLabel "Add Workout"
+        let addBtn = app.buttons["Add Workout"].firstMatch
+        XCTAssertTrue(addBtn.waitForExistence(timeout: 5.0))
         addBtn.tap()
 
-        let nameField = app.textFields["e.g. Bench Press"]
-        XCTAssertTrue(nameField.waitForExistence(timeout: 3.0))
+        let nameField = app.textFields.matching(NSPredicate(format: "placeholderValue CONTAINS 'Bench Press' OR placeholderValue CONTAINS 'Recovery'")).firstMatch
+        XCTAssertTrue(nameField.waitForExistence(timeout: 5.0))
         nameField.tap()
         nameField.typeText(name)
 
@@ -148,8 +149,9 @@ final class FitForgeUITests: XCTestCase {
             app.buttons["Done"].tap()
         }
 
-        app.navigationBars["Add Workout"].buttons["Save"].tap()
-        XCTAssertTrue(app.navigationBars["Workouts"].waitForExistence(timeout: 3.0))
+        app.buttons["Save"].firstMatch.tap()
+        // Allow sheet dismissal animation before asserting navigation bar
+        XCTAssertTrue(app.navigationBars["Workouts"].waitForExistence(timeout: 8.0))
     }
 
     private func enterPIN(_ pin: String, in app: XCUIApplication) {

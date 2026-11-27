@@ -1,12 +1,12 @@
 import SwiftUI
 
-/// Reusable Royal Titanium statistics card for Dashboard, Workout Details, and Analytics.
+/// Reusable Denim Latte statistics card for Dashboard, Workout Details, and Analytics.
 struct StatCardView: View {
     let title: String
     let value: String
     var subtitle: String? = nil
     let systemImage: String
-    var accentColor: Color = Theme.metallicGold
+    var accentColor: Color = Theme.interactiveText
     var highlighted: Bool = false
     var isCompact: Bool = false
 
@@ -50,7 +50,7 @@ struct StatCardView: View {
                 if let subtitle, !subtitle.isEmpty {
                     Text(subtitle)
                         .font(.caption2)
-                        .foregroundStyle(accentColor.opacity(0.9))
+                        .foregroundStyle(accentColor)
                         .lineLimit(1)
                 }
             }

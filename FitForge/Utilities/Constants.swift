@@ -6,7 +6,7 @@ enum AppConstants {
     static let appVersion = "1.0"
     static let collegeProjectNumber = 12
     static let projectTitle = "Workout Routine & Gym Logbook – Mobile App"
-    static let designThemeName = "Royal Titanium"
+    static let designThemeName = "Denim Latte"
     static let primaryTagline = "Forge Your Strength."
     static let secondaryTagline = "Track. Train. Transform."
 
@@ -47,6 +47,7 @@ enum AppConstants {
 
     static let weeklyWorkoutGoalKey = "fitforge.preferences.weeklyWorkoutGoal"
     static let weightUnitKey = "fitforge.preferences.weightUnit"
+    static let appearanceKey = "fitforge.preferences.appearance"
     static let defaultWeeklyWorkoutGoal = 4
     static let minWeeklyWorkoutGoal = 1
     static let maxWeeklyWorkoutGoal = 7

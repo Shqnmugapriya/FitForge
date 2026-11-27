@@ -26,6 +26,7 @@
 		176B635D3823A5F7F7DE0BE3 /* TrainingInsightsChartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78D349DB37CD692E7BACD22C /* TrainingInsightsChartView.swift */; };
 		09C8FA2CE07E034B2F30092E /* WorkoutRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA8070345103F5F063DCBBCB /* WorkoutRowView.swift */; };
 		95BE6E07CE02F0D1D67F0947 /* AuthFlowState.swift in Sources */ = {isa = PBXBuildFile; fileRef = EFB8FD96CE27013779E2D6D9 /* AuthFlowState.swift */; };
+		A1B2C3D4E5F6000100000002 /* AppAppearance.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000100000001 /* AppAppearance.swift */; };
 		6C93FAF1AA3B839909A0ABAD /* AuthMethod.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13FB29F8D2492C0425D9F642 /* AuthMethod.swift */; };
 		4875E5C7A98727B5C37CA481 /* DashboardStatistics.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEB6D6ACAF22F831BF8BC4D5 /* DashboardStatistics.swift */; };
 		8949325F31D60F63504E22B4 /* ExerciseAnalytics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BAE1B4C60D3BD4C2EA903A7 /* ExerciseAnalytics.swift */; };
@@ -68,6 +69,7 @@
 		DC5E15035D15FEBC19A27DED /* WorkoutFormView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52ACA05069BFC1AD90729166 /* WorkoutFormView.swift */; };
 		EF950C02DF8665649C96EF18 /* WorkoutListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A79378DDB47066EE70CAFE2F /* WorkoutListView.swift */; };
 		2E1E5BA3E38F5A2C62618599 /* AuthSecurityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5793A78B4D468B0ED49870A4 /* AuthSecurityTests.swift */; };
+		A1B2C3D4E5F6000200000002 /* AppearanceSettingsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000200000001 /* AppearanceSettingsTests.swift */; };
 		C1D3C16FEC44BE0019A92967 /* DashboardAnalyticsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3739A063C257A5C3801F3AAC /* DashboardAnalyticsTests.swift */; };
 		CEB51FE21CE43A400E457178 /* ExerciseAnalyticsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94A39A54A72D6F822CED7322 /* ExerciseAnalyticsTests.swift */; };
 		B01C3974D7B855710D444105 /* MockServices.swift in Sources */ = {isa = PBXBuildFile; fileRef = 462DF099BA13BC6BE59BE2B7 /* MockServices.swift */; };
@@ -115,6 +117,7 @@
 		78D349DB37CD692E7BACD22C /* TrainingInsightsChartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrainingInsightsChartView.swift; sourceTree = "<group>"; };
 		CA8070345103F5F063DCBBCB /* WorkoutRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutRowView.swift; sourceTree = "<group>"; };
 		EFB8FD96CE27013779E2D6D9 /* AuthFlowState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthFlowState.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000100000001 /* AppAppearance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppAppearance.swift; sourceTree = "<group>"; };
 		13FB29F8D2492C0425D9F642 /* AuthMethod.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthMethod.swift; sourceTree = "<group>"; };
 		CEB6D6ACAF22F831BF8BC4D5 /* DashboardStatistics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardStatistics.swift; sourceTree = "<group>"; };
 		2BAE1B4C60D3BD4C2EA903A7 /* ExerciseAnalytics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExerciseAnalytics.swift; sourceTree = "<group>"; };
@@ -157,6 +160,7 @@
 		52ACA05069BFC1AD90729166 /* WorkoutFormView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutFormView.swift; sourceTree = "<group>"; };
 		A79378DDB47066EE70CAFE2F /* WorkoutListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutListView.swift; sourceTree = "<group>"; };
 		5793A78B4D468B0ED49870A4 /* AuthSecurityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthSecurityTests.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000200000001 /* AppearanceSettingsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppearanceSettingsTests.swift; sourceTree = "<group>"; };
 		3739A063C257A5C3801F3AAC /* DashboardAnalyticsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardAnalyticsTests.swift; sourceTree = "<group>"; };
 		94A39A54A72D6F822CED7322 /* ExerciseAnalyticsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExerciseAnalyticsTests.swift; sourceTree = "<group>"; };
 		462DF099BA13BC6BE59BE2B7 /* MockServices.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockServices.swift; sourceTree = "<group>"; };
@@ -258,6 +262,7 @@
 		5BDB3909EA2272436D15B34B /* Models */ = {
 			isa = PBXGroup;
 			children = (
+				A1B2C3D4E5F6000100000001,
 				EFB8FD96CE27013779E2D6D9,
 				13FB29F8D2492C0425D9F642,
 				CEB6D6ACAF22F831BF8BC4D5,
@@ -375,6 +380,7 @@
 		D5CAE164663F0B6A6CD90664 /* FitForgeTests */ = {
 			isa = PBXGroup;
 			children = (
+				A1B2C3D4E5F6000200000001,
 				5793A78B4D468B0ED49870A4,
 				3739A063C257A5C3801F3AAC,
 				94A39A54A72D6F822CED7322,
@@ -525,6 +531,7 @@
 				176B635D3823A5F7F7DE0BE3 /* TrainingInsightsChartView.swift in Sources */,
 				09C8FA2CE07E034B2F30092E /* WorkoutRowView.swift in Sources */,
 				95BE6E07CE02F0D1D67F0947 /* AuthFlowState.swift in Sources */,
+				A1B2C3D4E5F6000100000002 /* AppAppearance.swift in Sources */,
 				6C93FAF1AA3B839909A0ABAD /* AuthMethod.swift in Sources */,
 				4875E5C7A98727B5C37CA481 /* DashboardStatistics.swift in Sources */,
 				8949325F31D60F63504E22B4 /* ExerciseAnalytics.swift in Sources */,
@@ -574,6 +581,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				2E1E5BA3E38F5A2C62618599 /* AuthSecurityTests.swift in Sources */,
+				A1B2C3D4E5F6000200000002 /* AppearanceSettingsTests.swift in Sources */,
 				C1D3C16FEC44BE0019A92967 /* DashboardAnalyticsTests.swift in Sources */,
 				CEB51FE21CE43A400E457178 /* ExerciseAnalyticsTests.swift in Sources */,
 				B01C3974D7B855710D444105 /* MockServices.swift in Sources */,

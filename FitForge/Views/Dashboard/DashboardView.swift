@@ -1,7 +1,7 @@
 import SwiftData
 import SwiftUI
 
-/// Compact V1.2 Royal Titanium Dashboard providing an immediate fitness overview.
+/// Compact Denim Latte Dashboard providing an immediate fitness overview.
 struct DashboardView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -55,7 +55,7 @@ struct DashboardView: View {
                                 .foregroundStyle(Theme.primaryText)
                             Text("FORGE")
                                 .font(.headline.weight(.heavy))
-                                .foregroundStyle(Theme.metallicGold)
+                                .foregroundStyle(Theme.interactiveText)
                         }
                         .tracking(1.4)
                     }
@@ -70,7 +70,7 @@ struct DashboardView: View {
         VStack(alignment: .leading, spacing: 3) {
             Text(DateUtilities.formattedDate(Date()).uppercased())
                 .font(.caption2.weight(.semibold))
-                .foregroundStyle(Theme.metallicGold)
+                .foregroundStyle(Theme.interactiveText)
                 .tracking(0.8)
 
             Text(DateUtilities.greeting())
@@ -85,7 +85,7 @@ struct DashboardView: View {
         .padding(.vertical, Theme.Spacing.xs)
     }
 
-    // MARK: - B. Compact Weekly Goal Card
+    // MARK: - B. Compact Weekly Goal Hero Card (Denim Blue)
 
     private var weeklyGoalCard: some View {
         let remainingDays = max(0, stats.weeklyGoalTarget - stats.weeklyActiveDays)
@@ -99,27 +99,31 @@ struct DashboardView: View {
                     completedDays: stats.weeklyActiveDays,
                     goalDays: stats.weeklyGoalTarget,
                     size: 62,
-                    lineWidth: 6
+                    lineWidth: 6,
+                    trackColor: Color.white.opacity(0.22),
+                    ringGradientColors: [Theme.lightBeige, .white],
+                    primaryTextColor: Theme.heroPrimaryText,
+                    secondaryTextColor: Theme.heroSecondaryText
                 )
 
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Weekly Goal")
                         .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(Theme.primaryText)
+                        .foregroundStyle(Theme.heroPrimaryText)
 
                     Text("\(stats.weeklyActiveDays) of \(stats.weeklyGoalTarget) active days")
                         .font(.subheadline.weight(.medium))
-                        .foregroundStyle(Theme.metallicGold)
+                        .foregroundStyle(Theme.heroSecondaryText)
 
                     Text(goalSummaryText)
                         .font(.caption)
-                        .foregroundStyle(Theme.secondaryText)
+                        .foregroundStyle(Theme.heroPrimaryText.opacity(0.85))
                 }
                 Spacer(minLength: 0)
             }
 
             Divider()
-                .overlay(Theme.titaniumBorderColor)
+                .overlay(Color.white.opacity(0.2))
 
             HStack(spacing: Theme.Spacing.xs) {
                 ForEach(stats.weeklyActivityPoints) { point in
@@ -127,32 +131,32 @@ struct DashboardView: View {
                     VStack(spacing: 4) {
                         ZStack {
                             Circle()
-                                .fill(point.isActive ? AnyShapeStyle(Theme.goldGradient) : AnyShapeStyle(Theme.elevatedBackground))
+                                .fill(point.isActive ? Theme.lightBeige : Color.white.opacity(isToday ? 0.16 : 0.08))
                                 .frame(width: 28, height: 28)
                                 .overlay(
                                     Circle()
                                         .strokeBorder(
-                                            isToday
-                                                ? Theme.metallicGold
-                                                : (point.isActive ? Theme.metallicGold : Theme.titaniumBorderColor),
-                                            lineWidth: isToday ? 1.6 : 0.8
+                                            isToday || point.isActive
+                                                ? Theme.lightBeige
+                                                : Color.white.opacity(0.28),
+                                            lineWidth: isToday ? 1.8 : 0.8
                                         )
                                 )
 
                             if point.isActive {
                                 Image(systemName: "checkmark")
                                     .font(.caption2.weight(.bold))
-                                    .foregroundStyle(Theme.primaryBackground)
+                                    .foregroundStyle(Theme.deepCoffee)
                             } else if isToday {
                                 Circle()
-                                    .fill(Theme.metallicGold)
+                                    .fill(Theme.lightBeige)
                                     .frame(width: 5, height: 5)
                             }
                         }
 
                         Text(point.label)
                             .font(.caption2.weight(isToday || point.isActive ? .bold : .regular))
-                            .foregroundStyle(isToday || point.isActive ? Theme.metallicGold : Theme.secondaryText)
+                            .foregroundStyle(isToday || point.isActive ? Theme.heroPrimaryText : Theme.heroSecondaryText.opacity(0.88))
                     }
                     .frame(maxWidth: .infinity)
                     .accessibilityElement(children: .ignore)
@@ -161,10 +165,18 @@ struct DashboardView: View {
             }
         }
         .padding(Theme.Spacing.md)
-        .royalCard(cornerRadius: Theme.cornerRadiusMedium, highlighted: remainingDays == 0)
+        .background(
+            RoundedRectangle(cornerRadius: Theme.cornerRadiusMedium, style: .continuous)
+                .fill(Theme.heroDenimGradient)
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: Theme.cornerRadiusMedium, style: .continuous)
+                .strokeBorder(Theme.heroBorder, lineWidth: remainingDays == 0 ? 1.5 : 0.9)
+        )
+        .shadow(color: Color.black.opacity(0.14), radius: 8, x: 0, y: 4)
     }
 
-    // MARK: - C. Compact Horizontal Fitness Overview
+    // MARK: - C. Compact Horizontal Fitness Overview (Latte Brown)
 
     private var fitnessOverviewStrip: some View {
         let muscleValue = stats.favoriteMuscleGroup?.displayName ?? "—"
@@ -174,10 +186,10 @@ struct DashboardView: View {
             if dynamicTypeSize.isAccessibilitySize {
                 VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
                     overviewMetric(title: "Completed", value: "\(stats.totalCompletedWorkouts)", symbol: "checkmark.seal.fill", color: Theme.completedStatus)
-                    Divider().overlay(Theme.titaniumBorderColor)
-                    overviewMetric(title: "Streak", value: streakValue, symbol: "flame.fill", color: Theme.metallicGold)
-                    Divider().overlay(Theme.titaniumBorderColor)
-                    overviewMetric(title: "Favorite Muscle", value: muscleValue, symbol: stats.favoriteMuscleGroup?.symbolName ?? "figure.strengthtraining.traditional", color: Theme.titaniumSilver)
+                    Divider().overlay(Theme.latteBorder.opacity(0.6))
+                    overviewMetric(title: "Streak", value: streakValue, symbol: "flame.fill", color: Theme.lattePrimaryText)
+                    Divider().overlay(Theme.latteBorder.opacity(0.6))
+                    overviewMetric(title: "Favorite Muscle", value: muscleValue, symbol: stats.favoriteMuscleGroup?.symbolName ?? "figure.strengthtraining.traditional", color: Theme.interactiveText)
                 }
             } else {
                 HStack(spacing: 0) {
@@ -190,31 +202,38 @@ struct DashboardView: View {
 
                     Divider()
                         .frame(height: 34)
-                        .overlay(Theme.titaniumBorderColor)
+                        .overlay(Theme.latteBorder.opacity(0.6))
 
                     overviewColumn(
                         title: "Streak",
                         value: streakValue,
                         symbol: "flame.fill",
-                        color: Theme.metallicGold
+                        color: Theme.lattePrimaryText
                     )
 
                     Divider()
                         .frame(height: 34)
-                        .overlay(Theme.titaniumBorderColor)
+                        .overlay(Theme.latteBorder.opacity(0.6))
 
                     overviewColumn(
                         title: "Top Muscle",
                         value: muscleValue,
                         symbol: stats.favoriteMuscleGroup?.symbolName ?? "figure.strengthtraining.traditional",
-                        color: Theme.titaniumSilver
+                        color: Theme.interactiveText
                     )
                 }
             }
         }
         .padding(.vertical, Theme.Spacing.md)
         .padding(.horizontal, Theme.Spacing.sm)
-        .royalCard(cornerRadius: Theme.cornerRadiusMedium)
+        .background(
+            RoundedRectangle(cornerRadius: Theme.cornerRadiusMedium, style: .continuous)
+                .fill(Theme.latteSurface)
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: Theme.cornerRadiusMedium, style: .continuous)
+                .strokeBorder(Theme.latteBorder.opacity(0.75), lineWidth: 0.9)
+        )
     }
 
     private func overviewColumn(title: String, value: String, symbol: String, color: Color) -> some View {
@@ -225,13 +244,13 @@ struct DashboardView: View {
                     .foregroundStyle(color)
                 Text(title)
                     .font(.caption2.weight(.medium))
-                    .foregroundStyle(Theme.secondaryText)
+                    .foregroundStyle(Theme.latteSecondaryText)
                     .lineLimit(1)
             }
 
             Text(value)
                 .font(.subheadline.weight(.bold))
-                .foregroundStyle(Theme.primaryText)
+                .foregroundStyle(Theme.lattePrimaryText)
                 .lineLimit(1)
                 .minimumScaleFactor(0.75)
         }
@@ -248,7 +267,7 @@ struct DashboardView: View {
             Spacer()
             Text(value)
                 .font(.subheadline.weight(.bold))
-                .foregroundStyle(Theme.primaryText)
+                .foregroundStyle(Theme.lattePrimaryText)
         }
     }
 
@@ -266,7 +285,7 @@ struct DashboardView: View {
                 if todaysPlanned.count > 2 {
                     Button("View All", action: onViewPlannedWorkouts)
                         .font(.caption.weight(.semibold))
-                        .foregroundStyle(Theme.metallicGold)
+                        .foregroundStyle(Theme.interactiveText)
                 }
             }
 
@@ -274,7 +293,7 @@ struct DashboardView: View {
                 HStack(spacing: Theme.Spacing.sm) {
                     Image(systemName: "calendar.badge.clock")
                         .font(.subheadline)
-                        .foregroundStyle(Theme.metallicGold)
+                        .foregroundStyle(Theme.interactiveText)
                     Text("No workouts planned for today.")
                         .font(.caption)
                         .foregroundStyle(Theme.secondaryText)
@@ -319,7 +338,7 @@ struct DashboardView: View {
                 if !workouts.isEmpty {
                     Button("View All", action: onViewAllWorkouts)
                         .font(.caption.weight(.semibold))
-                        .foregroundStyle(Theme.metallicGold)
+                        .foregroundStyle(Theme.interactiveText)
                 }
             }
 
@@ -327,7 +346,7 @@ struct DashboardView: View {
                 HStack(spacing: Theme.Spacing.sm) {
                     Image(systemName: "dumbbell.fill")
                         .font(.subheadline)
-                        .foregroundStyle(Theme.titaniumSilver)
+                        .foregroundStyle(Theme.secondaryText)
                     Text("No workouts recorded yet. Add one in Workouts.")
                         .font(.caption)
                         .foregroundStyle(Theme.secondaryText)

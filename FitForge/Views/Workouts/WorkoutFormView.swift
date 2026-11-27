@@ -12,9 +12,14 @@ struct WorkoutFormView: View {
     }
 
     @StateObject private var viewModel: WorkoutFormViewModel
+    @AppStorage(AppConstants.appearanceKey) private var appearanceRawValue = AppAppearance.dark.rawValue
     @Environment(\.dismiss) private var dismiss
     @FocusState private var focusedField: Field?
     @State private var showDiscardConfirmation = false
+
+    private var activeColorScheme: ColorScheme? {
+        (AppAppearance(rawValue: appearanceRawValue) ?? .dark).preferredColorScheme
+    }
 
     init(viewModel: WorkoutFormViewModel) {
         _viewModel = StateObject(wrappedValue: viewModel)
@@ -62,7 +67,7 @@ struct WorkoutFormView: View {
                                     .tag(group)
                             }
                         }
-                        .tint(Theme.metallicGold)
+                        .tint(Theme.denimBlue)
                         .listRowBackground(Theme.cardBackground)
                     }
 
@@ -71,7 +76,7 @@ struct WorkoutFormView: View {
                         selection: $viewModel.workoutDate,
                         displayedComponents: [.date, .hourAndMinute]
                     )
-                    .tint(Theme.metallicGold)
+                    .tint(Theme.denimBlue)
                     .listRowBackground(Theme.cardBackground)
 
                     VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
@@ -90,7 +95,7 @@ struct WorkoutFormView: View {
                     .listRowBackground(Theme.cardBackground)
                 } header: {
                     Text("Workout Information")
-                        .foregroundStyle(Theme.metallicGold)
+                        .foregroundStyle(Theme.interactiveText)
                 } footer: {
                     if viewModel.isRestDay {
                         Text("Rest Day entries log recovery without requiring sets, repetitions, or weight.")
@@ -138,7 +143,7 @@ struct WorkoutFormView: View {
                         )
                     } header: {
                         Text(viewModel.isCardio ? "Cardio & Duration Metrics" : "Training Metrics")
-                            .foregroundStyle(Theme.metallicGold)
+                            .foregroundStyle(Theme.interactiveText)
                     } footer: {
                         Text(
                             viewModel.isCardio
@@ -162,7 +167,7 @@ struct WorkoutFormView: View {
                     .listRowBackground(Theme.cardBackground)
                 } header: {
                     Text("Notes")
-                        .foregroundStyle(Theme.metallicGold)
+                        .foregroundStyle(Theme.interactiveText)
                 }
             }
             .scrollContentBackground(.hidden)
@@ -181,7 +186,7 @@ struct WorkoutFormView: View {
                             dismiss()
                         }
                     }
-                    .foregroundStyle(Theme.titaniumSilver)
+                    .foregroundStyle(Theme.secondaryText)
                 }
 
                 ToolbarItem(placement: .confirmationAction) {
@@ -192,7 +197,7 @@ struct WorkoutFormView: View {
                         }
                     }
                     .fontWeight(.bold)
-                    .foregroundStyle(Theme.metallicGold)
+                    .foregroundStyle(Theme.interactiveText)
                     .disabled(viewModel.isSaving)
                 }
 
@@ -202,7 +207,7 @@ struct WorkoutFormView: View {
                         focusedField = nil
                     }
                     .fontWeight(.semibold)
-                    .foregroundStyle(Theme.metallicGold)
+                    .foregroundStyle(Theme.interactiveText)
                 }
             }
             .confirmationDialog(
@@ -216,7 +221,7 @@ struct WorkoutFormView: View {
                 Button("Keep Editing", role: .cancel) {}
             }
         }
-        .preferredColorScheme(.dark)
+        .preferredColorScheme(activeColorScheme)
     }
 
     private func metricRow(
@@ -236,7 +241,7 @@ struct WorkoutFormView: View {
                 .keyboardType(keyboard)
                 .multilineTextAlignment(.trailing)
                 .monospacedDigit()
-                .foregroundStyle(Theme.metallicGold)
+                .foregroundStyle(Theme.interactiveText)
                 .frame(maxWidth: 110)
             Text(unitLabel)
                 .font(.caption.weight(.medium))

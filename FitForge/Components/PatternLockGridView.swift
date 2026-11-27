@@ -43,8 +43,7 @@ enum PatternGridHelper {
     }
 }
 
-/// Interactive 3×3 Android-style Pattern Lock grid with real-time drag tracking,
-/// intermediate-node auto-selection, metallic gold styling, and an accessible tap-mode alternative.
+/// Interactive 3×3 Android-style Pattern Lock grid with adaptive Denim Latte styling and accessible tap mode.
 struct PatternLockGridView: View {
     @Binding var selectedNodes: [Int]
     var isError: Bool = false
@@ -61,18 +60,24 @@ struct PatternLockGridView: View {
     private let hitRadius: CGFloat = 32
 
     private var activeLineColor: Color {
-        isError ? Theme.errorStatus : Theme.metallicGold
+        if isError { return Theme.errorStatus }
+        return Theme.adaptiveColor(light: "456B8A", dark: "C6A58D")
+    }
+
+    private var activeNodeCenterColor: Color {
+        if isError { return Theme.errorStatus }
+        return Theme.adaptiveColor(light: "6386A5", dark: "C6A58D")
     }
 
     var body: some View {
         VStack(spacing: 14) {
             ZStack {
                 RoundedRectangle(cornerRadius: Theme.cornerRadiusLarge, style: .continuous)
-                    .fill(Theme.cardBackground.opacity(0.65))
+                    .fill(Theme.cardBackground)
                     .overlay(
                         RoundedRectangle(cornerRadius: Theme.cornerRadiusLarge, style: .continuous)
                             .strokeBorder(
-                                isError ? Theme.errorStatus.opacity(0.6) : Theme.titaniumBorderColor,
+                                isError ? Theme.errorStatus.opacity(0.6) : Theme.borderColor,
                                 lineWidth: 1
                             )
                     )
@@ -109,7 +114,7 @@ struct PatternLockGridView: View {
                         systemImage: isAccessibleTapMode ? "hand.draw.fill" : "hand.tap.fill"
                     )
                     .font(.caption.weight(.medium))
-                    .foregroundStyle(Theme.titaniumSilver)
+                    .foregroundStyle(Theme.secondaryText)
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(isAccessibleTapMode ? "Switch to swipe pattern mode" : "Switch to accessible tap pattern mode")
@@ -126,7 +131,7 @@ struct PatternLockGridView: View {
                         onPatternCompleted(result)
                     }
                     .font(.caption.weight(.bold))
-                    .foregroundStyle(Theme.metallicGold)
+                    .foregroundStyle(Theme.interactiveText)
                 }
             }
         }
@@ -165,26 +170,26 @@ struct PatternLockGridView: View {
 
         return ZStack {
             Circle()
-                .fill(isSelected ? activeLineColor.opacity(0.20) : Theme.elevatedBackground)
+                .fill(isSelected ? activeLineColor.opacity(0.18) : Theme.elevatedBackground)
                 .frame(width: 44, height: 44)
                 .overlay(
                     Circle()
                         .strokeBorder(
-                            isSelected ? activeLineColor : Theme.titaniumSilver.opacity(0.35),
+                            isSelected ? activeLineColor : Theme.borderColor,
                             lineWidth: isSelected ? 2.0 : 1.2
                         )
                 )
 
             Circle()
-                .fill(isSelected ? activeLineColor : Theme.titaniumSilver.opacity(0.6))
+                .fill(isSelected ? activeNodeCenterColor : Theme.secondaryText.opacity(0.65))
                 .frame(width: isSelected ? 16 : 10, height: isSelected ? 16 : 10)
 
             if let orderNumber, isAccessibleTapMode || voiceOverEnabled {
                 Text("\(orderNumber)")
                     .font(.caption2.weight(.bold))
-                    .foregroundStyle(Theme.primaryBackground)
-                    .padding(3)
-                    .background(Circle().fill(activeLineColor))
+                    .foregroundStyle(Color.white)
+                    .padding(4)
+                    .background(Circle().fill(Theme.deepDenim))
                     .offset(x: 16, y: -16)
             }
         }

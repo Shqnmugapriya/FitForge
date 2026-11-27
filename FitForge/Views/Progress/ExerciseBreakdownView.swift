@@ -100,7 +100,7 @@ struct ExerciseBreakdownView: View {
                     }
                 } label: {
                     Label("Sort", systemImage: "arrow.up.arrow.down.circle")
-                        .foregroundStyle(Theme.metallicGold)
+                        .foregroundStyle(Theme.interactiveText)
                 }
                 .accessibilityLabel("Sort Exercises")
             }
@@ -116,7 +116,7 @@ struct ExerciseBreakdownView: View {
                 Spacer()
                 Text("\(filteredSummaries.count) \(filteredSummaries.count == 1 ? "exercise" : "exercises")")
                     .font(.caption.weight(.semibold))
-                    .foregroundStyle(Theme.metallicGold)
+                    .foregroundStyle(Theme.interactiveText)
             }
             .padding(.horizontal, Theme.screenPadding)
             .padding(.top, Theme.Spacing.sm)
@@ -147,16 +147,16 @@ struct ExerciseBreakdownView: View {
         Button(action: action) {
             Text(title)
                 .font(.caption.weight(.semibold))
-                .foregroundStyle(isActive ? Theme.primaryBackground : Theme.titaniumSilver)
+                .foregroundStyle(isActive ? .white : Theme.primaryText)
                 .padding(.horizontal, 11)
                 .padding(.vertical, 6)
                 .background(
                     Capsule(style: .continuous)
-                        .fill(isActive ? Theme.metallicGold : Theme.cardBackground)
+                        .fill(isActive ? Theme.deepDenim : Theme.cardBackground)
                 )
                 .overlay(
                     Capsule(style: .continuous)
-                        .strokeBorder(isActive ? Theme.metallicGold : Theme.titaniumBorderColor, lineWidth: 0.8)
+                        .strokeBorder(isActive ? Theme.deepDenim : Theme.borderColor, lineWidth: 0.8)
                 )
         }
         .buttonStyle(.plain)

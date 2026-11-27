@@ -75,11 +75,14 @@ struct ExerciseProgressDetailView: View {
         HStack(spacing: Theme.Spacing.md) {
             ZStack {
                 RoundedRectangle(cornerRadius: 11, style: .continuous)
-                    .fill(summary.muscleGroup.accentColor.opacity(0.18))
+                    .fill(Theme.latteSurface)
+                    .frame(width: 46, height: 46)
+                RoundedRectangle(cornerRadius: 11, style: .continuous)
+                    .strokeBorder(Theme.latteBorder.opacity(0.65), lineWidth: 0.8)
                     .frame(width: 46, height: 46)
                 Image(systemName: summary.muscleGroup.symbolName)
                     .font(.title3.weight(.semibold))
-                    .foregroundStyle(summary.muscleGroup.accentColor)
+                    .foregroundStyle(Theme.lattePrimaryText)
             }
 
             VStack(alignment: .leading, spacing: 3) {
@@ -91,13 +94,13 @@ struct ExerciseProgressDetailView: View {
                 HStack(spacing: Theme.Spacing.sm) {
                     Text(summary.muscleGroup.displayName)
                         .font(.caption.weight(.semibold))
-                        .foregroundStyle(Theme.metallicGold)
+                        .foregroundStyle(Theme.interactiveText)
                     Text("•")
                         .font(.caption)
                         .foregroundStyle(Theme.secondaryText)
                     Text(range.rawValue)
                         .font(.caption.weight(.medium))
-                        .foregroundStyle(Theme.titaniumSilver)
+                        .foregroundStyle(Theme.secondaryText)
                 }
             }
             Spacer(minLength: 0)
@@ -124,7 +127,7 @@ struct ExerciseProgressDetailView: View {
                     title: "Total Duration",
                     value: NumberFormatting.formatDuration(seconds: summary.totalDurationSeconds),
                     systemImage: "clock.fill",
-                    accentColor: Theme.metallicGold,
+                    accentColor: Theme.interactiveText,
                     isCompact: true
                 )
 
@@ -132,7 +135,7 @@ struct ExerciseProgressDetailView: View {
                     title: "Avg Duration",
                     value: NumberFormatting.formatDuration(seconds: summary.averageDurationSeconds),
                     systemImage: "gauge.medium",
-                    accentColor: Theme.titaniumSilver,
+                    accentColor: Theme.restDayStatus,
                     isCompact: true
                 )
 
@@ -140,7 +143,7 @@ struct ExerciseProgressDetailView: View {
                     title: "Longest Session",
                     value: NumberFormatting.formatDuration(seconds: summary.longestDurationSeconds),
                     systemImage: "trophy.fill",
-                    accentColor: Theme.metallicGold,
+                    accentColor: Theme.interactiveText,
                     isCompact: true
                 )
             }
@@ -160,7 +163,7 @@ struct ExerciseProgressDetailView: View {
                         ? NumberFormatting.formatWeight(summary.heaviestWeightKg, unit: settingsViewModel.weightUnit)
                         : "Bodyweight",
                     systemImage: "scalemass.fill",
-                    accentColor: Theme.metallicGold,
+                    accentColor: Theme.restDayStatus,
                     isCompact: true
                 )
 
@@ -168,7 +171,7 @@ struct ExerciseProgressDetailView: View {
                     title: "Total Sets",
                     value: "\(summary.totalSets)",
                     systemImage: "square.stack.3d.up.fill",
-                    accentColor: Theme.titaniumSilver,
+                    accentColor: Theme.interactiveText,
                     isCompact: true
                 )
 
@@ -176,7 +179,7 @@ struct ExerciseProgressDetailView: View {
                     title: "Total Reps",
                     value: "\(summary.totalRepetitions)",
                     systemImage: "repeat",
-                    accentColor: Theme.titaniumSilver,
+                    accentColor: Theme.interactiveText,
                     isCompact: true
                 )
 
@@ -186,7 +189,7 @@ struct ExerciseProgressDetailView: View {
                         ? NumberFormatting.formatVolume(summary.totalVolumeKg, unit: settingsViewModel.weightUnit)
                         : "—",
                     systemImage: "chart.bar.fill",
-                    accentColor: Theme.metallicGold,
+                    accentColor: Theme.restDayStatus,
                     isCompact: true
                 )
 
@@ -196,7 +199,7 @@ struct ExerciseProgressDetailView: View {
                         ? NumberFormatting.formatDuration(seconds: summary.totalDurationSeconds)
                         : "—",
                     systemImage: "timer",
-                    accentColor: Theme.titaniumSilver,
+                    accentColor: Theme.interactiveText,
                     isCompact: true
                 )
             }
@@ -224,7 +227,7 @@ struct ExerciseProgressDetailView: View {
                 if let selectedPoint {
                     Text("\(selectedPoint.label): \(formattedMetricValue(selectedPoint, metric: activeMetric))")
                         .font(.caption2.weight(.semibold))
-                        .foregroundStyle(Theme.metallicGold)
+                        .foregroundStyle(Theme.interactiveText)
                 }
             }
 
@@ -253,7 +256,7 @@ struct ExerciseProgressDetailView: View {
                             x: .value("Date", point.label),
                             y: .value(activeMetric.rawValue, yVal)
                         )
-                        .foregroundStyle(Theme.metallicGold)
+                        .foregroundStyle(Theme.denimBlue)
                         .lineStyle(StrokeStyle(lineWidth: 2.2, lineCap: .round))
                     }
 
@@ -262,13 +265,13 @@ struct ExerciseProgressDetailView: View {
                         y: .value(activeMetric.rawValue, yVal)
                     )
                     .symbolSize(points.count == 1 ? 90 : 48)
-                    .foregroundStyle(point.label == selectedPointLabel ? Theme.primaryText : Theme.metallicGold)
+                    .foregroundStyle(point.label == selectedPointLabel ? Theme.latteBrown : Theme.denimBlue)
                 }
                 .chartXSelection(value: $selectedPointLabel)
                 .chartYAxis {
                     AxisMarks(position: .leading, values: .automatic(desiredCount: 4)) { _ in
                         AxisGridLine(stroke: StrokeStyle(lineWidth: 0.5))
-                            .foregroundStyle(Theme.titaniumBorderColor)
+                            .foregroundStyle(Theme.borderColor)
                         AxisValueLabel()
                             .foregroundStyle(Theme.secondaryText)
                     }
@@ -297,7 +300,7 @@ struct ExerciseProgressDetailView: View {
         return VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
             Label("Comparison & Trend (\(activeMetric.rawValue))", systemImage: "chart.line.uptrend.xyaxis")
                 .font(.caption.weight(.semibold))
-                .foregroundStyle(Theme.metallicGold)
+                .foregroundStyle(Theme.interactiveText)
 
             if let improvement, improvement.hasComparableTrend {
                 let firstStr = formattedRawValue(improvement.firstValue, metric: activeMetric)
@@ -314,7 +317,7 @@ struct ExerciseProgressDetailView: View {
 
                     Text("\(diffStr)\(pctStr)")
                         .font(.subheadline.weight(.bold))
-                        .foregroundStyle(Theme.metallicGold)
+                        .foregroundStyle(Theme.interactiveText)
                 }
 
                 Text("\(DateUtilities.shortFormattedDate(improvement.firstDate)) to \(DateUtilities.shortFormattedDate(improvement.latestDate))")
@@ -365,12 +368,12 @@ struct ExerciseProgressDetailView: View {
                     if workout.sets > 0 && workout.repetitions > 0 {
                         Text("\(workout.sets) × \(workout.repetitions)")
                             .font(.caption)
-                            .foregroundStyle(Theme.metallicGold)
+                            .foregroundStyle(Theme.interactiveText)
                     }
                     if workout.weightKg > 0 {
                         Text("• \(NumberFormatting.formatWeight(workout.weightKg, unit: settingsViewModel.weightUnit))")
                             .font(.caption)
-                            .foregroundStyle(Theme.titaniumSilver)
+                            .foregroundStyle(Theme.primaryText)
                     }
                     if workout.durationSeconds > 0 {
                         Text("• \(NumberFormatting.formatDuration(seconds: workout.durationSeconds))")

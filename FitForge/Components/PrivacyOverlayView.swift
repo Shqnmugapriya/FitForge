@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Opaque privacy shield displayed over app content in inactive/background snapshots.
+/// Opaque privacy shield displayed over app content in inactive/background snapshots across all appearances.
 struct PrivacyOverlayView: View {
     var body: some View {
         ZStack {
@@ -16,7 +16,7 @@ struct PrivacyOverlayView: View {
                         .foregroundStyle(Theme.primaryText)
                     Text("FORGE")
                         .font(.title2.weight(.heavy))
-                        .foregroundStyle(Theme.metallicGold)
+                        .foregroundStyle(Theme.denimBlue)
                 }
                 .tracking(2)
 

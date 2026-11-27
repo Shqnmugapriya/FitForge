@@ -1,7 +1,7 @@
 import Foundation
 import SwiftUI
 
-/// Manages non-sensitive fitness preferences persisted in UserDefaults.
+/// Manages non-sensitive fitness and appearance preferences persisted in UserDefaults.
 @MainActor
 final class SettingsViewModel: ObservableObject {
     @Published var weeklyWorkoutGoal: Int {
@@ -18,6 +18,12 @@ final class SettingsViewModel: ObservableObject {
     @Published var weightUnit: WeightDisplayUnit {
         didSet {
             userDefaults.set(weightUnit.rawValue, forKey: AppConstants.weightUnitKey)
+        }
+    }
+
+    @Published var appearance: AppAppearance {
+        didSet {
+            userDefaults.set(appearance.rawValue, forKey: AppConstants.appearanceKey)
         }
     }
 
@@ -38,6 +44,14 @@ final class SettingsViewModel: ObservableObject {
             self.weightUnit = parsedUnit
         } else {
             self.weightUnit = .kilograms
+        }
+
+        if let rawAppearance = userDefaults.string(forKey: AppConstants.appearanceKey),
+           let parsedAppearance = AppAppearance(rawValue: rawAppearance) {
+            self.appearance = parsedAppearance
+        } else {
+            // Default to Dark Mode for fresh installations and existing installs without saved preference.
+            self.appearance = .dark
         }
     }
 }

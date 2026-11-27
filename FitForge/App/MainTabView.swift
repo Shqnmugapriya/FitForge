@@ -12,7 +12,7 @@ struct MainTabView: View {
 
     @Environment(\.modelContext) private var modelContext
     @ObservedObject var authViewModel: AuthViewModel
-    @StateObject private var settingsViewModel = SettingsViewModel()
+    @ObservedObject var settingsViewModel: SettingsViewModel
     @StateObject private var workoutListViewModel = WorkoutListViewModel()
 
     @State private var selectedTab: Tab = .dashboard
@@ -70,13 +70,14 @@ struct MainTabView: View {
             }
             .tag(Tab.settings)
         }
-        .tint(Theme.metallicGold)
+        .tint(Theme.interactiveText)
         .sheet(isPresented: $showingAddWorkout) {
             WorkoutFormView(
                 viewModel: WorkoutFormViewModel(
                     repository: WorkoutRepository(modelContext: modelContext)
                 )
             )
+            .preferredColorScheme(settingsViewModel.appearance.preferredColorScheme)
         }
     }
 }

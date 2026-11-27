@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Circular metallic-style numeric keypad for 6-digit PIN entry.
+/// Adaptive Denim Latte numeric keypad for 6-digit PIN entry.
 struct NumericKeypadView: View {
     let onDigitTap: (String) -> Void
     let onBackspace: () -> Void
@@ -44,11 +44,11 @@ struct NumericKeypadView: View {
                 .frame(width: 72, height: 72)
                 .background(
                     Circle()
-                        .fill(Theme.titaniumSurfaceGradient)
+                        .fill(Theme.cardBackground)
                 )
                 .overlay(
                     Circle()
-                        .strokeBorder(Theme.titaniumBorderColor, lineWidth: 1)
+                        .strokeBorder(Theme.borderColor, lineWidth: 1)
                 )
         }
         .buttonStyle(KeypadScaleButtonStyle())
@@ -63,15 +63,15 @@ struct NumericKeypadView: View {
             Button(action: onBiometricTap) {
                 Image(systemName: biometricAvailability.symbolName)
                     .font(.title2.weight(.medium))
-                    .foregroundStyle(Theme.metallicGold)
+                    .foregroundStyle(Theme.interactiveText)
                     .frame(width: 72, height: 72)
                     .background(
                         Circle()
-                            .fill(Theme.cardBackground.opacity(0.6))
+                            .fill(Theme.elevatedBackground)
                     )
                     .overlay(
                         Circle()
-                            .strokeBorder(Theme.goldBorderColor, lineWidth: 1)
+                            .strokeBorder(Theme.denimBorderColor, lineWidth: 1)
                     )
             }
             .buttonStyle(KeypadScaleButtonStyle())
@@ -87,15 +87,15 @@ struct NumericKeypadView: View {
         Button(action: onBackspace) {
             Image(systemName: "delete.left.fill")
                 .font(.title3.weight(.medium))
-                .foregroundStyle(Theme.titaniumSilver)
+                .foregroundStyle(Theme.secondaryText)
                 .frame(width: 72, height: 72)
                 .background(
                     Circle()
-                        .fill(Theme.cardBackground.opacity(0.6))
+                        .fill(Theme.elevatedBackground)
                 )
                 .overlay(
                     Circle()
-                        .strokeBorder(Theme.titaniumBorderColor, lineWidth: 1)
+                        .strokeBorder(Theme.borderColor, lineWidth: 1)
                 )
         }
         .buttonStyle(KeypadScaleButtonStyle())
@@ -109,7 +109,7 @@ private struct KeypadScaleButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .scaleEffect(configuration.isPressed && !reduceMotion ? 0.93 : 1.0)
-            .brightness(configuration.isPressed ? 0.08 : 0)
+            .opacity(configuration.isPressed ? 0.85 : 1.0)
             .animation(reduceMotion ? nil : .easeOut(duration: 0.12), value: configuration.isPressed)
     }
 }

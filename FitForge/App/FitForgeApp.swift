@@ -5,11 +5,12 @@ import UIKit
 @main
 struct FitForgeApp: App {
     @StateObject private var authViewModel: AuthViewModel
+    @StateObject private var settingsViewModel: SettingsViewModel
     private let modelContainer: ModelContainer?
     private let containerErrorMessage: String?
 
     init() {
-        Self.configureRoyalTitaniumAppearance()
+        Self.configureDenimLatteAppearance()
 
         let isUITesting = ProcessInfo.processInfo.environment["FITFORGE_UI_TEST"] == "1"
         let keychainAccount = isUITesting
@@ -24,6 +25,9 @@ struct FitForgeApp: App {
         #if DEBUG
         if isUITesting, ProcessInfo.processInfo.environment["FITFORGE_UI_TEST_RESET"] == "1" {
             try? keychainService.deleteSecurityConfig()
+            UserDefaults.standard.removeObject(forKey: AppConstants.appearanceKey)
+            UserDefaults.standard.removeObject(forKey: AppConstants.weeklyWorkoutGoalKey)
+            UserDefaults.standard.removeObject(forKey: AppConstants.weightUnitKey)
         }
         #endif
 
@@ -34,6 +38,7 @@ struct FitForgeApp: App {
                 pbkdf2Iterations: iterations
             )
         )
+        _settingsViewModel = StateObject(wrappedValue: SettingsViewModel())
 
         do {
             self.modelContainer = try WorkoutRepository.makeModelContainer(inMemory: isUITesting)
@@ -47,10 +52,14 @@ struct FitForgeApp: App {
     var body: some Scene {
         WindowGroup {
             if let modelContainer {
-                RootView(authViewModel: authViewModel)
-                    .modelContainer(modelContainer)
+                RootView(
+                    authViewModel: authViewModel,
+                    settingsViewModel: settingsViewModel
+                )
+                .modelContainer(modelContainer)
             } else {
                 databaseErrorView(message: containerErrorMessage ?? "Unknown SwiftData initialization error.")
+                    .preferredColorScheme(settingsViewModel.appearance.preferredColorScheme)
             }
         }
     }
@@ -67,24 +76,27 @@ struct FitForgeApp: App {
             Spacer()
         }
         .royalScreenBackground()
-        .preferredColorScheme(.dark)
     }
 
-    private static func configureRoyalTitaniumAppearance() {
+    private static func configureDenimLatteAppearance() {
+        let primaryText = Theme.adaptiveUIColor(light: "344657", dark: "F5F5F5")
+        let navBackground = Theme.adaptiveUIColor(light: "F8F6F3", dark: "121416")
+        let tint = Theme.adaptiveUIColor(light: "456B8A", dark: "9AB9D4")
+
         let standardNav = UINavigationBarAppearance()
         standardNav.configureWithDefaultBackground()
-        standardNav.backgroundColor = UIColor(Theme.primaryBackground.opacity(0.94))
-        standardNav.titleTextAttributes = [.foregroundColor: UIColor(Theme.primaryText)]
-        standardNav.largeTitleTextAttributes = [.foregroundColor: UIColor(Theme.primaryText)]
+        standardNav.backgroundColor = navBackground.withAlphaComponent(0.94)
+        standardNav.titleTextAttributes = [.foregroundColor: primaryText]
+        standardNav.largeTitleTextAttributes = [.foregroundColor: primaryText]
 
         let scrollEdgeNav = UINavigationBarAppearance()
         scrollEdgeNav.configureWithTransparentBackground()
-        scrollEdgeNav.titleTextAttributes = [.foregroundColor: UIColor(Theme.primaryText)]
-        scrollEdgeNav.largeTitleTextAttributes = [.foregroundColor: UIColor(Theme.primaryText)]
+        scrollEdgeNav.titleTextAttributes = [.foregroundColor: primaryText]
+        scrollEdgeNav.largeTitleTextAttributes = [.foregroundColor: primaryText]
 
         UINavigationBar.appearance().standardAppearance = standardNav
         UINavigationBar.appearance().compactAppearance = standardNav
         UINavigationBar.appearance().scrollEdgeAppearance = scrollEdgeNav
-        UINavigationBar.appearance().tintColor = UIColor(Theme.metallicGold)
+        UINavigationBar.appearance().tintColor = tint
     }
 }

@@ -5,7 +5,12 @@ import SwiftUI
 struct SecuritySettingsView: View {
     @ObservedObject var authViewModel: AuthViewModel
     @StateObject private var viewModel = SecuritySettingsViewModel()
+    @AppStorage(AppConstants.appearanceKey) private var appearanceRawValue = AppAppearance.dark.rawValue
     @State private var showSecurityInfoSheet = false
+
+    private var activeColorScheme: ColorScheme? {
+        (AppAppearance(rawValue: appearanceRawValue) ?? .dark).preferredColorScheme
+    }
 
     private var currentMethod: AuthMethod {
         authViewModel.securityConfig?.authMethod ?? .pin
@@ -32,7 +37,7 @@ struct SecuritySettingsView: View {
                         .foregroundStyle(Theme.primaryText)
                     Spacer()
                     Text(currentMethod.title)
-                        .foregroundStyle(Theme.metallicGold)
+                        .foregroundStyle(Theme.interactiveText)
                         .fontWeight(.semibold)
                 }
                 .listRowBackground(Theme.cardBackground)
@@ -49,12 +54,12 @@ struct SecuritySettingsView: View {
                     viewModel.beginCredentialChange(targetMethod: alternateMethod)
                 } label: {
                     Label("Switch to \(alternateMethod.title)", systemImage: alternateMethod.symbolName)
-                        .foregroundStyle(Theme.metallicGold)
+                        .foregroundStyle(Theme.interactiveText)
                 }
                 .listRowBackground(Theme.cardBackground)
             } header: {
                 Text("Credential Lock")
-                    .foregroundStyle(Theme.metallicGold)
+                    .foregroundStyle(Theme.interactiveText)
             } footer: {
                 Text("Current credential verification is required before changing your PIN, Pattern, or lock method.")
                     .foregroundStyle(Theme.secondaryText)
@@ -74,7 +79,7 @@ struct SecuritySettingsView: View {
                         )
                         .foregroundStyle(Theme.primaryText)
                     }
-                    .tint(Theme.metallicGold)
+                    .tint(Theme.denimBlue)
                     .listRowBackground(Theme.cardBackground)
                 } else {
                     VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
@@ -99,7 +104,7 @@ struct SecuritySettingsView: View {
                         } label: {
                             Label("Re-check Availability", systemImage: "arrow.clockwise")
                                 .font(.caption.weight(.semibold))
-                                .foregroundStyle(Theme.metallicGold)
+                                .foregroundStyle(Theme.interactiveText)
                         }
                         .buttonStyle(.plain)
                         .padding(.top, 2)
@@ -109,7 +114,7 @@ struct SecuritySettingsView: View {
                 }
             } header: {
                 Text("Biometrics")
-                    .foregroundStyle(Theme.metallicGold)
+                    .foregroundStyle(Theme.interactiveText)
             }
 
             Section {
@@ -117,7 +122,7 @@ struct SecuritySettingsView: View {
                     authViewModel.lockApp()
                 } label: {
                     Label("Lock FitForge Now", systemImage: "lock.fill")
-                        .foregroundStyle(Theme.metallicGold)
+                        .foregroundStyle(Theme.interactiveText)
                         .fontWeight(.semibold)
                 }
                 .listRowBackground(Theme.cardBackground)
@@ -126,7 +131,7 @@ struct SecuritySettingsView: View {
             Section {
                 HStack(alignment: .top, spacing: Theme.Spacing.md) {
                     Image(systemName: "checkmark.shield.fill")
-                        .foregroundStyle(Theme.metallicGold)
+                        .foregroundStyle(Theme.interactiveText)
                         .padding(.top, 2)
 
                     VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
@@ -142,7 +147,7 @@ struct SecuritySettingsView: View {
                             showSecurityInfoSheet = true
                         }
                         .font(.caption.weight(.semibold))
-                        .foregroundStyle(Theme.metallicGold)
+                        .foregroundStyle(Theme.interactiveText)
                         .padding(.top, 2)
                     }
                 }
@@ -150,7 +155,7 @@ struct SecuritySettingsView: View {
                 .listRowBackground(Theme.cardBackground)
             } header: {
                 Text("Security Information")
-                    .foregroundStyle(Theme.metallicGold)
+                    .foregroundStyle(Theme.interactiveText)
             }
         }
         .scrollContentBackground(.hidden)
@@ -178,7 +183,7 @@ struct SecuritySettingsView: View {
                 VStack(alignment: .leading, spacing: Theme.Spacing.md) {
                     Label("How FitForge Protects Your Logbook", systemImage: "lock.shield.fill")
                         .font(.headline)
-                        .foregroundStyle(Theme.metallicGold)
+                        .foregroundStyle(Theme.interactiveText)
 
                     Text("FitForge never stores raw PINs or pattern sequences. When you create or update a lock credential, FitForge generates a unique cryptographic salt and computes a PBKDF2-HMAC-SHA256 verifier (600,000 iterations), storing only the verifier and lockout metadata in the iOS Keychain.")
                         .font(.body)
@@ -186,7 +191,7 @@ struct SecuritySettingsView: View {
 
                     Text("App-Level Lock Limitations")
                         .font(.headline)
-                        .foregroundStyle(Theme.metallicGold)
+                        .foregroundStyle(Theme.interactiveText)
                         .padding(.top, Theme.Spacing.xs)
 
                     Text("Custom app-level PIN and Pattern locks protect access to FitForge inside the application UI, but do not provide the same system-level hardware protection as your iPhone device passcode or iOS Data Protection. Always keep a strong iPhone passcode enabled.")
@@ -201,11 +206,11 @@ struct SecuritySettingsView: View {
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Done") { showSecurityInfoSheet = false }
-                        .foregroundStyle(Theme.metallicGold)
+                        .foregroundStyle(Theme.interactiveText)
                 }
             }
         }
-        .preferredColorScheme(.dark)
+        .preferredColorScheme(activeColorScheme)
     }
 
     private func credentialChangeSheet(targetMethod: AuthMethod) -> some View {
@@ -303,11 +308,11 @@ struct SecuritySettingsView: View {
                         viewModel.activeSheet = nil
                         viewModel.resetFlow()
                     }
-                    .foregroundStyle(Theme.titaniumSilver)
+                    .foregroundStyle(Theme.secondaryText)
                 }
             }
         }
-        .preferredColorScheme(.dark)
+        .preferredColorScheme(activeColorScheme)
     }
 
     private func sheetHeadline(targetMethod: AuthMethod) -> String {

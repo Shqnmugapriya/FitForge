@@ -63,7 +63,7 @@ struct WorkoutDetailView: View {
                     viewModel.showingEditSheet = true
                 }
                 .fontWeight(.semibold)
-                .foregroundStyle(Theme.metallicGold)
+                .foregroundStyle(Theme.interactiveText)
             }
         }
         .sheet(isPresented: $viewModel.showingEditSheet) {
@@ -95,11 +95,14 @@ struct WorkoutDetailView: View {
             HStack(alignment: .top, spacing: Theme.Spacing.md) {
                 ZStack {
                     RoundedRectangle(cornerRadius: 11, style: .continuous)
-                        .fill(workout.muscleGroup.accentColor.opacity(0.18))
+                        .fill(Theme.latteSurface)
+                        .frame(width: 44, height: 44)
+                    RoundedRectangle(cornerRadius: 11, style: .continuous)
+                        .strokeBorder(Theme.latteBorder.opacity(0.65), lineWidth: 0.8)
                         .frame(width: 44, height: 44)
                     Image(systemName: workout.muscleGroup.symbolName)
                         .font(.body.weight(.semibold))
-                        .foregroundStyle(workout.muscleGroup.accentColor)
+                        .foregroundStyle(Theme.lattePrimaryText)
                 }
 
                 VStack(alignment: .leading, spacing: 4) {
@@ -111,7 +114,7 @@ struct WorkoutDetailView: View {
                     HStack(spacing: Theme.Spacing.sm) {
                         Text(workout.muscleGroup.displayName)
                             .font(.caption.weight(.semibold))
-                            .foregroundStyle(Theme.metallicGold)
+                            .foregroundStyle(Theme.interactiveText)
 
                         StatusBadgeView(status: workout.status)
                     }
@@ -120,7 +123,7 @@ struct WorkoutDetailView: View {
             }
 
             Divider()
-                .overlay(Theme.titaniumBorderColor)
+                .overlay(Theme.borderColor)
 
             HStack {
                 Label(DateUtilities.formattedDate(workout.workoutDate), systemImage: "calendar")
@@ -143,7 +146,7 @@ struct WorkoutDetailView: View {
         HStack(spacing: Theme.Spacing.md) {
             Image(systemName: "moon.zzz.fill")
                 .font(.title3)
-                .foregroundStyle(Theme.titaniumSilver)
+                .foregroundStyle(Theme.restDayStatus)
             VStack(alignment: .leading, spacing: 2) {
                 Text("Recovery & Rest Session")
                     .font(.subheadline.weight(.semibold))
@@ -168,7 +171,7 @@ struct WorkoutDetailView: View {
                     title: "Sets",
                     value: "\(workout.sets)",
                     systemImage: "square.stack.3d.up.fill",
-                    accentColor: Theme.metallicGold,
+                    accentColor: Theme.interactiveText,
                     isCompact: true
                 )
 
@@ -176,7 +179,7 @@ struct WorkoutDetailView: View {
                     title: "Repetitions",
                     value: "\(workout.repetitions)",
                     systemImage: "repeat",
-                    accentColor: Theme.titaniumSilver,
+                    accentColor: Theme.restDayStatus,
                     isCompact: true
                 )
 
@@ -186,7 +189,7 @@ struct WorkoutDetailView: View {
                         ? NumberFormatting.formatWeight(workout.weightKg, unit: weightUnit)
                         : "Bodyweight",
                     systemImage: "scalemass.fill",
-                    accentColor: Theme.metallicGold,
+                    accentColor: Theme.restDayStatus,
                     isCompact: true
                 )
 
@@ -196,7 +199,7 @@ struct WorkoutDetailView: View {
                         ? NumberFormatting.formatDuration(seconds: workout.durationSeconds)
                         : "—",
                     systemImage: "timer",
-                    accentColor: Theme.titaniumSilver,
+                    accentColor: Theme.interactiveText,
                     isCompact: true
                 )
             }
@@ -250,7 +253,7 @@ struct WorkoutDetailView: View {
         VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
             Label("Personal Notes", systemImage: "note.text")
                 .font(.caption.weight(.semibold))
-                .foregroundStyle(Theme.metallicGold)
+                .foregroundStyle(Theme.interactiveText)
 
             Text(workout.notes.isEmpty ? "No notes added for this session." : workout.notes)
                 .font(.subheadline)
@@ -288,14 +291,14 @@ struct WorkoutDetailView: View {
                     }
                 }
                 .pickerStyle(.menu)
-                .tint(Theme.metallicGold)
+                .tint(Theme.interactiveText)
             }
             .padding(.horizontal, Theme.Spacing.md)
             .padding(.vertical, Theme.Spacing.sm)
             .royalCard(cornerRadius: Theme.cornerRadiusMedium)
 
             Divider()
-                .overlay(Theme.titaniumBorderColor)
+                .overlay(Theme.borderColor)
                 .padding(.top, Theme.Spacing.xs)
 
             SecondaryTitaniumButton(

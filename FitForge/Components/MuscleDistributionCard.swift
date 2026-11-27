@@ -29,7 +29,7 @@ struct MuscleDistributionCard: View {
                         isExpanded.toggle()
                     }
                     .font(.caption.weight(.semibold))
-                    .foregroundStyle(Theme.metallicGold)
+                    .foregroundStyle(Theme.interactiveText)
                 }
             }
 
@@ -75,11 +75,11 @@ struct MuscleDistributionCard: View {
 
                             Text("\(summary.completedCount)")
                                 .font(.caption.weight(.semibold))
-                                .foregroundStyle(Theme.titaniumSilver)
+                                .foregroundStyle(Theme.primaryText)
 
                             Text("(\(Int(pct.rounded()))%)")
                                 .font(.caption2.weight(.semibold))
-                                .foregroundStyle(Theme.metallicGold)
+                                .foregroundStyle(Theme.interactiveText)
                                 .monospacedDigit()
                         }
                     }

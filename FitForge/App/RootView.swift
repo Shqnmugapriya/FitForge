@@ -1,8 +1,9 @@
 import SwiftUI
 
-/// Top-level router enforcing Splash -> Setup/Lock -> MainTabView and privacy overlay protection.
+/// Top-level router enforcing Splash -> Setup/Lock -> MainTabView, adaptive color scheme, and privacy overlay.
 struct RootView: View {
     @ObservedObject var authViewModel: AuthViewModel
+    @ObservedObject var settingsViewModel: SettingsViewModel
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
@@ -18,7 +19,10 @@ struct RootView: View {
                 case .locked:
                     AppLockView(authViewModel: authViewModel)
                 case .unlocked:
-                    MainTabView(authViewModel: authViewModel)
+                    MainTabView(
+                        authViewModel: authViewModel,
+                        settingsViewModel: settingsViewModel
+                    )
                 case .storageError(let message):
                     securityStorageErrorView(message: message)
                 }
@@ -30,7 +34,7 @@ struct RootView: View {
                     .zIndex(100)
             }
         }
-        .preferredColorScheme(.dark)
+        .preferredColorScheme(settingsViewModel.appearance.preferredColorScheme)
         .onChange(of: scenePhase) { _, newPhase in
             authViewModel.handleScenePhaseChange(newPhase)
         }

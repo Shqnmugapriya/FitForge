@@ -23,11 +23,14 @@ struct ExerciseAnalyticsRow: View {
         HStack(spacing: Theme.Spacing.md) {
             ZStack {
                 RoundedRectangle(cornerRadius: 9, style: .continuous)
-                    .fill(summary.muscleGroup.accentColor.opacity(0.16))
+                    .fill(Theme.latteSurface)
+                    .frame(width: 36, height: 36)
+                RoundedRectangle(cornerRadius: 9, style: .continuous)
+                    .strokeBorder(Theme.latteBorder.opacity(0.65), lineWidth: 0.8)
                     .frame(width: 36, height: 36)
                 Image(systemName: summary.muscleGroup.symbolName)
                     .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(summary.muscleGroup.accentColor)
+                    .foregroundStyle(Theme.lattePrimaryText)
             }
 
             VStack(alignment: .leading, spacing: 2) {
@@ -39,7 +42,7 @@ struct ExerciseAnalyticsRow: View {
                 HStack(spacing: 6) {
                     Text(summary.muscleGroup.displayName)
                         .font(.caption.weight(.medium))
-                        .foregroundStyle(Theme.metallicGold)
+                        .foregroundStyle(Theme.interactiveText)
 
                     if showSecondaryMetric {
                         Text("•")
@@ -56,7 +59,7 @@ struct ExerciseAnalyticsRow: View {
 
             Text("\(summary.timesPerformed)×")
                 .font(.caption.weight(.bold))
-                .foregroundStyle(Theme.titaniumSilver)
+                .foregroundStyle(Theme.primaryText)
                 .padding(.horizontal, 8)
                 .padding(.vertical, 4)
                 .background(Capsule().fill(Theme.elevatedBackground))

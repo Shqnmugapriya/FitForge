@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Custom Royal Titanium fitness emblem featuring metallic gold accents and a precision dumbbell silhouette.
+/// Custom Denim Latte fitness emblem featuring Denim Blue and Latte Brown accents.
 struct FitForgeEmblemView: View {
     var size: CGFloat = 88
 
@@ -9,7 +9,7 @@ struct FitForgeEmblemView: View {
             Circle()
                 .fill(
                     RadialGradient(
-                        colors: [Theme.cardElevatedBackground, Theme.primaryBackground],
+                        colors: [Theme.elevatedBackground, Theme.cardBackground],
                         center: .center,
                         startRadius: size * 0.08,
                         endRadius: size * 0.55
@@ -18,19 +18,19 @@ struct FitForgeEmblemView: View {
                 .frame(width: size, height: size)
 
             Circle()
-                .strokeBorder(Theme.goldGradient, lineWidth: max(2, size * 0.032))
+                .strokeBorder(Theme.denimBlue, lineWidth: max(2, size * 0.032))
                 .frame(width: size, height: size)
 
             Circle()
-                .strokeBorder(Theme.titaniumSilver.opacity(0.28), lineWidth: 1)
+                .strokeBorder(Theme.latteBrown.opacity(0.65), lineWidth: 1.2)
                 .frame(width: size * 0.84, height: size * 0.84)
 
             Image(systemName: "dumbbell.fill")
                 .font(.system(size: size * 0.36, weight: .bold))
-                .foregroundStyle(Theme.goldGradient)
+                .foregroundStyle(Theme.interactiveText)
                 .rotationEffect(.degrees(-25))
         }
-        .shadow(color: .black.opacity(0.45), radius: 12, x: 0, y: 6)
+        .shadow(color: Color.black.opacity(0.22), radius: 8, x: 0, y: 4)
         .accessibilityHidden(true)
     }
 }

@@ -9,6 +9,14 @@ struct PinDotsView: View {
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
+    private var activeFillColor: Color {
+        Theme.adaptiveColor(light: "6386A5", dark: "C6A58D")
+    }
+
+    private var activeBorderColor: Color {
+        Theme.adaptiveColor(light: "456B8A", dark: "C6A58D")
+    }
+
     var body: some View {
         HStack(spacing: 16) {
             ForEach(0..<totalCount, id: \.self) { index in
@@ -18,7 +26,7 @@ struct PinDotsView: View {
                     .frame(width: 16, height: 16)
                     .overlay(
                         Circle()
-                            .strokeBorder(dotBorder(isFilled: isFilled), lineWidth: 1.5)
+                            .strokeBorder(dotBorder(isFilled: isFilled), lineWidth: 1.6)
                     )
                     .scaleEffect(isFilled && !reduceMotion ? 1.12 : 1.0)
                     .animation(Theme.standardAnimation(reduceMotion: reduceMotion), value: enteredCount)
@@ -33,12 +41,12 @@ struct PinDotsView: View {
 
     private func dotFill(isFilled: Bool) -> Color {
         if isError { return Theme.errorStatus }
-        return isFilled ? Theme.metallicGold : Color.clear
+        return isFilled ? activeFillColor : Color.clear
     }
 
     private func dotBorder(isFilled: Bool) -> Color {
         if isError { return Theme.errorStatus }
-        return isFilled ? Theme.metallicGold : Theme.titaniumSilver.opacity(0.45)
+        return isFilled ? activeBorderColor : Theme.secondaryText.opacity(0.55)
     }
 }
 
